@@ -608,7 +608,9 @@ hl.plugins.snacks = {
     SnacksDashboardKey = colors.Blue,
 
     -- Picker
-    SnacksPicker = hl.common.Normal,
+    -- same sidebar background as nvim-tree / neo-tree (the explorer is a picker)
+    SnacksPicker = { fg = c.fg, bg = cfg.transparent and c.none or c.bg_d },
+    SnacksPickerList = { fg = c.fg, bg = cfg.transparent and c.none or c.bg_d },
     SnacksPickerBorder = colors.Cyan,
     SnacksPickerTitle = colors.Red,
     SnacksPickerMatch = { fg = c.orange, fmt = "bold" },

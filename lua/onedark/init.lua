@@ -17,12 +17,23 @@ function M.colorscheme()
     vim.cmd("hi clear")
     if vim.fn.exists("syntax_on") then vim.cmd("syntax reset") end
     vim.o.termguicolors = true
-    vim.g.colors_name = "onedark"
+    local cfg = vim.g.onedark_config
+    -- remember the last dark style, so `:set bg=dark` can return to it
+    if cfg.style ~= 'light' then M.set_options('dark_style', cfg.style) end
     if vim.o.background == 'light' then
         M.set_options('style', 'light')
-    elseif vim.g.onedark_config.style == 'light' then
-        M.set_options('style', 'light')
+    elseif cfg.style == 'light' then
+        if cfg.last_background == 'light' then
+            -- background was switched from light to dark: leave the light style
+            M.set_options('style', vim.g.onedark_config.dark_style or 'dark')
+        else
+            -- light style chosen in setup(): make the background match
+            -- (`hi clear` unset colors_name above, so this does not reload the colorscheme)
+            vim.o.background = 'light'
+        end
     end
+    M.set_options('last_background', vim.o.background)
+    vim.g.colors_name = "onedark"
     require('onedark.highlights').setup()
     require('onedark.terminal').setup()
 end

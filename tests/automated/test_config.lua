@@ -1,0 +1,76 @@
+-- Automated tests for onedark.nvim config behaviour (background switching, links, plugins)
+-- Run with: nvim --headless -u tests/test-init.lua -c "luafile tests/automated/test_config.lua"
+
+local palette = require('onedark.palette')
+local passed, failed = 0, 0
+
+local function test(name, fn)
+  local ok, err = pcall(fn)
+  print((ok and "✓ " or "✗ ") .. name .. (ok and "" or (": " .. tostring(err))))
+  if ok then passed = passed + 1 else failed = failed + 1 end
+end
+
+local function bg_of(group)
+  return vim.api.nvim_get_hl(0, { name = group, link = false }).bg
+end
+
+local function hex(color)
+  return tonumber(color:sub(2), 16)
+end
+
+local function eq(actual, expected, what)
+  assert(actual == expected, string.format("%s: expected %s, got %s", what, tostring(expected), tostring(actual)))
+end
+
+-- Start every test from the same state: dark background, given style
+local function reset(opts)
+  vim.o.background = 'dark'
+  require('onedark').setup(vim.tbl_extend('force', { style = 'dark', highlights = {} }, opts or {}))
+  require('onedark').set_options('highlights', (opts or {}).highlights or {})
+  require('onedark').load()
+end
+
+print("\n" .. string.rep("=", 60))
+print("Running onedark.nvim config tests")
+print(string.rep("=", 60) .. "\n")
+
+test("set bg=light then bg=dark returns to dark (fix #260)", function()
+  reset()
+  vim.o.background = 'light'
+  eq(vim.g.onedark_config.style, 'light', "style after bg=light")
+  vim.o.background = 'dark'
+  eq(vim.g.onedark_config.style, 'dark', "style after bg=dark")
+  eq(bg_of('Normal'), hex(palette.dark.bg0), "Normal bg after bg=dark")
+end)
+
+test("bg=dark restores the chosen dark style, not the default (fix #260)", function()
+  reset({ style = 'darker' })
+  vim.o.background = 'light'
+  vim.o.background = 'dark'
+  eq(vim.g.onedark_config.style, 'darker', "style after round trip")
+  eq(bg_of('Normal'), hex(palette.darker.bg0), "Normal bg after round trip")
+end)
+
+test("setup({style='light'}) loads light even when bg=dark (fix #173)", function()
+  reset({ style = 'light' })
+  eq(vim.g.onedark_config.style, 'light', "style")
+  eq(vim.o.background, 'light', "background follows the light style")
+  eq(bg_of('Normal'), hex(palette.light.bg0), "Normal bg")
+end)
+
+test("highlights with link are applied as links (fix #257)", function()
+  reset({ highlights = { OnedarkTestLink = { link = 'ErrorMsg' } } })
+  eq(vim.api.nvim_get_hl(0, { name = 'OnedarkTestLink' }).link, 'ErrorMsg', "link target")
+end)
+
+test("Snacks picker and explorer use the sidebar background (fix #261)", function()
+  reset({ style = 'darker' })
+  eq(bg_of('SnacksPicker'), hex(palette.darker.bg_d), "SnacksPicker bg")
+  eq(bg_of('SnacksPickerList'), hex(palette.darker.bg_d), "SnacksPickerList bg")
+end)
+
+pcall(reset)
+print("\n" .. string.rep("=", 60))
+print(string.format("Test Results: %d passed, %d failed", passed, failed))
+print(string.rep("=", 60) .. "\n")
+os.exit(failed > 0 and 1 or 0)

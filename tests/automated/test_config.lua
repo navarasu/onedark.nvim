@@ -69,6 +69,20 @@ test("Snacks picker and explorer use the sidebar background (fix #261)", functio
   eq(bg_of('SnacksPickerList'), hex(palette.darker.bg_d), "SnacksPickerList bg")
 end)
 
+test("theme_colors overrides a colour for one style only (PR #226, fix #70)", function()
+  reset({ style = 'darker', theme_colors = { darker = { bg0 = '#000000' } } })
+  eq(bg_of('Normal'), 0, "darker Normal bg")
+  reset({ style = 'dark' })
+  eq(bg_of('Normal'), hex(palette.dark.bg0), "dark Normal bg unchanged")
+  require('onedark').set_options('theme_colors', {})
+end)
+
+test("vim-sneak highlights exist (PR #263)", function()
+  reset()
+  assert(next(vim.api.nvim_get_hl(0, { name = 'Sneak' })), "Sneak not defined")
+  assert(next(vim.api.nvim_get_hl(0, { name = 'SneakLabel' })), "SneakLabel not defined")
+end)
+
 pcall(reset)
 print("\n" .. string.rep("=", 60))
 print(string.format("Test Results: %d passed, %d failed", passed, failed))

@@ -179,6 +179,7 @@ require('onedark').setup  {
 
     -- Custom Highlights --
     colors = {}, -- Override default colors
+    theme_colors = {}, -- Override colors for one style only, e.g. { darker = { bg0 = "#1a1a1a" } }
     highlights = {}, -- Override highlight groups
 
     -- Plugins Config --
@@ -229,6 +230,18 @@ require('onedark').setup {
   }
 }
 ```
+To change a colour for one style only, use `theme_colors`. Other styles keep their defaults.
+
+```lua
+require('onedark').setup {
+  style = 'darker',
+  theme_colors = {
+    darker = { bg0 = '#1a1a1a' },  -- only the darker style gets this background
+    light  = { fg = '#202020' },
+  },
+}
+```
+
 Note that TreeSitter keywords have been changed after neovim version 0.8 and onwards.
 TS prefix is trimmed and lowercase words should be used separated with '.'
 
@@ -284,6 +297,7 @@ require('lualine').setup {
   + [IndentBlankline](https://github.com/lukas-reineke/indent-blankline.nvim)
   + [vim-illuminate](https://github.com/RRethy/vim-illuminate)
   + [indentmini](https://github.com/nvimdev/indentmini.nvim)
+  + [Snacks](https://github.com/folke/snacks.nvim)
   + [sneak.vim](https://github.com/justinmk/vim-sneak)
 
 ## Reference

@@ -25,6 +25,7 @@
   * 8 theme styles (One Dark + 5 variants) and (One Light + 1 variant)
   * Supporting multiple plugins with hand picked proper colors
   * Customize `Colors`, `Highlights` and `Code style` of the theme as you like (Refer [Customization](#customization))
+  * Matching themes for Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta (Refer [Extras](#extras))
   * Toggle the theme style without exiting Neovim using `toggle_style_key` (Refer [Config](#default-configuration))
 
 ## Themes
@@ -299,6 +300,27 @@ require('lualine').setup {
   + [indentmini](https://github.com/nvimdev/indentmini.nvim)
   + [Snacks](https://github.com/folke/snacks.nvim)
   + [sneak.vim](https://github.com/justinmk/vim-sneak)
+
+## Extras
+
+Matching themes for your terminal and tools, in all 7 styles, are in [extras/](extras).
+Each file is named `onedark_<style>`, for example `onedark_darker`.
+
+| Tool | How to use |
+|---|---|
+| [Ghostty](extras/ghostty) | Copy to `~/.config/ghostty/themes/`, then set `theme = onedark_dark` |
+| [kitty](extras/kitty) | Add `include onedark_dark.conf` to `kitty.conf` |
+| [Alacritty](extras/alacritty) | Add `import = ["path/to/onedark_dark.toml"]` under `[general]` |
+| [WezTerm](extras/wezterm) | Copy to `~/.config/wezterm/colors/`, then `config.color_scheme = "OneDark Dark"` |
+| [iTerm2](extras/iterm) | Profiles → Colors → Color Presets → Import |
+| [Windows Terminal](extras/windows_terminal) | Add the JSON to `schemes` in `settings.json` |
+| [tmux](extras/tmux) | Add `source-file path/to/onedark_dark.tmux` to `tmux.conf` |
+| [fzf](extras/fzf) | Add `source path/to/onedark_dark.sh` to your shell config |
+| [lazygit](extras/lazygit) | Merge the `gui.theme` block into lazygit's `config.yml` |
+| [delta](extras/delta) | Add `[include] path = path/to/onedark_dark.gitconfig` and `[delta] features = onedark-dark` to `~/.gitconfig` |
+
+The files are generated from the theme's palette, so they always match the editor. After changing
+`lua/onedark/palette.lua`, run `nvim -l scripts/extras.lua`.
 
 ## Reference
 * [tokyodark.nvim](https://github.com/tiagovla/tokyodark.nvim)

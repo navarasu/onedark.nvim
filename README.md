@@ -48,6 +48,17 @@
 Install the latest version from master:
 
 ```lua
+-- Using vim.pack
+vim.pack.add({
+        "https://github.com/navarasu/onedark.nvim",
+        })
+require('onedark').setup {
+    style = 'darker'
+}
+require('onedark').load()
+```
+
+```lua
 -- Using Lazy
 {
   "navarasu/onedark.nvim",
@@ -273,6 +284,7 @@ require('lualine').setup {
   + [IndentBlankline](https://github.com/lukas-reineke/indent-blankline.nvim)
   + [vim-illuminate](https://github.com/RRethy/vim-illuminate)
   + [indentmini](https://github.com/nvimdev/indentmini.nvim)
+  + [sneak.vim](https://github.com/justinmk/vim-sneak)
 
 ## Reference
 * [tokyodark.nvim](https://github.com/tiagovla/tokyodark.nvim)

@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - tmux extras: the selected row in tmux lists and copy mode was hard to see. It now uses the theme's
   selection blue, with readable text in dark and light styles.
+- Light styles: the selected completion item (`PmenuSel`) and `ToolbarButton` used light text on light blue
+  (contrast 2.3). They now use the dark text colour (contrast 4.6+). Dark styles are unchanged.
 
 ---
 

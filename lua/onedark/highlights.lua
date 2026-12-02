@@ -15,6 +15,9 @@ local function vim_highlights(highlights)
     end
 end
 
+-- text on a bg_blue selection: bg0 on dark styles, fg on light ones (bg0 on light blue is too faint)
+local sel_fg = vim.o.background == 'light' and c.fg or c.bg0
+
 local colors = {
     Fg = {fg = c.fg},
     LightGrey = {fg = c.light_grey},
@@ -81,7 +84,7 @@ hl.common = {
     SpecialKey = {fg = c.grey},
     Pmenu = {fg = c.fg, bg = c.bg1},
     PmenuSbar = {fg = c.none, bg = c.bg1},
-    PmenuSel = {fg = c.bg0, bg = c.bg_blue},
+    PmenuSel = {fg = sel_fg, bg = c.bg_blue},
     WildMenu = {fg = c.bg0, bg = c.blue},
     PmenuThumb = {fg = c.none, bg = c.grey},
     Question = {fg = c.yellow},
@@ -103,7 +106,7 @@ hl.common = {
     Debug = {fg = c.yellow},
     debugPC = {fg = c.bg0, bg = c.green},
     debugBreakpoint = {fg = c.bg0, bg = c.red},
-    ToolbarButton = {fg = c.bg0, bg = c.bg_blue},
+    ToolbarButton = {fg = sel_fg, bg = c.bg_blue},
     FloatBorder = {fg = c.grey, bg = c.bg1},
     NormalFloat = {fg = c.fg, bg = c.bg1},
     WinBar = {fg = c.fg, bg = cfg.transparent and c.none or c.bg0},

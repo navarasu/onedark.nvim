@@ -348,6 +348,15 @@ Each file is named `onedark_<style>`, and light versions `onedark_light_<style>`
 replace it with `darker`, `cool`, `deep`, `warm`, `warmer`, `light`, or a light version such as `light_deep`.
 
 <details>
+<summary><b>VS Code</b></summary>
+
+Install **One Dark Classic** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=navarasu.onedark-classic)
+or [Open VSX](https://open-vsx.org/extension/navarasu/onedark-classic), then pick a theme with **Preferences: Color Theme**.
+It has all 12 themes: One Dark Classic, One Darker, One Dark Cool, Deep, Warm and Warmer, and One Light Classic,
+Darker, Cool, Deep, Warm and Warmer.
+</details>
+
+<details>
 <summary><b>Ghostty</b></summary>
 
 ```sh

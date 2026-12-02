@@ -42,6 +42,24 @@
 <img width="412" alt="Onedark - warmer" src="https://user-images.githubusercontent.com/20145075/144304700-1e333a12-6994-4fb2-9053-1e7f294d41a6.png">
 </div></p>
 
+### Light versions
+
+Every style has a light version. It's used when Neovim's background is light (`:set background=light`,
+or a light terminal that Neovim detects), so you keep one style name for both.
+
+<p float="left">
+<img width="412" alt="Onedark - dark, light background" src=".github/screenshots/light.png">
+<img width="412" alt="Onedark - darker, light background" src=".github/screenshots/light-darker.png">
+</p>
+<p float="left">
+<img width="412" alt="Onedark - cool, light background" src=".github/screenshots/light-cool.png">
+<img width="412" alt="Onedark - deep, light background" src=".github/screenshots/light-deep.png">
+</p>
+<p float="left">
+<img width="412" alt="Onedark - warm, light background" src=".github/screenshots/light-warm.png">
+<img width="412" alt="Onedark - warmer, light background" src=".github/screenshots/light-warmer.png">
+</p>
+
 ## Installation
 
 ### For Neovim 0.9+ (Latest Version)
@@ -145,6 +163,24 @@ colorscheme onedark
 ```
 
 > **Options:**  dark, darker, cool, deep, warm, warmer, light
+
+Each style follows Neovim's `background`:
+
+| Style | Dark background | Light background |
+|---|---|---|
+| `dark` | One Dark | One Light (same as `style = 'light'`) |
+| `darker` | One step darker | One step dimmer: soft grey |
+| `cool` | Blue tint | White with a blue tint |
+| `deep` | Deeper, bluish | Dimmer, bluish |
+| `warm` | Neutral grey | Cream paper |
+| `warmer` | Darker neutral grey | Deeper cream paper |
+
+`style = 'light'` always uses the light background. To switch at any time, run `:set background=light` or
+`:set background=dark`; your style stays the same.
+
+> **Changed in v1.2:** before v1.2, a light background always loaded the `light` theme, whatever the style.
+> If you used `darker`, `cool`, `deep`, `warm` or `warmer` with a light background and want that look back,
+> set `style = 'light'` (light only) or `style = 'dark'` (One Dark, with One Light on a light background).
 
 ## Default Configuration
 
@@ -303,9 +339,9 @@ require('lualine').setup {
 
 ## Extras
 
-Matching themes for your terminal and tools, in all 7 styles, are in [extras/](extras).
-Each file is named `onedark_<style>`. The examples below use `dark`: replace it with
-`darker`, `cool`, `deep`, `warm`, `warmer` or `light`, and use the same style as in Neovim.
+Matching themes for your terminal and tools, for every style and its light version, are in [extras/](extras).
+Each file is named `onedark_<style>`, and light versions `onedark_light_<style>`. The examples below use `dark`:
+replace it with `darker`, `cool`, `deep`, `warm`, `warmer`, `light`, or a light version such as `light_deep`.
 
 <details>
 <summary><b>Ghostty</b></summary>

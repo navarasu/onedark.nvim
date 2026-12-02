@@ -20,7 +20,8 @@ local function test(name, fn)
   if ok then passed = passed + 1 else failed = failed + 1 end
 end
 
-for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "light" }) do
+for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "light",
+                         "light_darker", "light_cool", "light_deep", "light_warm", "light_warmer" }) do
   local c = palette[style]
   test("extras for " .. style .. " use the palette", function()
     has("ghostty/onedark_" .. style, "background = " .. c.bg0)
@@ -34,7 +35,7 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
     has("tmux/onedark_" .. style .. ".tmux", "fg=" .. c.bg0 .. ",bg=" .. c.blue)
     has("fzf/onedark_" .. style .. ".sh", "bg:" .. c.bg0)
     has("lazygit/onedark_" .. style .. ".yml", 'activeBorderColor: ["' .. c.blue .. '"')
-    has("delta/onedark_" .. style .. ".gitconfig", (style == "light" and "light" or "dark") .. " = true")
+    has("delta/onedark_" .. style .. ".gitconfig", (style:match("^light") and "light" or "dark") .. " = true")
     -- iTerm2 stores 0-1 floats: check the background red component
     local r = tonumber(c.bg0:sub(2, 3), 16) / 255
     assert(read("iterm/onedark_" .. style .. ".itermcolors"):find(string.format(

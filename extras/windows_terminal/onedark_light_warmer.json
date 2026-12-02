@@ -1,0 +1,23 @@
+{
+  "name": "OneDark Warmer Light",
+  "background": "#f6ecd7",
+  "foreground": "#3a342f",
+  "cursorColor": "#3a342f",
+  "selectionBackground": "#d8ceba",
+  "black": "#101012",
+  "red": "#d0564a",
+  "green": "#50954f",
+  "yellow": "#8b6115",
+  "blue": "#4071db",
+  "purple": "#962b94",
+  "cyan": "#1b7aab",
+  "white": "#3a342f",
+  "brightBlack": "#9f9a97",
+  "brightRed": "#d0564a",
+  "brightGreen": "#50954f",
+  "brightYellow": "#8b6115",
+  "brightBlue": "#4071db",
+  "brightPurple": "#962b94",
+  "brightCyan": "#1b7aab",
+  "brightWhite": "#3a342f"
+}

@@ -178,7 +178,7 @@ Each style follows Neovim's `background`:
 `style = 'light'` always uses the light background. To switch at any time, run `:set background=light` or
 `:set background=dark`; your style stays the same.
 
-> **Changed in v1.2:** before v1.2, a light background always loaded the `light` theme, whatever the style.
+> **Changed in v1.1:** before v1.1, a light background always loaded the `light` theme, whatever the style.
 > If you used `darker`, `cool`, `deep`, `warm` or `warmer` with a light background and want that look back,
 > set `style = 'light'` (light only) or `style = 'dark'` (One Dark, with One Light on a light background).
 

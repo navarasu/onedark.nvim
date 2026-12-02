@@ -6,8 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+Nothing yet!
+
+---
+
+## [v1.1.0] - 2026-12-02
+
 ### ✨ Added
 
+- Extras for Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta
+- `theme_colors` to change a colour for one style only (#226)
+- vim-sneak support (#263)
 - **Light version of every style.** With a light background, `darker`, `cool`, `deep`, `warm` and `warmer`
   now have their own light versions (soft grey, blue tint, dimmer bluish, cream paper, deeper cream).
   `dark` keeps using the classic `light` theme.
@@ -20,26 +29,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   version is used. If you used `darker`, `cool`, `deep`, `warm` or `warmer` with a light background,
   you will see the new light version; set `style = 'light'` or `style = 'dark'` to get the classic light theme.
 - The toggle key keeps the current background, so in light mode it cycles through the light versions.
-
-### 🐛 Fixed
-
-- The first press of the toggle key now changes the style
-
----
-
-## [v1.1.0] - 2026-12-01
-
-### ✨ Added
-
-- Extras for Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta
-- `theme_colors` to change a colour for one style only (#226)
-- vim-sneak support (#263)
+- Light styles: terminal black is now a light grey and white a dim grey, relative to the background
+  (as in Tokyo Night Day and Catppuccin Latte), so "white on black" text is readable. Dark styles are unchanged.
 
 ### 🐛 Fixed
 
 - `:set bg=dark` returns to the dark style (#260, #173)
 - `link` in custom highlights (#257)
 - Snacks explorer background (#261)
+- The first press of the toggle key now changes the style
 
 ---
 

@@ -35,6 +35,7 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
     has("wezterm/onedark_" .. style .. ".toml", 'background = "' .. c.bg0 .. '"')
     has("windows_terminal/onedark_" .. style .. ".json", '"purple": "' .. c.purple .. '"')
     has("tmux/onedark_" .. style .. ".tmux", "fg=" .. c.bg0 .. ",bg=" .. c.blue)
+    has("tmux/onedark_" .. style .. ".tmux", 'mode-style "fg=' .. (style:match("^light") and c.fg or c.bg0) .. ",bg=" .. c.bg_blue .. '"')
     has("fzf/onedark_" .. style .. ".sh", "bg:" .. c.bg0)
     has("lazygit/onedark_" .. style .. ".yml", 'activeBorderColor: ["' .. c.blue .. '"')
     has("delta/onedark_" .. style .. ".gitconfig", (style:match("^light") and "light" or "dark") .. " = true")

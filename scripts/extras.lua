@@ -27,6 +27,8 @@ local function colors_for(style)
   if style:match("^light") then
     c.ansi[0], c.ansi[7] = c.bg3, c.light_grey -- same rule as lua/onedark/terminal.lua
   end
+  -- text on a bg_blue selection: light text on dark styles, dark text on light ones (readable in both)
+  c.sel_fg = style:match("^light") and c.fg or c.bg0
   c.minus_emph = blend(c.red, c.bg0, style:match("^light") and 0.25 or 0.3)
   c.plus_emph = blend(c.green, c.bg0, style:match("^light") and 0.25 or 0.3)
   return c
@@ -177,7 +179,7 @@ tools.tmux = { ext = ".tmux", gen = function(c)
 set -g status-style "fg=${fg},bg=${bg1}"
 set -g message-style "fg=${fg},bg=${bg2}"
 set -g message-command-style "fg=${fg},bg=${bg2}"
-set -g mode-style "fg=${fg},bg=${bg3}"
+set -g mode-style "fg=${sel_fg},bg=${bg_blue}"
 set -g pane-border-style "fg=${bg3}"
 set -g pane-active-border-style "fg=${blue}"
 set -g window-status-style "fg=${grey},bg=${bg1}"

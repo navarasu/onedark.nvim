@@ -83,6 +83,27 @@ test("vim-sneak highlights exist (PR #263)", function()
   assert(next(vim.api.nvim_get_hl(0, { name = 'SneakLabel' })), "SneakLabel not defined")
 end)
 
+test("toggle cycles through every style and back to dark", function()
+  reset()
+  local seen = {}
+  -- the first press keeps 'dark' (toggle_style_index starts at 0), so 8 presses cover all 7 styles
+  for _ = 1, 8 do
+    require('onedark').toggle()
+    local style = vim.g.onedark_config.style
+    table.insert(seen, style)
+    eq(vim.o.background, style == 'light' and 'light' or 'dark', "background for " .. style)
+    eq(bg_of('Normal'), hex(palette[style].bg0), "Normal bg for " .. style)
+  end
+  eq(table.concat(seen, ","), "dark,darker,cool,deep,warm,warmer,light,dark", "toggle order")
+end)
+
+test("Snacks picker has no background when transparent", function()
+  reset({ transparent = true })
+  eq(bg_of('SnacksPicker'), nil, "SnacksPicker bg")
+  eq(bg_of('SnacksPickerList'), nil, "SnacksPickerList bg")
+  require('onedark').set_options('transparent', false)
+end)
+
 pcall(reset)
 print("\n" .. string.rep("=", 60))
 print(string.format("Test Results: %d passed, %d failed", passed, failed))

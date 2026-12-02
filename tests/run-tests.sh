@@ -34,7 +34,8 @@ run_automated_tests() {
   echo "Running highlight tests..."
   if nvim --headless -u tests/test-init.lua -c "luafile tests/automated/test_highlights.lua" 2>&1 &&
      nvim --headless -u tests/test-init.lua -c "luafile tests/automated/test_config.lua" -c "qa!" </dev/null 2>&1 &&
-     nvim -l scripts/extras.lua --check 2>&1; then
+     nvim -l scripts/extras.lua --check 2>&1 &&
+     nvim -l tests/automated/test_extras.lua 2>&1; then
     echo -e "${GREEN}✓ All automated tests passed!${NC}"
     return 0
   else

@@ -12,14 +12,14 @@ background = "#e2dccf"
 text = "#3f3934"
 
 [colors.normal]
-black = "#101012"
+black = "#e2dccf"
 red = "#db6052"
 green = "#599f58"
 yellow = "#946a21"
 blue = "#497be5"
 magenta = "#a0359d"
 cyan = "#2883b4"
-white = "#3f3934"
+white = "#86827f"
 
 [colors.bright]
 black = "#a5a09d"

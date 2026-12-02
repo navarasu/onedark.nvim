@@ -6,10 +6,10 @@
 	<key>Ansi 0 Color</key>
 	<dict>
 		<key>Alpha Component</key><real>1</real>
-		<key>Blue Component</key><real>0.070588</real>
+		<key>Blue Component</key><real>0.729412</real>
 		<key>Color Space</key><string>sRGB</string>
-		<key>Green Component</key><real>0.062745</real>
-		<key>Red Component</key><real>0.062745</real>
+		<key>Green Component</key><real>0.807843</real>
+		<key>Red Component</key><real>0.847059</real>
 	</dict>
 	<key>Ansi 1 Color</key>
 	<dict>
@@ -62,10 +62,10 @@
 	<key>Ansi 7 Color</key>
 	<dict>
 		<key>Alpha Component</key><real>1</real>
-		<key>Blue Component</key><real>0.184314</real>
+		<key>Blue Component</key><real>0.474510</real>
 		<key>Color Space</key><string>sRGB</string>
-		<key>Green Component</key><real>0.203922</real>
-		<key>Red Component</key><real>0.227451</real>
+		<key>Green Component</key><real>0.486275</real>
+		<key>Red Component</key><real>0.501961</real>
 	</dict>
 	<key>Ansi 8 Color</key>
 	<dict>

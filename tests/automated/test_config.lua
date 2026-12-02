@@ -146,6 +146,16 @@ test("Snacks picker has no background when transparent", function()
   require('onedark').set_options('transparent', false)
 end)
 
+test("terminal black and white follow the background", function()
+  reset({ style = 'dark' })
+  eq(vim.g.terminal_color_0, palette.dark.black, "dark: color0 is black")
+  eq(vim.g.terminal_color_7, palette.dark.fg, "dark: color7 is fg")
+  vim.o.background = 'light'
+  eq(vim.g.terminal_color_0, palette.light.bg3, "light: color0 is near the background")
+  eq(vim.g.terminal_color_7, palette.light.light_grey, "light: color7 is dim text")
+  eq(vim.g.terminal_color_15, palette.light.fg, "light: color15 is fg")
+end)
+
 pcall(reset)
 print("\n" .. string.rep("=", 60))
 print(string.format("Test Results: %d passed, %d failed", passed, failed))

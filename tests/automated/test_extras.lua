@@ -28,6 +28,8 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
     has("ghostty/onedark_" .. style, "palette = 1=" .. c.red)
     has("kitty/onedark_" .. style .. ".conf", "background " .. c.bg0)
     has("kitty/onedark_" .. style .. ".conf", "color4 " .. c.blue)
+    has("kitty/onedark_" .. style .. ".conf", "color0 " .. (style:match("^light") and c.bg3 or c.black))
+    has("kitty/onedark_" .. style .. ".conf", "color7 " .. (style:match("^light") and c.light_grey or c.fg))
     has("alacritty/onedark_" .. style .. ".toml", 'foreground = "' .. c.fg .. '"')
     has("alacritty/onedark_" .. style .. ".toml", 'green = "' .. c.green .. '"')
     has("wezterm/onedark_" .. style .. ".toml", 'background = "' .. c.bg0 .. '"')

@@ -8,7 +8,7 @@ cursor_border = "#29354d"
 selection_bg = "#c9cfdb"
 selection_fg = "#29354d"
 split = "#c9cfdb"
-ansi = ["#101012", "#ea2f28", "#2c9c30", "#975b00", "#2467ff", "#a800a7", "#007bc1", "#29354d"]
+ansi = ["#c9cfdb", "#ea2f28", "#2c9c30", "#975b00", "#2467ff", "#a800a7", "#007bc1", "#757d8e"]
 brights = ["#939cad", "#ea2f28", "#2c9c30", "#975b00", "#2467ff", "#a800a7", "#007bc1", "#29354d"]
 
 [metadata]

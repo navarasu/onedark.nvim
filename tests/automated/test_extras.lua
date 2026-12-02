@@ -46,5 +46,66 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
   end)
 end
 
+-- WCAG contrast ratio of two #rrggbb colours
+local function contrast(a, b)
+  local function lum(hex)
+    local t = {}
+    for i = 0, 2 do
+      local v = tonumber(hex:sub(2 + i * 2, 3 + i * 2), 16) / 255
+      t[i + 1] = v <= 0.03928 and v / 12.92 or ((v + 0.055) / 1.055) ^ 2.4
+    end
+    return 0.2126 * t[1] + 0.7152 * t[2] + 0.0722 * t[3]
+  end
+  local x, y = lum(a), lum(b)
+  return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05)
+end
+
+local pkg = vim.json.decode(read("vscode/package.json"))
+local listed = {}
+for _, t in ipairs(pkg.contributes.themes) do listed[t.path] = t end
+
+for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "light",
+                         "light_darker", "light_cool", "light_deep", "light_warm", "light_warmer" }) do
+  local c = palette[style]
+  local light = style:match("^light") ~= nil
+  test("vscode theme for " .. style, function()
+    local path = "./themes/onedark_" .. style .. ".json"
+    local theme = vim.json.decode(read("vscode/themes/onedark_" .. style .. ".json"))
+    local entry = assert(listed[path], "package.json does not list " .. path)
+    assert(entry.label == theme.name, "label " .. entry.label .. " ~= name " .. theme.name)
+    assert(entry.uiTheme == (light and "vs" or "vs-dark"), "uiTheme " .. entry.uiTheme)
+    assert(theme.type == (light and "light" or "dark"), "type " .. theme.type)
+    local col = theme.colors
+    assert(col["editor.background"] == c.bg0 and col["editor.foreground"] == c.fg, "editor colours")
+    assert(col["sideBar.background"] == c.bg_d, "sidebar uses bg_d")
+    assert(col["terminal.ansiBlack"] == (light and c.bg3 or c.black), "terminal colour 0")
+    assert(col["terminal.ansiBlue"] == c.blue, "terminal colour 4")
+    local scopes = {}
+    for _, r in ipairs(theme.tokenColors) do
+      for _, sc in ipairs(r.scope) do scopes[sc] = r.settings end
+    end
+    assert(scopes["comment"].foreground == c.grey and scopes["comment"].fontStyle == "italic", "comment")
+    assert(scopes["string"].foreground == c.green, "string")
+    assert(scopes["keyword"].foreground == c.purple, "keyword")
+    assert(scopes["entity.name.function"].foreground == c.blue, "function")
+    -- text drawn on coloured backgrounds stays readable
+    for _, pair in ipairs({
+      { "editorSuggestWidget.selectedForeground", "editorSuggestWidget.selectedBackground" },
+      { "button.foreground", "button.background" },
+      { "activityBarBadge.foreground", "activityBarBadge.background" },
+      { "tab.activeForeground", "tab.activeBackground" },
+      { "statusBar.foreground", "statusBar.background" },
+      { "sideBar.foreground", "sideBar.background" }, { "badge.foreground", "badge.background" }, { "statusBarItem.remoteForeground", "statusBarItem.remoteBackground" }, { "statusBar.debuggingForeground", "statusBar.debuggingBackground" },
+    }) do
+      local r = contrast(col[pair[1]], col[pair[2]])
+      assert(r >= 4.5, string.format("%s on %s: %.2f < 4.5", pair[1], pair[2], r))
+    end
+  end)
+end
+
+test("package.json lists exactly the 12 themes", function()
+  assert(#pkg.contributes.themes == 12, #pkg.contributes.themes .. " themes")
+end)
+
 io.write(string.format("Extras tests: %d passed, %d failed\n", passed, failed))
 os.exit(failed > 0 and 1 or 0)

@@ -247,11 +247,226 @@ tools.delta = { ext = ".gitconfig", gen = function(c)
 ]], c)
 end }
 
+-- JSON with sorted keys and 2-space indent, so generated files diff cleanly
+local function to_json(v, indent)
+  indent = indent or ""
+  local inner = indent .. "  "
+  if type(v) == "table" then
+    local out = {}
+    if (vim.islist or vim.tbl_islist)(v) then
+      for _, x in ipairs(v) do table.insert(out, inner .. to_json(x, inner)) end
+      return "[\n" .. table.concat(out, ",\n") .. "\n" .. indent .. "]"
+    end
+    local keys = vim.tbl_keys(v); table.sort(keys)
+    for _, k in ipairs(keys) do table.insert(out, inner .. vim.json.encode(k) .. ": " .. to_json(v[k], inner)) end
+    return "{\n" .. table.concat(out, ",\n") .. "\n" .. indent .. "}"
+  end
+  return (vim.json.encode(v):gsub("\\/", "/"))
+end
+
+-- "dark" -> "One Dark Classic", "light_warm" -> "One Light Warm" (same names as the terminal theme collections)
+local function vscode_name(style)
+  local special = { dark = "One Dark Classic", light = "One Light Classic", darker = "One Darker" }
+  if special[style] then return special[style] end
+  local light, rest = style:match("^(light)_(.+)$")
+  return (light and "One Light " or "One Dark ") .. ((rest or style):gsub("^%l", string.upper))
+end
+
+-- VS Code colour theme, mapped from the Neovim highlight groups in lua/onedark/highlights.lua
+tools.vscode = { ext = ".json", dir = "vscode/themes", gen = function(c)
+  local light = c.style:match("^light") ~= nil
+  local function a(hex, alpha) return hex .. alpha end -- #rrggbb + alpha byte
+  local colors = {
+    -- editor: Normal, CursorLine, Visual, LineNr, CursorLineNr, MatchParen, Search, CurSearch
+    ["editor.background"] = c.bg0, ["editor.foreground"] = c.fg,
+    ["editor.lineHighlightBackground"] = c.bg1, ["editor.lineHighlightBorder"] = c.bg1,
+    ["editor.selectionBackground"] = c.bg3, ["editor.inactiveSelectionBackground"] = c.bg2,
+    ["editor.selectionHighlightBackground"] = a(c.bg3, "80"),
+    ["editor.wordHighlightBackground"] = c.bg2, ["editor.wordHighlightStrongBackground"] = c.bg2,
+    ["editor.findMatchBackground"] = a(c.orange, "70"), ["editor.findMatchHighlightBackground"] = a(c.bg_yellow, "50"),
+    ["editor.findRangeHighlightBackground"] = c.bg1,
+    ["editor.rangeHighlightBackground"] = c.bg1, ["editor.foldBackground"] = a(c.bg1, "80"),
+    ["editorCursor.foreground"] = c.fg, ["editorCursor.background"] = c.bg0,
+    ["editorLineNumber.foreground"] = c.grey, ["editorLineNumber.activeForeground"] = c.fg,
+    ["editorIndentGuide.background1"] = c.bg3, ["editorIndentGuide.activeBackground1"] = c.grey,
+    ["editorWhitespace.foreground"] = c.bg3, ["editorRuler.foreground"] = c.bg3,
+    ["editorBracketMatch.background"] = c.bg3, ["editorBracketMatch.border"] = c.bg3,
+    ["editorCodeLens.foreground"] = c.grey, ["editorLink.activeForeground"] = c.blue,
+    ["editorInlayHint.foreground"] = c.grey, ["editorInlayHint.background"] = c.bg1,
+    -- rainbow-delimiters order
+    ["editorBracketHighlight.foreground1"] = c.red, ["editorBracketHighlight.foreground2"] = c.yellow,
+    ["editorBracketHighlight.foreground3"] = c.blue, ["editorBracketHighlight.foreground4"] = c.orange,
+    ["editorBracketHighlight.foreground5"] = c.green, ["editorBracketHighlight.foreground6"] = c.purple,
+    ["editorBracketHighlight.unexpectedBracket.foreground"] = c.red,
+    -- diagnostics: DiagnosticError / Warn / Info / Hint
+    ["editorError.foreground"] = c.red, ["editorWarning.foreground"] = c.yellow,
+    ["editorInfo.foreground"] = c.cyan, ["editorHint.foreground"] = c.purple,
+    ["problemsErrorIcon.foreground"] = c.red, ["problemsWarningIcon.foreground"] = c.yellow,
+    ["problemsInfoIcon.foreground"] = c.cyan,
+    -- git: GitSigns, DiffAdd / DiffDelete / DiffChange
+    ["editorGutter.background"] = c.bg0,
+    ["editorGutter.addedBackground"] = c.green, ["editorGutter.modifiedBackground"] = c.blue,
+    ["editorGutter.deletedBackground"] = c.red,
+    ["diffEditor.insertedLineBackground"] = a(c.diff_add, "cc"), ["diffEditor.removedLineBackground"] = a(c.diff_delete, "cc"),
+    ["diffEditor.insertedTextBackground"] = a(c.green, "33"), ["diffEditor.removedTextBackground"] = a(c.red, "33"),
+    ["gitDecoration.addedResourceForeground"] = c.green, ["gitDecoration.untrackedResourceForeground"] = c.green,
+    ["gitDecoration.modifiedResourceForeground"] = c.blue, ["gitDecoration.deletedResourceForeground"] = c.red,
+    ["gitDecoration.conflictingResourceForeground"] = c.orange, ["gitDecoration.ignoredResourceForeground"] = c.grey,
+    ["merge.currentHeaderBackground"] = a(c.green, "66"), ["merge.currentContentBackground"] = a(c.green, "26"),
+    ["merge.incomingHeaderBackground"] = a(c.blue, "66"), ["merge.incomingContentBackground"] = a(c.blue, "26"),
+    -- floats: NormalFloat, FloatBorder, Pmenu, PmenuSel
+    ["editorWidget.background"] = c.bg1, ["editorWidget.border"] = c.bg3,
+    ["editorHoverWidget.background"] = c.bg1, ["editorHoverWidget.border"] = c.bg3,
+    ["editorSuggestWidget.background"] = c.bg1, ["editorSuggestWidget.border"] = c.bg3,
+    ["editorSuggestWidget.selectedBackground"] = c.bg_blue, ["editorSuggestWidget.selectedForeground"] = c.sel_fg,
+    ["editorSuggestWidget.highlightForeground"] = c.blue, ["editorSuggestWidget.focusHighlightForeground"] = c.sel_fg,
+    ["peekView.border"] = c.blue, ["peekViewEditor.background"] = c.bg1, ["peekViewResult.background"] = c.bg_d,
+    ["peekViewTitle.background"] = c.bg_d, ["peekViewEditor.matchHighlightBackground"] = a(c.orange, "50"),
+    ["peekViewResult.matchHighlightBackground"] = a(c.orange, "50"),
+    -- chrome: sidebars use bg_d like nvim-tree / neo-tree
+    ["activityBar.background"] = c.bg_d, ["activityBar.foreground"] = c.fg,
+    ["activityBar.inactiveForeground"] = c.grey, ["activityBar.activeBorder"] = c.blue,
+    ["activityBarBadge.background"] = c.bg_blue, ["activityBarBadge.foreground"] = c.sel_fg,
+    ["badge.background"] = c.bg_blue, ["badge.foreground"] = c.sel_fg,
+    ["sideBar.background"] = c.bg_d, ["sideBar.foreground"] = c.fg, ["sideBar.border"] = c.bg_d,
+    ["sideBarTitle.foreground"] = c.fg, ["sideBarSectionHeader.background"] = c.bg_d,
+    ["sideBarSectionHeader.foreground"] = c.fg,
+    ["list.activeSelectionBackground"] = c.bg3, ["list.activeSelectionForeground"] = c.fg,
+    ["list.inactiveSelectionBackground"] = c.bg2, ["list.inactiveSelectionForeground"] = c.fg,
+    ["list.hoverBackground"] = c.bg1, ["list.focusOutline"] = a(c.blue, "80"),
+    ["list.highlightForeground"] = c.blue, ["list.errorForeground"] = c.red, ["list.warningForeground"] = c.yellow,
+    ["quickInput.background"] = c.bg1, ["quickInputList.focusBackground"] = c.bg3,
+    ["quickInputList.focusForeground"] = c.fg,
+    ["titleBar.activeBackground"] = c.bg_d, ["titleBar.activeForeground"] = c.fg,
+    ["titleBar.inactiveBackground"] = c.bg_d, ["titleBar.inactiveForeground"] = c.grey,
+    ["titleBar.border"] = c.bg_d,
+    ["editorGroupHeader.tabsBackground"] = c.bg_d, ["editorGroup.border"] = c.bg3,
+    ["tab.activeBackground"] = c.bg0, ["tab.activeForeground"] = c.fg, ["tab.activeBorderTop"] = c.blue,
+    ["tab.inactiveBackground"] = c.bg_d, ["tab.inactiveForeground"] = c.light_grey, ["tab.border"] = c.bg_d,
+    ["tab.unfocusedActiveForeground"] = c.light_grey,
+    ["breadcrumb.foreground"] = c.light_grey, ["breadcrumb.focusForeground"] = c.fg,
+    ["breadcrumb.background"] = c.bg0,
+    ["statusBar.background"] = c.bg_d, ["statusBar.foreground"] = c.fg, ["statusBar.border"] = c.bg_d,
+    ["statusBar.noFolderBackground"] = c.bg_d, ["statusBar.debuggingBackground"] = c.bg_yellow,
+    ["statusBar.debuggingForeground"] = c.sel_fg, ["statusBarItem.remoteBackground"] = c.bg_blue,
+    ["statusBarItem.remoteForeground"] = c.sel_fg, ["statusBarItem.hoverBackground"] = c.bg2,
+    ["panel.background"] = c.bg0, ["panel.border"] = c.bg3,
+    ["panelTitle.activeForeground"] = c.fg, ["panelTitle.inactiveForeground"] = c.grey,
+    ["panelTitle.activeBorder"] = c.blue,
+    -- controls
+    ["focusBorder"] = a(c.blue, "80"), ["foreground"] = c.fg, ["descriptionForeground"] = c.light_grey,
+    ["errorForeground"] = c.red, ["icon.foreground"] = c.fg, ["widget.shadow"] = a(c.black, "40"),
+    ["selection.background"] = c.bg3, ["textLink.foreground"] = c.blue, ["textLink.activeForeground"] = c.blue,
+    ["textPreformat.foreground"] = c.green, ["textBlockQuote.background"] = c.bg1,
+    ["button.background"] = c.bg_blue, ["button.foreground"] = c.sel_fg, ["button.hoverBackground"] = c.blue,
+    ["button.secondaryBackground"] = c.bg3, ["button.secondaryForeground"] = c.fg,
+    ["input.background"] = c.bg1, ["input.foreground"] = c.fg, ["input.border"] = c.bg3,
+    ["input.placeholderForeground"] = c.grey, ["inputOption.activeBorder"] = c.blue,
+    ["dropdown.background"] = c.bg1, ["dropdown.border"] = c.bg3, ["dropdown.foreground"] = c.fg,
+    ["checkbox.background"] = c.bg1, ["checkbox.border"] = c.bg3,
+    ["scrollbarSlider.background"] = a(c.grey, "40"), ["scrollbarSlider.hoverBackground"] = a(c.grey, "60"),
+    ["scrollbarSlider.activeBackground"] = a(c.grey, "80"), ["scrollbar.shadow"] = a(c.black, "00"),
+    ["progressBar.background"] = c.blue,
+    ["notifications.background"] = c.bg1, ["notifications.border"] = c.bg3,
+    ["notificationCenterHeader.background"] = c.bg_d,
+    ["minimap.selectionHighlight"] = c.bg3, ["minimap.findMatchHighlight"] = c.orange,
+    ["editorOverviewRuler.border"] = c.bg0,
+    -- integrated terminal: same colours as the terminal extras
+    ["terminal.background"] = c.bg0, ["terminal.foreground"] = c.fg,
+    ["terminalCursor.foreground"] = c.fg, ["terminal.selectionBackground"] = c.bg3,
+  }
+  local ansi = { "Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White" }
+  for i, n in ipairs(ansi) do
+    colors["terminal.ansi" .. n] = c.ansi[i - 1]
+    colors["terminal.ansiBright" .. n] = c.ansi[i + 7]
+  end
+
+  -- TextMate scopes, each mapped to the treesitter capture it matches in Neovim
+  local function rule(name, fg, scope, style)
+    return { name = name, scope = scope, settings = { foreground = fg, fontStyle = style } }
+  end
+  local tokens = {
+    rule("@comment", c.grey, { "comment", "punctuation.definition.comment", "string.quoted.docstring.multi.python" }, "italic"),
+    rule("@string", c.green, { "string", "punctuation.definition.string", "markup.inline.raw", "markup.fenced_code.block" }),
+    rule("@string.escape", c.red, { "constant.character.escape", "string.regexp constant.character.escape" }),
+    rule("@string.regexp", c.orange, { "string.regexp" }),
+    rule("@number / @boolean", c.orange, { "constant.numeric", "constant.language", "constant.character",
+      "keyword.other.unit" }),
+    rule("@constant", c.orange, { "constant.other", "variable.other.enummember",
+      "entity.name.constant", "support.constant" }),
+    rule("@keyword", c.purple, { "keyword", "storage", "storage.type", "storage.modifier", "keyword.control",
+      "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python",
+      "keyword.operator.word", "keyword.other.using", "keyword.other.import", "meta.preprocessor",
+      "punctuation.definition.directive" }),
+    rule("@operator", c.fg, { "keyword.operator", "punctuation.accessor", "punctuation.separator.key-value" }),
+    rule("@function", c.blue, { "entity.name.function", "support.function", "meta.function-call.generic",
+      "variable.function", "meta.function-call entity.name.function" }),
+    rule("@function.builtin", c.cyan, { "support.function.builtin", "support.function.magic",
+      "entity.name.function.macro", "entity.name.function.preprocessor", "support.function.macro" }),
+    rule("@type", c.yellow, { "entity.name.type", "entity.name.class", "support.class", "support.type",
+      "entity.other.inherited-class", "entity.name.namespace", "entity.name.module", "storage.type.java",
+      "entity.name.type.module", "entity.name.scope-resolution" }),
+    rule("@type.builtin", c.orange, { "support.type.primitive", "support.type.builtin", "storage.type.primitive",
+      "storage.type.built-in", "entity.name.type.primitive", "keyword.type" }),
+    rule("@constructor", c.yellow, { "entity.name.function.constructor", "meta.class entity.name.function.constructor" }),
+    rule("@variable", c.fg, { "variable", "variable.other", "variable.other.readwrite", "meta.definition.variable" }),
+    rule("@variable.builtin", c.red, { "variable.language", "support.variable.self" }),
+    rule("@variable.parameter", c.red, { "variable.parameter", "meta.parameter variable",
+      "entity.name.variable.parameter" }),
+    rule("@property", c.cyan, { "variable.other.property", "variable.other.object.property", "support.variable.property",
+      "meta.object-literal.key", "variable.other.member", "variable.object.property", "entity.name.variable.field", "support.type.property-name",
+      "entity.other.attribute-name.id.css" }),
+    rule("@label", c.red, { "entity.name.label" }),
+    rule("@punctuation", c.light_grey, { "punctuation", "meta.brace", "punctuation.separator",
+      "punctuation.terminator", "punctuation.section" }),
+    rule("@punctuation.special", c.red, { "punctuation.definition.template-expression",
+      "punctuation.section.embedded", "punctuation.definition.interpolation" }),
+    rule("@attribute", c.cyan, { "entity.name.function.decorator", "meta.decorator", "meta.attribute",
+      "punctuation.decorator", "storage.type.annotation" }),
+    rule("@tag", c.purple, { "entity.name.tag", "punctuation.definition.tag", "support.class.component" }),
+    rule("@tag.attribute", c.yellow, { "entity.other.attribute-name" }),
+    rule("@string.special.symbol", c.cyan, { "constant.other.symbol" }),
+    rule("@markup.heading", c.orange, { "markup.heading", "entity.name.section" }, "bold"),
+    rule("@markup.strong", c.fg, { "markup.bold" }, "bold"),
+    rule("@markup.italic", c.fg, { "markup.italic" }, "italic"),
+    rule("@markup.strikethrough", c.fg, { "markup.strikethrough" }, "strikethrough"),
+    rule("@markup.link", c.blue, { "markup.underline.link", "string.other.link" }),
+    rule("@markup.link.url", c.cyan, { "markup.underline.link.markdown", "meta.link.inline.markdown markup.underline.link" }, "underline"),
+    rule("@markup.list", c.red, { "punctuation.definition.list", "beginning.punctuation.definition.list" }),
+    rule("@markup.quote", c.grey, { "markup.quote" }, "italic"),
+    rule("@diff.plus", c.green, { "markup.inserted", "meta.diff.header.to-file" }),
+    rule("@diff.minus", c.red, { "markup.deleted", "meta.diff.header.from-file" }),
+    rule("@diff.delta", c.blue, { "markup.changed" }),
+    rule("DiffFile", c.cyan, { "meta.diff.range", "meta.diff.header" }),
+    rule("Error", c.red, { "invalid", "invalid.illegal" }),
+  }
+  -- same as the @lsp.* links in highlights.lua
+  local semantic = {
+    comment = { foreground = c.grey, italic = true },
+    enum = c.yellow, interface = c.yellow, typeParameter = c.yellow, class = c.yellow, type = c.yellow,
+    namespace = c.yellow, enumMember = c.orange, keyword = c.purple, parameter = c.red,
+    property = c.cyan, variable = c.fg, macro = c.cyan, method = c.blue, ["function"] = c.blue,
+    number = c.orange, builtinType = c.orange,
+    ["variable.defaultLibrary"] = c.red, ["variable.static"] = c.orange,
+    ["property.readonly"] = c.cyan,
+    ["function.defaultLibrary"] = c.blue, ["method.defaultLibrary"] = c.blue,
+  }
+  return to_json({
+    ["$schema"] = "vscode://schemas/color-theme",
+    name = vscode_name(c.style),
+    type = light and "light" or "dark",
+    semanticHighlighting = true,
+    colors = colors,
+    tokenColors = tokens,
+    semanticTokenColors = semantic,
+  }) .. "\n"
+end }
+
 -- build every file in memory: { ["extras/kitty/onedark_dark.conf"] = "..." }
 local files = {}
 for tool, t in pairs(tools) do
   for _, style in ipairs(styles) do
-    files["extras/" .. tool .. "/onedark_" .. style .. t.ext] = t.gen(colors_for(style))
+    files["extras/" .. (t.dir or tool) .. "/onedark_" .. style .. t.ext] = t.gen(colors_for(style))
   end
 end
 

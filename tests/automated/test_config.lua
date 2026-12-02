@@ -86,15 +86,20 @@ end)
 test("toggle cycles through every style and back to dark", function()
   reset()
   local seen = {}
-  -- the first press keeps 'dark' (toggle_style_index starts at 0), so 8 presses cover all 7 styles
-  for _ = 1, 8 do
+  for _ = 1, 7 do
     require('onedark').toggle()
     local style = vim.g.onedark_config.style
     table.insert(seen, style)
     eq(vim.o.background, style == 'light' and 'light' or 'dark', "background for " .. style)
     eq(bg_of('Normal'), hex(palette[style].bg0), "Normal bg for " .. style)
   end
-  eq(table.concat(seen, ","), "dark,darker,cool,deep,warm,warmer,light,dark", "toggle order")
+  eq(table.concat(seen, ","), "darker,cool,deep,warm,warmer,light,dark", "toggle order")
+end)
+
+test("toggle starts from the style chosen in setup", function()
+  reset({ style = 'warm' })
+  require('onedark').toggle()
+  eq(vim.g.onedark_config.style, 'warmer', "style after first press")
 end)
 
 test("Snacks picker has no background when transparent", function()

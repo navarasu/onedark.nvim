@@ -40,8 +40,14 @@ end
 
 ---Toggle between onedark styles
 function M.toggle()
-    local index = vim.g.onedark_config.toggle_style_index + 1
-    if index > #vim.g.onedark_config.toggle_style_list then index = 1 end
+    -- start from the current style, so the first press always changes it
+    local list = vim.g.onedark_config.toggle_style_list
+    local index = vim.g.onedark_config.toggle_style_index
+    for i, style in ipairs(list) do
+        if style == vim.g.onedark_config.style then index = i end
+    end
+    index = index + 1
+    if index > #list then index = 1 end
     M.set_options('style', vim.g.onedark_config.toggle_style_list[index])
     M.set_options('toggle_style_index', index)
     if vim.g.onedark_config.style == 'light' then

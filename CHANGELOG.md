@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   selection blue, with readable text in dark and light styles.
 - Light styles: the selected completion item (`PmenuSel`) and `ToolbarButton` used light text on light blue
   (contrast 2.3). They now use the dark text colour (contrast 4.6+). Dark styles are unchanged.
+- Light styles: search matches (`Search`), vim-sneak labels and the mini.tabline tab page section used
+  light text on light yellow (contrast 1.5). They now use the dark text colour. Dark styles are unchanged.
 
 ---
 

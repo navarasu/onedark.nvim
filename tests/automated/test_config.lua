@@ -156,14 +156,14 @@ test("terminal black and white follow the background", function()
   eq(vim.g.terminal_color_15, palette.light.fg, "light: color15 is fg")
 end)
 
-test("selected menu item is readable in every style", function()
+test("selection and search text is readable in every style", function()
   local function lum(n) local t = {} for i, sh in ipairs({ 16, 8, 0 }) do local x = bit.band(bit.rshift(n, sh), 255) / 255; t[i] = x <= 0.04045 and x / 12.92 or ((x + 0.055) / 1.055) ^ 2.4 end return 0.2126 * t[1] + 0.7152 * t[2] + 0.0722 * t[3] end
   local function cr(a, b) local x, y = lum(a), lum(b); if x < y then x, y = y, x end return (x + 0.05) / (y + 0.05) end
   for _, bg in ipairs({ 'dark', 'light' }) do
     for _, style in ipairs({ 'dark', 'darker', 'cool', 'deep', 'warm', 'warmer' }) do
       reset({ style = style })
       vim.o.background = bg
-      for _, group in ipairs({ 'PmenuSel', 'ToolbarButton' }) do
+      for _, group in ipairs({ 'PmenuSel', 'ToolbarButton', 'Search', 'Sneak', 'SneakLabel', 'MiniTablineTabpagesection' }) do
         local h = vim.api.nvim_get_hl(0, { name = group })
         local ratio = cr(h.fg, h.bg)
         assert(ratio >= 4.5, string.format("%s in %s/%s: contrast %.2f", group, style, bg, ratio))

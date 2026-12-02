@@ -15,7 +15,7 @@ local function vim_highlights(highlights)
     end
 end
 
--- text on a bg_blue selection: bg0 on dark styles, fg on light ones (bg0 on light blue is too faint)
+-- text on bg_blue / bg_yellow (selection, search): bg0 on dark styles, fg on light ones (bg0 there is too faint)
 local sel_fg = vim.o.background == 'light' and c.fg or c.bg0
 
 local colors = {
@@ -76,7 +76,7 @@ hl.common = {
     MoreMsg = {fg = c.blue, fmt = "bold"},
     CurSearch = {fg = c.bg0, bg = c.orange},
     IncSearch = {fg = c.bg0, bg = c.orange},
-    Search = {fg = c.bg0, bg = c.bg_yellow},
+    Search = {fg = sel_fg, bg = c.bg_yellow},
     Substitute = {fg = c.bg0, bg = c.green},
     MatchParen = {fg = c.none, bg = c.bg3},
     NonText = {fg = c.grey},
@@ -825,7 +825,7 @@ hl.plugins.mini = {
     MiniTablineModifiedCurrent = { fg = c.orange, fmt = "bold,italic" },
     MiniTablineModifiedHidden = { fg = c.light_grey, bg = c.bg1, fmt = "italic" },
     MiniTablineModifiedVisible = { fg = c.yellow, bg = c.bg0, fmt = "italic" },
-    MiniTablineTabpagesection = { fg = c.bg0, bg = c.bg_yellow },
+    MiniTablineTabpagesection = { fg = sel_fg, bg = c.bg_yellow },
     MiniTablineVisible = { fg = c.light_grey, bg = c.bg0 },
 
     MiniTestEmphasis = { fmt = "bold" },

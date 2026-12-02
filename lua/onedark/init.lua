@@ -18,20 +18,20 @@ function M.colorscheme()
     if vim.fn.exists("syntax_on") then vim.cmd("syntax reset") end
     vim.o.termguicolors = true
     local cfg = vim.g.onedark_config
-    -- remember the last dark style, so `:set bg=dark` can return to it
-    if cfg.style ~= 'light' then M.set_options('dark_style', cfg.style) end
-    if vim.o.background == 'light' then
-        M.set_options('style', 'light')
-    elseif cfg.style == 'light' then
+    -- remember the last non-light style, so `:set bg=dark` can return to it
+    if cfg.style ~= 'light' then
+        M.set_options('dark_style', cfg.style)
+    elseif vim.o.background == 'dark' then
         if cfg.last_background == 'light' then
             -- background was switched from light to dark: leave the light style
-            M.set_options('style', vim.g.onedark_config.dark_style or 'dark')
+            M.set_options('style', cfg.dark_style or 'dark')
         else
             -- light style chosen in setup(): make the background match
             -- (`hi clear` unset colors_name above, so this does not reload the colorscheme)
             vim.o.background = 'light'
         end
     end
+    -- any other style keeps its name; with background=light it uses its light version (see colors.lua)
     M.set_options('last_background', vim.o.background)
     vim.g.colors_name = "onedark"
     require('onedark.highlights').setup()
@@ -48,11 +48,14 @@ function M.toggle()
     end
     index = index + 1
     if index > #list then index = 1 end
-    M.set_options('style', vim.g.onedark_config.toggle_style_list[index])
+    local previous = vim.g.onedark_config.style
+    M.set_options('style', list[index])
     M.set_options('toggle_style_index', index)
-    if vim.g.onedark_config.style == 'light' then
+    -- the 'light' style switches to a light background; leaving it switches back to dark.
+    -- Other styles keep the current background, so toggling in light mode cycles the light versions.
+    if list[index] == 'light' then
         vim.o.background = 'light'
-    else
+    elseif previous == 'light' then
         vim.o.background = 'dark'
     end
     vim.api.nvim_command('colorscheme onedark')
@@ -60,7 +63,7 @@ end
 
 local default_config = {
     -- Main options --
-    style = 'dark',    -- choose between 'dark', 'darker', 'cool', 'deep', 'warm', 'warmer' and 'light'
+    style = 'dark',    -- choose between 'dark', 'darker', 'cool', 'deep', 'warm', 'warmer' and 'light' (with background=light every style uses its light version)
     toggle_style_key = nil,
     toggle_style_list = M.styles_list,
     transparent = false,     -- don't set background

@@ -27,6 +27,7 @@ local function reset(opts)
   vim.o.background = 'dark'
   require('onedark').setup(vim.tbl_extend('force', { style = 'dark', highlights = {} }, opts or {}))
   require('onedark').set_options('highlights', (opts or {}).highlights or {})
+  require('onedark').set_options('dark_style', nil)
   require('onedark').load()
 end
 
@@ -37,9 +38,9 @@ print(string.rep("=", 60) .. "\n")
 test("set bg=light then bg=dark returns to dark (fix #260)", function()
   reset()
   vim.o.background = 'light'
-  eq(vim.g.onedark_config.style, 'light', "style after bg=light")
+  eq(vim.g.onedark_config.style, 'dark', "style is kept after bg=light")
+  eq(bg_of('Normal'), hex(palette.light.bg0), "dark's light version is light")
   vim.o.background = 'dark'
-  eq(vim.g.onedark_config.style, 'dark', "style after bg=dark")
   eq(bg_of('Normal'), hex(palette.dark.bg0), "Normal bg after bg=dark")
 end)
 
@@ -49,6 +50,42 @@ test("bg=dark restores the chosen dark style, not the default (fix #260)", funct
   vim.o.background = 'dark'
   eq(vim.g.onedark_config.style, 'darker', "style after round trip")
   eq(bg_of('Normal'), hex(palette.darker.bg0), "Normal bg after round trip")
+end)
+
+test("every style has its own light version with bg=light", function()
+  for _, style in ipairs({ 'darker', 'cool', 'deep', 'warm', 'warmer' }) do
+    reset({ style = style })
+    vim.o.background = 'light'
+    eq(vim.g.onedark_config.style, style, "style kept for " .. style)
+    eq(bg_of('Normal'), hex(palette['light_' .. style].bg0), "Normal bg for " .. style .. " light")
+    eq(vim.api.nvim_get_hl(0, { name = 'Keyword' }).fg, hex(palette['light_' .. style].purple), "Keyword for " .. style .. " light")
+  end
+end)
+
+test("light versions are distinct and keep the sidebar darker", function()
+  local seen = {}
+  for _, name in ipairs({ 'light', 'light_darker', 'light_cool', 'light_deep', 'light_warm', 'light_warmer' }) do
+    local p = palette[name]
+    assert(not seen[p.bg0], name .. " bg0 repeats " .. tostring(seen[p.bg0]))
+    seen[p.bg0] = name
+    assert(hex(p.bg_d) < hex(p.bg0), name .. " sidebar should be darker than the editor")
+  end
+end)
+
+test("style='light' then bg=dark goes back to dark", function()
+  reset({ style = 'light' })
+  vim.o.background = 'dark'
+  eq(vim.g.onedark_config.style, 'dark', "style")
+  eq(bg_of('Normal'), hex(palette.dark.bg0), "Normal bg")
+end)
+
+test("toggle in light mode cycles the light versions", function()
+  reset()
+  vim.o.background = 'light'
+  require('onedark').toggle()
+  eq(vim.g.onedark_config.style, 'darker', "style after first press")
+  eq(vim.o.background, 'light', "background stays light")
+  eq(bg_of('Normal'), hex(palette.light_darker.bg0), "Normal bg")
 end)
 
 test("setup({style='light'}) loads light even when bg=dark (fix #173)", function()

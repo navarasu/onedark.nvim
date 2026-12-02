@@ -1,6 +1,6 @@
 # One Dark Classic
 
-The One Dark and One Light themes from [onedark.nvim](https://github.com/navarasu/onedark.nvim), the Neovim theme.
+The One Dark and One Light themes from [onedark.nvim](https://github.com/navarasu/onedark.nvim) (github.com/navarasu/onedark.nvim), the Neovim theme.
 Six dark styles, each with a light version: 12 themes with the same colours as the editor.
 
 ![One Dark Classic](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-dark.png)

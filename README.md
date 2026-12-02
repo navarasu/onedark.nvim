@@ -304,20 +304,107 @@ require('lualine').setup {
 ## Extras
 
 Matching themes for your terminal and tools, in all 7 styles, are in [extras/](extras).
-Each file is named `onedark_<style>`, for example `onedark_darker`.
+Each file is named `onedark_<style>`. The examples below use `dark`: replace it with
+`darker`, `cool`, `deep`, `warm`, `warmer` or `light`, and use the same style as in Neovim.
 
-| Tool | How to use |
-|---|---|
-| [Ghostty](extras/ghostty) | Copy to `~/.config/ghostty/themes/`, then set `theme = onedark_dark` |
-| [kitty](extras/kitty) | Add `include onedark_dark.conf` to `kitty.conf` |
-| [Alacritty](extras/alacritty) | Add `import = ["path/to/onedark_dark.toml"]` under `[general]` |
-| [WezTerm](extras/wezterm) | Copy to `~/.config/wezterm/colors/`, then `config.color_scheme = "OneDark Dark"` |
-| [iTerm2](extras/iterm) | Profiles → Colors → Color Presets → Import |
-| [Windows Terminal](extras/windows_terminal) | Add the JSON to `schemes` in `settings.json` |
-| [tmux](extras/tmux) | Add `source-file path/to/onedark_dark.tmux` to `tmux.conf` |
-| [fzf](extras/fzf) | Add `source path/to/onedark_dark.sh` to your shell config |
-| [lazygit](extras/lazygit) | Merge the `gui.theme` block into lazygit's `config.yml` |
-| [delta](extras/delta) | Add `[include] path = path/to/onedark_dark.gitconfig` and `[delta] features = onedark-dark` to `~/.gitconfig` |
+<details>
+<summary><b>Ghostty</b></summary>
+
+```sh
+mkdir -p ~/.config/ghostty/themes
+curl -fsSL -o ~/.config/ghostty/themes/onedark_dark https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/ghostty/onedark_dark
+```
+Then add `theme = onedark_dark` to `~/.config/ghostty/config`.
+</details>
+
+<details>
+<summary><b>kitty</b></summary>
+
+```sh
+mkdir -p ~/.config/kitty
+curl -fsSL -o ~/.config/kitty/onedark_dark.conf https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/kitty/onedark_dark.conf
+```
+Then add `include onedark_dark.conf` to `~/.config/kitty/kitty.conf`.
+</details>
+
+<details>
+<summary><b>Alacritty</b></summary>
+
+```sh
+mkdir -p ~/.config/alacritty/themes
+curl -fsSL -o ~/.config/alacritty/themes/onedark_dark.toml https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/alacritty/onedark_dark.toml
+```
+Then add this to `~/.config/alacritty/alacritty.toml` (Alacritty 0.14+; on older versions put `import` at the top level):
+```toml
+[general]
+import = ["~/.config/alacritty/themes/onedark_dark.toml"]
+```
+Alacritty reloads the config as soon as you save.
+</details>
+
+<details>
+<summary><b>WezTerm</b></summary>
+
+```sh
+mkdir -p ~/.config/wezterm/colors
+curl -fsSL -o ~/.config/wezterm/colors/onedark_dark.toml https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/wezterm/onedark_dark.toml
+```
+Then set `config.color_scheme = "OneDark Dark"` in `~/.wezterm.lua` (the name is `OneDark Darker`, `OneDark Cool` and so on for the other styles).
+</details>
+
+<details>
+<summary><b>iTerm2</b></summary>
+
+Download [onedark_dark.itermcolors](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/iterm/onedark_dark.itermcolors), then in iTerm2 open
+Settings → Profiles → Colors → Color Presets → Import, and pick the file.
+</details>
+
+<details>
+<summary><b>Windows Terminal</b></summary>
+
+Open Settings → Open JSON file, and paste the contents of
+[onedark_dark.json](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/windows_terminal/onedark_dark.json) into the `schemes` list.
+Then set `"colorScheme": "OneDark Dark"` in your profile.
+</details>
+
+<details>
+<summary><b>tmux</b></summary>
+
+```sh
+mkdir -p ~/.config/tmux
+curl -fsSL -o ~/.config/tmux/onedark_dark.tmux https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/tmux/onedark_dark.tmux
+echo 'source-file ~/.config/tmux/onedark_dark.tmux' >> ~/.tmux.conf
+tmux source-file ~/.tmux.conf
+```
+Only colours are set; your status line layout is kept.
+</details>
+
+<details>
+<summary><b>fzf</b></summary>
+
+```sh
+mkdir -p ~/.config/fzf
+curl -fsSL -o ~/.config/fzf/onedark_dark.sh https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/fzf/onedark_dark.sh
+echo 'source ~/.config/fzf/onedark_dark.sh' >> ~/.zshrc   # or ~/.bashrc
+```
+</details>
+
+<details>
+<summary><b>lazygit</b></summary>
+
+Copy the `gui.theme` block from [onedark_dark.yml](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/lazygit/onedark_dark.yml) into lazygit's
+`config.yml` (run `lazygit --print-config-dir` to find it).
+</details>
+
+<details>
+<summary><b>delta</b></summary>
+
+```sh
+curl -fsSL -o ~/.config/delta-onedark_dark.gitconfig https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/delta/onedark_dark.gitconfig
+git config --global --add include.path ~/.config/delta-onedark_dark.gitconfig
+git config --global delta.features onedark-dark
+```
+</details>
 
 The files are generated from the theme's palette, so they always match the editor. After changing
 `lua/onedark/palette.lua`, run `nvim -l scripts/extras.lua`.

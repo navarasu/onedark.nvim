@@ -11,10 +11,14 @@
     <a href="#default-configuration">Configuration</a>
     <span> | </span>
     <a href="#customization">Customization</a>
+    <span> | </span>
+    <a href="#extras">Extras</a>
     <span> &nbsp;&nbsp;&nbsp; &nbsp; </span>
 </div></h4>
 
-**Dark** and **Light** Themes for neovim >= 0.9 based on [Atom One Dark](https://github.com/atom/atom/tree/master/packages/one-dark-ui) & [Atom One Light](https://github.com/atom/atom/tree/master/packages/one-light-ui) theme written in lua with [TreeSitter](https://github.com/nvim-treesitter/nvim-treesitter) syntax highlight.
+**Dark** and **Light** themes for Neovim >= 0.9, based on [Atom One Dark](https://github.com/atom/atom/tree/master/packages/one-dark-ui) & [Atom One Light](https://github.com/atom/atom/tree/master/packages/one-light-ui), written in Lua with [TreeSitter](https://github.com/nvim-treesitter/nvim-treesitter) syntax highlighting.
+
+Also available for **Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta**, in every style. See [Extras](#extras).
 
 ### Requirements
 - **Neovim 0.9.0+** - For modern TreeSitter captures, LSP semantic tokens, and full feature support
@@ -22,7 +26,7 @@
 - *For Vim / Neovim < 0.5, prefer [joshdick/onedark.vim](https://github.com/joshdick/onedark.vim)*
 
 ### Features
-  * 8 theme styles (One Dark + 5 variants) and (One Light + 1 variant)
+  * 12 theme styles: 6 dark styles (dark, darker, cool, deep, warm, warmer), each with a light version (Refer [Themes](#themes))
   * Supporting multiple plugins with hand picked proper colors
   * Customize `Colors`, `Highlights` and `Code style` of the theme as you like (Refer [Customization](#customization))
   * Matching themes for Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta (Refer [Extras](#extras))

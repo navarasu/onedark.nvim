@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 
 - VS Code extension with all 12 themes, generated from the palette (`extras/vscode`)
+- New "One Dark Classic" logo, used in the README and as the VS Code extension icon (`.github/logo`)
 
 ---
 

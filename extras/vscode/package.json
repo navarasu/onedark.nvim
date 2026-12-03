@@ -2,7 +2,7 @@
   "name": "onedark-classic",
   "displayName": "One Dark Classic",
   "description": "One Dark & Light themes from github.com/navarasu/onedark.nvim: 6 styles, each with a light version. Also for Neovim, Ghostty, kitty, Alacritty, WezTerm, iTerm2 and tmux.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "navarasu",
   "license": "MIT",
   "icon": "icon.png",

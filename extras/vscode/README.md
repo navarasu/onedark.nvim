@@ -1,22 +1,22 @@
 # One Dark Classic
 
-The One Dark Classic themes from [onedark.nvim](https://github.com/navarasu/onedark.nvim) (github.com/navarasu/onedark.nvim), the Neovim theme.
+The One Dark and One Light themes from [onedark.nvim](https://github.com/navarasu/onedark.nvim) (github.com/navarasu/onedark.nvim), the Neovim theme.
 Six dark styles, each with a light version: 12 themes with the same colours as the editor.
 
 ![One Dark Classic](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-dark.png)
 
-![One Dark Classic - Light](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-light.png)
+![One Light Classic](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-light.png)
 
 ## Themes
 
 | Dark | Light |
 |---|---|
-| One Dark Classic | One Dark Classic - Light |
-| One Dark Classic - Darker | One Dark Classic - Darker Light |
-| One Dark Classic - Cool | One Dark Classic - Cool Light |
-| One Dark Classic - Deep | One Dark Classic - Deep Light |
-| One Dark Classic - Warm | One Dark Classic - Warm Light |
-| One Dark Classic - Warmer | One Dark Classic - Warmer Light |
+| One Dark Classic | One Light Classic |
+| One Darker | One Light Darker |
+| One Dark Cool | One Light Cool |
+| One Dark Deep | One Light Deep |
+| One Dark Warm | One Light Warm |
+| One Dark Warmer | One Light Warmer |
 
 Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
 
@@ -24,8 +24,8 @@ To switch between a dark style and its light version with your system appearance
 
 ```json
 "window.autoDetectColorScheme": true,
-"workbench.preferredDarkColorTheme": "One Dark Classic - Darker",
-"workbench.preferredLightColorTheme": "One Dark Classic - Darker Light"
+"workbench.preferredDarkColorTheme": "One Darker",
+"workbench.preferredLightColorTheme": "One Light Darker"
 ```
 
 ## Terminals and other tools

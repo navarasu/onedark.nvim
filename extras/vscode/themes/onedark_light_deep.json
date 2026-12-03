@@ -192,7 +192,7 @@
     "titleBar.inactiveForeground": "#939cad",
     "widget.shadow": "#10101240"
   },
-  "name": "One Dark Classic - Deep Light",
+  "name": "One Light Deep",
   "semanticHighlighting": true,
   "semanticTokenColors": {
     "builtinType": "#c27500",

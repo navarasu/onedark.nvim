@@ -192,7 +192,7 @@
     "titleBar.inactiveForeground": "#9f9a97",
     "widget.shadow": "#10101240"
   },
-  "name": "One Dark Classic - Warmer Light",
+  "name": "One Light Warmer",
   "semanticHighlighting": true,
   "semanticTokenColors": {
     "builtinType": "#b27d20",

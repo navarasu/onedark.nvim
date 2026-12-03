@@ -125,13 +125,15 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
   end)
 end
 
-test("themes are named One Dark Classic plus the style", function()
-  local want = { dark = "One Dark Classic", deep = "One Dark Classic - Deep", light = "One Dark Classic - Light",
+test("terminal themes are named One Dark Classic plus the style, VS Code keeps short names", function()
+  local want = { dark = "One Dark Classic - Dark", deep = "One Dark Classic - Deep", light = "One Dark Classic - Light",
                  light_deep = "One Dark Classic - Deep Light", darker = "One Dark Classic - Darker" }
   for style, name in pairs(want) do
-    local got = vim.json.decode(read("vscode/themes/onedark_" .. style .. ".json")).name
+    local got = vim.json.decode(read("windows_terminal/onedark_" .. style .. ".json")).name
     assert(got == name, style .. ": " .. got)
   end
+  assert(vim.json.decode(read("vscode/themes/onedark_darker.json")).name == "One Darker", "vscode darker")
+  assert(vim.json.decode(read("vscode/themes/onedark_light_deep.json")).name == "One Light Deep", "vscode light_deep")
 end)
 
 test("package.json lists exactly the 12 themes", function()

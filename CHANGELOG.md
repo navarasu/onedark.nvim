@@ -14,8 +14,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- VS Code, Sublime Text, WezTerm and Windows Terminal themes are named One Dark Classic plus the style,
-  for example "One Dark Classic - Deep" and "One Dark Classic - Deep Light"
+- WezTerm and Windows Terminal themes are named One Dark Classic plus the style, for example
+  "One Dark Classic - Dark", "One Dark Classic - Deep" and "One Dark Classic - Deep Light". VS Code and Sublime Text keep the short names,
+  since their themes come in a package called One Dark Classic
 
 ---
 

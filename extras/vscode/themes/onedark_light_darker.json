@@ -192,7 +192,7 @@
     "titleBar.inactiveForeground": "#999ba1",
     "widget.shadow": "#10101240"
   },
-  "name": "One Dark Classic - Darker Light",
+  "name": "One Light Darker",
   "semanticHighlighting": true,
   "semanticTokenColors": {
     "builtinType": "#b77b00",

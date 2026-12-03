@@ -14,15 +14,15 @@ local styles = { "dark", "darker", "cool", "deep", "warm", "warmer", "light",
 local ansi_keys = { "black", "red", "green", "yellow", "blue", "purple", "cyan", "fg",
                     "grey", "red", "green", "yellow", "blue", "purple", "cyan", "fg" }
 
--- Theme names: "One Dark Classic" is the family, the style follows a hyphen (same names everywhere):
--- "dark" -> "One Dark Classic", "deep" -> "One Dark Classic - Deep",
+-- Terminal theme names (each theme stands alone there): "One Dark Classic" is the family, then the style:
+-- "dark" -> "One Dark Classic - Dark", "deep" -> "One Dark Classic - Deep",
 -- "light" -> "One Dark Classic - Light", "light_deep" -> "One Dark Classic - Deep Light"
 local function theme_name(style)
   local light, rest = style:match("^(light)_?(.*)$")
   local variant = (light and rest or style):gsub("^%l", string.upper)
-  if variant == "Dark" or variant == "" then variant = nil end
+  if light and variant == "" then variant = nil end -- "light" -> "Light", not "Light Light"
   local suffix = table.concat(vim.tbl_filter(function(w) return w ~= nil end, { variant, light and "Light" or nil }), " ")
-  return suffix == "" and "One Dark Classic" or ("One Dark Classic - " .. suffix)
+  return "One Dark Classic - " .. suffix
 end
 
 local function colors_for(style)
@@ -272,6 +272,15 @@ local function to_json(v, indent)
   return (vim.json.encode(v):gsub("\\/", "/"))
 end
 
+-- VS Code and Sublime Text: the themes ship inside a package called One Dark Classic, so they keep short names
+-- "dark" -> "One Dark Classic", "darker" -> "One Darker", "light_warm" -> "One Light Warm"
+local function vscode_name(style)
+  local special = { dark = "One Dark Classic", light = "One Light Classic", darker = "One Darker" }
+  if special[style] then return special[style] end
+  local light, rest = style:match("^(light)_(.+)$")
+  return (light and "One Light " or "One Dark ") .. ((rest or style):gsub("^%l", string.upper))
+end
+
 -- TextMate scopes, each mapped to the treesitter capture it matches in Neovim (VS Code and Sublime Text)
 local function token_rules(c)
   local function rule(name, fg, scope, style)
@@ -458,7 +467,7 @@ tools.vscode = { ext = ".json", dir = "vscode/themes", gen = function(c)
   }
   return to_json({
     ["$schema"] = "vscode://schemas/color-theme",
-    name = c.name,
+    name = vscode_name(c.style),
     type = light and "light" or "dark",
     semanticHighlighting = true,
     colors = colors,
@@ -477,7 +486,7 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
                           foreground = r.settings.foreground, font_style = style })
   end
   return to_json({
-    name = c.name,
+    name = vscode_name(c.style),
     author = "navarasu (https://github.com/navarasu/onedark.nvim)",
     globals = {
       background = c.bg0, foreground = c.fg, caret = c.fg,

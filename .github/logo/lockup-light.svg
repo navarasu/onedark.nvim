@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2680 512" role="img" aria-label="One Dark Classic">
+  <!-- App icon -->
+  <g>
+    <rect width="512" height="512" rx="108" fill="#1a212e"/>
+    <path d="M64 178 L164 104 Q176 96 176 112
+             V360 H112 V188 L80 210
+             Q64 220 64 204 Z" fill="#fafafa"/>
+    <rect x="192" y="96" width="80" height="54" rx="7" fill="#f65866"/>
+    <path d="M284 96 A164 164 0 0 1 397 142
+             L359 181 A110 110 0 0 0 284 150 Z" fill="#dd9046"/>
+    <path d="M405 150 A164 164 0 0 1 448 250
+             H394 A110 110 0 0 0 367 189 Z" fill="#efbd5d"/>
+    <path d="M448 262 A164 164 0 0 1 405 362
+             L367 323 A110 110 0 0 0 394 262 Z" fill="#8bcd5b"/>
+    <path d="M397 370 A164 164 0 0 1 284 416
+             V362 A110 110 0 0 0 359 331 Z" fill="#34bfd0"/>
+    <rect x="192" y="362" width="80" height="54" rx="7" fill="#41a7fc"/>
+    <rect x="112" y="374" width="68" height="42" rx="7" fill="#c75ae8"/>
+    <path d="M230 225 L200 256 L230 287
+             M322 225 L352 256 L322 287" fill="none" stroke="#fafafa" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M288 211 L264 301" fill="none" stroke="#34bfd0" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <!-- Divider -->
+  <rect x="560" y="136" width="8" height="240" rx="4" fill="#1a212e"/>
+  <!-- One -->
+  <g fill="#1a212e" fill-rule="evenodd" transform="translate(616 172) scale(1.65)">
+    <!-- O -->
+    <path d="M52 0 C21 0 0 22 0 52
+             C0 82 21 104 52 104
+             C83 104 104 82 104 52
+             C104 22 83 0 52 0 Z
+             M52 19 C71 19 83 32 83 52
+             C83 72 71 85 52 85
+             C33 85 21 72 21 52
+             C21 32 33 19 52 19 Z"/>
+    <!-- n -->
+    <path transform="translate(116 0)" d="M0 28 H19 V38
+             Q28 26 44 26
+             Q72 26 72 57
+             V102 H52 V61
+             Q52 44 37 44
+             Q20 44 20 63
+             V102 H0 Z"/>
+    <!-- e -->
+    <path transform="translate(200 0)" d="M40 26 C16 26 0 43 0 65
+             C0 89 17 104 42 104
+             Q63 104 76 90
+             L64 78 Q55 88 42 88
+             Q23 88 20 72 H79
+             V64 C79 40 64 26 40 26 Z
+             M20 57 Q24 42 40 42
+             Q56 42 59 57 Z"/>
+  </g>
+  <!-- Dark -->
+  <g fill="#1a212e" fill-rule="evenodd" transform="translate(1142.35 172) scale(1.65)">
+    <!-- D -->
+    <path d="M0 2 H40
+             C74 2 96 22 96 52
+             C96 82 74 102 40 102
+             H0 Z
+             M21 21 V83 H39
+             C62 83 75 71 75 52
+             C75 33 62 21 39 21 Z"/>
+    <!-- a -->
+    <path transform="translate(106 0)" d="M37 26 Q70 26 70 56
+             V102 H51 V94
+             Q42 104 26 104
+             Q0 104 0 81
+             Q0 57 34 57 H50 V54
+             Q50 42 35 42
+             Q22 42 12 50 L4 36
+             Q18 26 37 26 Z
+             M50 70 H34 Q19 70 19 80
+             Q19 90 32 90
+             Q50 90 50 76 Z"/>
+    <!-- r -->
+    <path transform="translate(188 0)" d="M0 28 H19 V40
+             Q29 26 48 26
+             V46 Q20 43 20 67
+             V102 H0 Z"/>
+    <!-- k -->
+    <path transform="translate(246 0)" d="M0 0 H20 V57
+             L48 28 H73 L42 61
+             L76 102 H51 L28 74
+             L20 82 V102 H0 Z"/>
+  </g>
+  <!-- Classic: deeper blue for light backgrounds -->
+  <g fill="#41a7fc" fill-rule="evenodd" transform="translate(1739.65 172) scale(1.65)">
+    <!-- C -->
+    <path d="M53 0 C22 0 0 22 0 52
+             C0 82 22 104 53 104
+             Q79 104 96 86
+             L82 72 Q70 85 53 85
+             C34 85 21 72 21 52
+             C21 32 34 19 53 19
+             Q70 19 82 32 L96 18
+             Q79 0 53 0 Z"/>
+    <!-- l -->
+    <path transform="translate(108 0)" d="M0 0 H20 V102 H0 Z"/>
+    <!-- a -->
+    <path transform="translate(140 0)" d="M37 26 Q70 26 70 56
+             V102 H51 V94
+             Q42 104 26 104
+             Q0 104 0 81
+             Q0 57 34 57 H50 V54
+             Q50 42 35 42
+             Q22 42 12 50 L4 36
+             Q18 26 37 26 Z
+             M50 70 H34 Q19 70 19 80
+             Q19 90 32 90
+             Q50 90 50 76 Z"/>
+    <!-- s -->
+    <path transform="translate(222 0)" d="M34 26 Q54 26 67 37
+             L57 51 Q45 42 34 42
+             Q20 42 20 50
+             Q20 56 37 60
+             Q68 66 68 82
+             Q68 104 34 104
+             Q12 104 0 91
+             L11 77 Q22 88 35 88
+             Q49 88 49 81
+             Q49 75 32 71
+             Q1 64 1 49
+             Q1 26 34 26 Z"/>
+    <!-- s -->
+    <path transform="translate(302 0)" d="M34 26 Q54 26 67 37
+             L57 51 Q45 42 34 42
+             Q20 42 20 50
+             Q20 56 37 60
+             Q68 66 68 82
+             Q68 104 34 104
+             Q12 104 0 91
+             L11 77 Q22 88 35 88
+             Q49 88 49 81
+             Q49 75 32 71
+             Q1 64 1 49
+             Q1 26 34 26 Z"/>
+    <!-- i -->
+    <path transform="translate(382 0)" d="M0 28 H20 V102 H0 Z
+             M10 0 A11 11 0 1 1 10 22
+             A11 11 0 1 1 10 0 Z"/>
+    <!-- c -->
+    <path transform="translate(414 0)" d="M40 26 C16 26 0 43 0 65
+             C0 88 16 104 40 104
+             Q61 104 73 90
+             L60 77 Q52 87 40 87
+             Q20 87 20 65
+             Q20 43 40 43
+             Q52 43 60 53 L73 40
+             Q61 26 40 26 Z"/>
+  </g>
+</svg>

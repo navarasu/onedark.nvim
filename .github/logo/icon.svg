@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="One Dark Classic">
+  <rect width="512" height="512" rx="108" fill="#1a212e"/>
+  <!-- Numeral 1 -->
+  <path d="M64 178 L164 104 Q176 96 176 112
+           V360 H112 V188 L80 210
+           Q64 220 64 204 Z" fill="#fafafa"/>
+  <!-- Segmented D -->
+  <rect x="192" y="96" width="80" height="54" rx="7" fill="#f65866"/>
+  <path d="M284 96
+           A164 164 0 0 1 397 142
+           L359 181
+           A110 110 0 0 0 284 150 Z" fill="#dd9046"/>
+  <path d="M405 150
+           A164 164 0 0 1 448 250
+           H394
+           A110 110 0 0 0 367 189 Z" fill="#efbd5d"/>
+  <path d="M448 262
+           A164 164 0 0 1 405 362
+           L367 323
+           A110 110 0 0 0 394 262 Z" fill="#8bcd5b"/>
+  <path d="M397 370
+           A164 164 0 0 1 284 416
+           V362
+           A110 110 0 0 0 359 331 Z" fill="#34bfd0"/>
+  <rect x="192" y="362" width="80" height="54" rx="7" fill="#41a7fc"/>
+  <rect x="112" y="374" width="68" height="42" rx="7" fill="#c75ae8"/>
+  <!-- Code brackets -->
+  <path d="M230 225 L200 256 L230 287
+           M322 225 L352 256 L322 287" fill="none" stroke="#fafafa" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Code slash -->
+  <path d="M288 211 L264 301" fill="none" stroke="#34bfd0" stroke-width="20" stroke-linecap="round"/>
+</svg>

@@ -1,7 +1,7 @@
 <h1 align="left">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/navarasu/onedark.nvim/assets/20145075/620d5f32-4788-4397-adb7-3fc3abc8bc29">
-  <img height="100" src="https://github.com/navarasu/onedark.nvim/assets/20145075/5dfe9607-977f-48d9-836f-88a556ec57a3">
+  <source media="(prefers-color-scheme: light)" srcset=".github/logo/lockup-light.svg">
+  <img height="90" alt="One Dark Classic" src=".github/logo/lockup-dark.svg">
 </picture>
 </h1>
 

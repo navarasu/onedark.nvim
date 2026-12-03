@@ -2,7 +2,7 @@
   "name": "onedark-classic",
   "displayName": "One Dark Classic",
   "description": "One Dark & Light themes from github.com/navarasu/onedark.nvim: 6 styles, each with a light version. Also for Neovim, Ghostty, kitty, Alacritty, WezTerm, iTerm2 and tmux.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "navarasu",
   "license": "MIT",
   "icon": "icon.png",
@@ -42,57 +42,57 @@
         "path": "./themes/onedark_dark.json"
       },
       {
-        "label": "One Darker",
+        "label": "One Dark Classic - Darker",
         "uiTheme": "vs-dark",
         "path": "./themes/onedark_darker.json"
       },
       {
-        "label": "One Dark Cool",
+        "label": "One Dark Classic - Cool",
         "uiTheme": "vs-dark",
         "path": "./themes/onedark_cool.json"
       },
       {
-        "label": "One Dark Deep",
+        "label": "One Dark Classic - Deep",
         "uiTheme": "vs-dark",
         "path": "./themes/onedark_deep.json"
       },
       {
-        "label": "One Dark Warm",
+        "label": "One Dark Classic - Warm",
         "uiTheme": "vs-dark",
         "path": "./themes/onedark_warm.json"
       },
       {
-        "label": "One Dark Warmer",
+        "label": "One Dark Classic - Warmer",
         "uiTheme": "vs-dark",
         "path": "./themes/onedark_warmer.json"
       },
       {
-        "label": "One Light Classic",
+        "label": "One Dark Classic - Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light.json"
       },
       {
-        "label": "One Light Darker",
+        "label": "One Dark Classic - Darker Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light_darker.json"
       },
       {
-        "label": "One Light Cool",
+        "label": "One Dark Classic - Cool Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light_cool.json"
       },
       {
-        "label": "One Light Deep",
+        "label": "One Dark Classic - Deep Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light_deep.json"
       },
       {
-        "label": "One Light Warm",
+        "label": "One Dark Classic - Warm Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light_warm.json"
       },
       {
-        "label": "One Light Warmer",
+        "label": "One Dark Classic - Warmer Light",
         "uiTheme": "vs",
         "path": "./themes/onedark_light_warmer.json"
       }

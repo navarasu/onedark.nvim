@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - New "One Dark Classic" logo, used in the README and as the VS Code extension icon (`.github/logo`)
 - Sublime Text colour schemes for all 12 themes, with the same syntax colours as the VS Code theme (`extras/sublime`)
 
+### Changed
+
+- VS Code, Sublime Text, WezTerm and Windows Terminal themes are named One Dark Classic plus the style,
+  for example "One Dark Classic - Deep" and "One Dark Classic - Deep Light"
+
 ---
 
 ## [v1.1.1] - 2026-12-02

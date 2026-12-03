@@ -28,7 +28,7 @@
     "tags_foreground": "#4078f2",
     "tags_options": "stippled_underline"
   },
-  "name": "One Light Classic",
+  "name": "One Dark Classic - Light",
   "rules": [
     {
       "font_style": "italic",

@@ -460,3 +460,7 @@ Pull requests are welcome 🎉👍.
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)
+
+---
+
+Made by [Navarasu](https://navarasu.com) · [navarasu.com](https://navarasu.com)

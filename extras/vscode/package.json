@@ -97,5 +97,9 @@
         "path": "./themes/onedark_light_warmer.json"
       }
     ]
+  },
+  "author": {
+    "name": "Navarasu",
+    "url": "https://navarasu.com"
   }
 }

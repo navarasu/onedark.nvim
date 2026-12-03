@@ -37,3 +37,7 @@ lazygit and delta. See [Extras](https://github.com/navarasu/onedark.nvim#extras)
 
 The themes are generated from the Neovim theme's palette. Please report problems at
 [navarasu/onedark.nvim](https://github.com/navarasu/onedark.nvim/issues).
+
+---
+
+Made by [Navarasu](https://navarasu.com) · [navarasu.com](https://navarasu.com)

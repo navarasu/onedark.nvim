@@ -18,7 +18,7 @@
 
 **Dark** and **Light** themes for Neovim >= 0.9, based on [Atom One Dark](https://github.com/atom/atom/tree/master/packages/one-dark-ui) & [Atom One Light](https://github.com/atom/atom/tree/master/packages/one-light-ui), written in Lua with [TreeSitter](https://github.com/nvim-treesitter/nvim-treesitter) syntax highlighting.
 
-Also available for **Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta**, in every style. See [Extras](#extras).
+Also available for **Sublime Text, Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta**, in every style. See [Extras](#extras).
 
 ### Requirements
 - **Neovim 0.9.0+** - For modern TreeSitter captures, LSP semantic tokens, and full feature support
@@ -29,7 +29,7 @@ Also available for **Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Termina
   * 12 theme styles: 6 dark styles (dark, darker, cool, deep, warm, warmer), each with a light version (Refer [Themes](#themes))
   * Supporting multiple plugins with hand picked proper colors
   * Customize `Colors`, `Highlights` and `Code style` of the theme as you like (Refer [Customization](#customization))
-  * Matching themes for Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta (Refer [Extras](#extras))
+  * Matching themes for Sublime Text, Ghostty, kitty, Alacritty, WezTerm, iTerm2, Windows Terminal, tmux, fzf, lazygit and delta (Refer [Extras](#extras))
   * Toggle the theme style without exiting Neovim using `toggle_style_key` (Refer [Config](#default-configuration))
 
 ## Themes
@@ -354,6 +354,17 @@ Install **One Dark Classic** from the [VS Code Marketplace](https://marketplace.
 or [Open VSX](https://open-vsx.org/extension/navarasu/onedark-classic), then pick a theme with **Preferences: Color Theme**.
 It has all 12 themes: One Dark Classic, One Darker, One Dark Cool, Deep, Warm and Warmer, and One Light Classic,
 Darker, Cool, Deep, Warm and Warmer.
+</details>
+
+<details>
+<summary><b>Sublime Text</b></summary>
+
+Open **Preferences > Browse Packages...**, download the scheme into the `User` folder, then pick it with
+**UI: Select Color Scheme**. On macOS:
+
+```sh
+curl -fsSL -o ~/Library/Application\ Support/Sublime\ Text/Packages/User/onedark_dark.sublime-color-scheme https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/sublime/onedark_dark.sublime-color-scheme
+```
 </details>
 
 <details>

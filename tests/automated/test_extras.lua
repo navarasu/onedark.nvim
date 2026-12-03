@@ -103,6 +103,28 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
   end)
 end
 
+for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "light",
+                         "light_darker", "light_cool", "light_deep", "light_warm", "light_warmer" }) do
+  local c = palette[style]
+  test("sublime scheme for " .. style, function()
+    local s = vim.json.decode(read("sublime/onedark_" .. style .. ".sublime-color-scheme"))
+    local vs = vim.json.decode(read("vscode/themes/onedark_" .. style .. ".json"))
+    assert(s.name == vs.name, "name " .. s.name)
+    assert(s.globals.background == c.bg0 and s.globals.foreground == c.fg, "editor colours")
+    assert(s.globals.line_highlight == c.bg1 and s.globals.selection == c.bg3, "line and selection")
+    local rules = {}
+    for _, r in ipairs(s.rules) do
+      for sc in r.scope:gmatch("[^,]+") do rules[vim.trim(sc)] = r end
+    end
+    assert(rules["comment"].foreground == c.grey and rules["comment"].font_style == "italic", "comment")
+    assert(rules["string"].foreground == c.green, "string")
+    assert(rules["keyword"].foreground == c.purple, "keyword")
+    assert(rules["entity.name.function"].foreground == c.blue, "function")
+    -- same token rules as the VS Code theme
+    assert(#s.rules == #vs.tokenColors, #s.rules .. " rules, vscode has " .. #vs.tokenColors)
+  end)
+end
+
 test("package.json lists exactly the 12 themes", function()
   assert(#pkg.contributes.themes == 12, #pkg.contributes.themes .. " themes")
 end)

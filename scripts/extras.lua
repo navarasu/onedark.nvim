@@ -272,6 +272,69 @@ local function vscode_name(style)
   return (light and "One Light " or "One Dark ") .. ((rest or style):gsub("^%l", string.upper))
 end
 
+-- TextMate scopes, each mapped to the treesitter capture it matches in Neovim (VS Code and Sublime Text)
+local function token_rules(c)
+  local function rule(name, fg, scope, style)
+    return { name = name, scope = scope, settings = { foreground = fg, fontStyle = style } }
+  end
+  local tokens = {
+    rule("@comment", c.grey, { "comment", "punctuation.definition.comment", "string.quoted.docstring.multi.python" }, "italic"),
+    rule("@string", c.green, { "string", "punctuation.definition.string", "markup.inline.raw", "markup.fenced_code.block" }),
+    rule("@string.escape", c.red, { "constant.character.escape", "string.regexp constant.character.escape" }),
+    rule("@string.regexp", c.orange, { "string.regexp" }),
+    rule("@number / @boolean", c.orange, { "constant.numeric", "constant.language", "constant.character",
+      "keyword.other.unit" }),
+    rule("@constant", c.orange, { "constant.other", "variable.other.enummember",
+      "entity.name.constant", "support.constant" }),
+    rule("@keyword", c.purple, { "keyword", "storage", "storage.type", "storage.modifier", "keyword.control",
+      "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python",
+      "keyword.operator.word", "keyword.other.using", "keyword.other.import", "meta.preprocessor",
+      "punctuation.definition.directive" }),
+    rule("@operator", c.fg, { "keyword.operator", "punctuation.accessor", "punctuation.separator.key-value" }),
+    rule("@function", c.blue, { "entity.name.function", "support.function", "meta.function-call.generic",
+      "variable.function", "meta.function-call entity.name.function" }),
+    rule("@function.builtin", c.cyan, { "support.function.builtin", "support.function.magic",
+      "entity.name.function.macro", "entity.name.function.preprocessor", "support.function.macro" }),
+    rule("@type", c.yellow, { "entity.name.type", "entity.name.class", "support.class", "support.type",
+      "entity.other.inherited-class", "entity.name.namespace", "entity.name.module", "storage.type.java",
+      "entity.name.type.module", "entity.name.scope-resolution" }),
+    rule("@type.builtin", c.orange, { "support.type.primitive", "support.type.builtin", "storage.type.primitive",
+      "storage.type.built-in", "entity.name.type.primitive", "keyword.type" }),
+    rule("@constructor", c.yellow, { "entity.name.function.constructor", "meta.class entity.name.function.constructor" }),
+    rule("@variable", c.fg, { "variable", "variable.other", "variable.other.readwrite", "meta.definition.variable" }),
+    rule("@variable.builtin", c.red, { "variable.language", "support.variable.self" }),
+    rule("@variable.parameter", c.red, { "variable.parameter", "meta.parameter variable",
+      "entity.name.variable.parameter" }),
+    rule("@property", c.cyan, { "variable.other.property", "variable.other.object.property", "support.variable.property",
+      "meta.object-literal.key", "variable.other.member", "variable.object.property", "entity.name.variable.field", "support.type.property-name",
+      "entity.other.attribute-name.id.css" }),
+    rule("@label", c.red, { "entity.name.label" }),
+    rule("@punctuation", c.light_grey, { "punctuation", "meta.brace", "punctuation.separator",
+      "punctuation.terminator", "punctuation.section" }),
+    rule("@punctuation.special", c.red, { "punctuation.definition.template-expression",
+      "punctuation.section.embedded", "punctuation.definition.interpolation" }),
+    rule("@attribute", c.cyan, { "entity.name.function.decorator", "meta.decorator", "meta.attribute",
+      "punctuation.decorator", "storage.type.annotation" }),
+    rule("@tag", c.purple, { "entity.name.tag", "punctuation.definition.tag", "support.class.component" }),
+    rule("@tag.attribute", c.yellow, { "entity.other.attribute-name" }),
+    rule("@string.special.symbol", c.cyan, { "constant.other.symbol" }),
+    rule("@markup.heading", c.orange, { "markup.heading", "entity.name.section" }, "bold"),
+    rule("@markup.strong", c.fg, { "markup.bold" }, "bold"),
+    rule("@markup.italic", c.fg, { "markup.italic" }, "italic"),
+    rule("@markup.strikethrough", c.fg, { "markup.strikethrough" }, "strikethrough"),
+    rule("@markup.link", c.blue, { "markup.underline.link", "string.other.link" }),
+    rule("@markup.link.url", c.cyan, { "markup.underline.link.markdown", "meta.link.inline.markdown markup.underline.link" }, "underline"),
+    rule("@markup.list", c.red, { "punctuation.definition.list", "beginning.punctuation.definition.list" }),
+    rule("@markup.quote", c.grey, { "markup.quote" }, "italic"),
+    rule("@diff.plus", c.green, { "markup.inserted", "meta.diff.header.to-file" }),
+    rule("@diff.minus", c.red, { "markup.deleted", "meta.diff.header.from-file" }),
+    rule("@diff.delta", c.blue, { "markup.changed" }),
+    rule("DiffFile", c.cyan, { "meta.diff.range", "meta.diff.header" }),
+    rule("Error", c.red, { "invalid", "invalid.illegal" }),
+  }
+  return tokens
+end
+
 -- VS Code colour theme, mapped from the Neovim highlight groups in lua/onedark/highlights.lua
 tools.vscode = { ext = ".json", dir = "vscode/themes", gen = function(c)
   local light = c.style:match("^light") ~= nil
@@ -381,65 +444,7 @@ tools.vscode = { ext = ".json", dir = "vscode/themes", gen = function(c)
     colors["terminal.ansiBright" .. n] = c.ansi[i + 7]
   end
 
-  -- TextMate scopes, each mapped to the treesitter capture it matches in Neovim
-  local function rule(name, fg, scope, style)
-    return { name = name, scope = scope, settings = { foreground = fg, fontStyle = style } }
-  end
-  local tokens = {
-    rule("@comment", c.grey, { "comment", "punctuation.definition.comment", "string.quoted.docstring.multi.python" }, "italic"),
-    rule("@string", c.green, { "string", "punctuation.definition.string", "markup.inline.raw", "markup.fenced_code.block" }),
-    rule("@string.escape", c.red, { "constant.character.escape", "string.regexp constant.character.escape" }),
-    rule("@string.regexp", c.orange, { "string.regexp" }),
-    rule("@number / @boolean", c.orange, { "constant.numeric", "constant.language", "constant.character",
-      "keyword.other.unit" }),
-    rule("@constant", c.orange, { "constant.other", "variable.other.enummember",
-      "entity.name.constant", "support.constant" }),
-    rule("@keyword", c.purple, { "keyword", "storage", "storage.type", "storage.modifier", "keyword.control",
-      "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python",
-      "keyword.operator.word", "keyword.other.using", "keyword.other.import", "meta.preprocessor",
-      "punctuation.definition.directive" }),
-    rule("@operator", c.fg, { "keyword.operator", "punctuation.accessor", "punctuation.separator.key-value" }),
-    rule("@function", c.blue, { "entity.name.function", "support.function", "meta.function-call.generic",
-      "variable.function", "meta.function-call entity.name.function" }),
-    rule("@function.builtin", c.cyan, { "support.function.builtin", "support.function.magic",
-      "entity.name.function.macro", "entity.name.function.preprocessor", "support.function.macro" }),
-    rule("@type", c.yellow, { "entity.name.type", "entity.name.class", "support.class", "support.type",
-      "entity.other.inherited-class", "entity.name.namespace", "entity.name.module", "storage.type.java",
-      "entity.name.type.module", "entity.name.scope-resolution" }),
-    rule("@type.builtin", c.orange, { "support.type.primitive", "support.type.builtin", "storage.type.primitive",
-      "storage.type.built-in", "entity.name.type.primitive", "keyword.type" }),
-    rule("@constructor", c.yellow, { "entity.name.function.constructor", "meta.class entity.name.function.constructor" }),
-    rule("@variable", c.fg, { "variable", "variable.other", "variable.other.readwrite", "meta.definition.variable" }),
-    rule("@variable.builtin", c.red, { "variable.language", "support.variable.self" }),
-    rule("@variable.parameter", c.red, { "variable.parameter", "meta.parameter variable",
-      "entity.name.variable.parameter" }),
-    rule("@property", c.cyan, { "variable.other.property", "variable.other.object.property", "support.variable.property",
-      "meta.object-literal.key", "variable.other.member", "variable.object.property", "entity.name.variable.field", "support.type.property-name",
-      "entity.other.attribute-name.id.css" }),
-    rule("@label", c.red, { "entity.name.label" }),
-    rule("@punctuation", c.light_grey, { "punctuation", "meta.brace", "punctuation.separator",
-      "punctuation.terminator", "punctuation.section" }),
-    rule("@punctuation.special", c.red, { "punctuation.definition.template-expression",
-      "punctuation.section.embedded", "punctuation.definition.interpolation" }),
-    rule("@attribute", c.cyan, { "entity.name.function.decorator", "meta.decorator", "meta.attribute",
-      "punctuation.decorator", "storage.type.annotation" }),
-    rule("@tag", c.purple, { "entity.name.tag", "punctuation.definition.tag", "support.class.component" }),
-    rule("@tag.attribute", c.yellow, { "entity.other.attribute-name" }),
-    rule("@string.special.symbol", c.cyan, { "constant.other.symbol" }),
-    rule("@markup.heading", c.orange, { "markup.heading", "entity.name.section" }, "bold"),
-    rule("@markup.strong", c.fg, { "markup.bold" }, "bold"),
-    rule("@markup.italic", c.fg, { "markup.italic" }, "italic"),
-    rule("@markup.strikethrough", c.fg, { "markup.strikethrough" }, "strikethrough"),
-    rule("@markup.link", c.blue, { "markup.underline.link", "string.other.link" }),
-    rule("@markup.link.url", c.cyan, { "markup.underline.link.markdown", "meta.link.inline.markdown markup.underline.link" }, "underline"),
-    rule("@markup.list", c.red, { "punctuation.definition.list", "beginning.punctuation.definition.list" }),
-    rule("@markup.quote", c.grey, { "markup.quote" }, "italic"),
-    rule("@diff.plus", c.green, { "markup.inserted", "meta.diff.header.to-file" }),
-    rule("@diff.minus", c.red, { "markup.deleted", "meta.diff.header.from-file" }),
-    rule("@diff.delta", c.blue, { "markup.changed" }),
-    rule("DiffFile", c.cyan, { "meta.diff.range", "meta.diff.header" }),
-    rule("Error", c.red, { "invalid", "invalid.illegal" }),
-  }
+  local tokens = token_rules(c)
   -- same as the @lsp.* links in highlights.lua
   local semantic = {
     comment = { foreground = c.grey, italic = true },
@@ -459,6 +464,34 @@ tools.vscode = { ext = ".json", dir = "vscode/themes", gen = function(c)
     colors = colors,
     tokenColors = tokens,
     semanticTokenColors = semantic,
+  }) .. "\n"
+end }
+
+-- Sublime Text colour scheme: same token rules as VS Code, editor colours as in the VS Code theme
+tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
+  local rules = {}
+  for _, r in ipairs(token_rules(c)) do
+    local style = r.settings.fontStyle
+    if style == "strikethrough" then style = nil end -- not supported by Sublime Text
+    table.insert(rules, { name = r.name, scope = table.concat(r.scope, ", "),
+                          foreground = r.settings.foreground, font_style = style })
+  end
+  return to_json({
+    name = vscode_name(c.style),
+    author = "navarasu (https://github.com/navarasu/onedark.nvim)",
+    globals = {
+      background = c.bg0, foreground = c.fg, caret = c.fg,
+      line_highlight = c.bg1, selection = c.bg3, inactive_selection = c.bg2,
+      gutter = c.bg0, gutter_foreground = c.grey, gutter_foreground_highlight = c.fg,
+      line_diff_added = c.green, line_diff_modified = c.blue, line_diff_deleted = c.red,
+      find_highlight = c.orange, find_highlight_foreground = c.bg0,
+      highlight = c.orange, accent = c.blue,
+      brackets_options = "underline", brackets_foreground = c.fg,
+      tags_options = "stippled_underline", tags_foreground = c.blue,
+      guide = c.bg3, active_guide = c.grey, stack_guide = c.bg3,
+      rulers = c.bg3, invisibles = c.bg3, minimap_border = c.bg3,
+    },
+    rules = rules,
   }) .. "\n"
 end }
 

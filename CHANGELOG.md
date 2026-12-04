@@ -4,6 +4,15 @@ All notable changes to onedark.nvim will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v1.2.2] - 2026-12-04
+
+### Changed
+
+- VS Code extension page: shorter README, dark and light screenshots side by side at the same size, and
+  working badges (the shields.io Marketplace badges were retired)
+
+---
+
 ## [v1.2.1] - 2026-12-04
 
 ### Changed

@@ -245,6 +245,8 @@ The files are generated from the palette, so they always match the editor. After
 
 Pull requests are welcome 🎉👍.
 
+If One Dark Classic is useful to you, you can support it on [GitHub Sponsors](https://github.com/sponsors/navarasu) ❤️.
+
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)

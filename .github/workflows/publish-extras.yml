@@ -5,7 +5,8 @@
 # Release onedark.nvim as usual (git tag v1.2.0 && git push origin v1.2.0): the VS Code extension is
 # published as 1.2.0 and onedark-sublime is tagged v1.2.0. Nothing else to bump.
 #
-# Secrets: VSCE_PAT (Azure DevOps token, Marketplace > Manage), OVSX_PAT (open-vsx.org access token),
+# Open VSX uses trusted publishing (registered on open-vsx.org for this workflow file), no token.
+# Secrets: VSCE_PAT (Azure DevOps token, Marketplace > Manage),
 #          SUBLIME_TOKEN (fine-grained GitHub token, contents: write on navarasu/onedark-sublime only).
 name: publish extras
 
@@ -19,6 +20,9 @@ permissions:
 jobs:
   vscode:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Open VSX trusted publishing
     defaults:
       run:
         working-directory: extras/vscode
@@ -36,9 +40,7 @@ jobs:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: npx --yes @vscode/vsce publish --packagePath onedark-classic.vsix --skip-duplicate -p "$VSCE_PAT"
       - name: Publish to Open VSX
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx publish onedark-classic.vsix --skip-duplicate -p "$OVSX_PAT"
+        run: npx --yes ovsx publish onedark-classic.vsix --skip-duplicate --trusted-publishing
 
   sublime:
     runs-on: ubuntu-latest

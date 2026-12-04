@@ -6,7 +6,8 @@
 # published as 1.2.0 and onedark-sublime is tagged v1.2.0. Nothing else to bump.
 #
 # Open VSX uses trusted publishing (registered on open-vsx.org for this workflow file), no token.
-# Secrets: VSCE_PAT (Azure DevOps token, Marketplace > Manage),
+# Secrets: VSCE_PAT (optional, Azure DevOps token, Marketplace > Manage; without it the Marketplace step is
+#          skipped and the .vsix from the run's artifacts is uploaded by hand),
 #          SUBLIME_TOKEN (fine-grained GitHub token, contents: write on navarasu/onedark-sublime only).
 name: publish extras
 
@@ -23,6 +24,8 @@ jobs:
     permissions:
       contents: read
       id-token: write # Open VSX trusted publishing
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
     defaults:
       run:
         working-directory: extras/vscode
@@ -35,10 +38,13 @@ jobs:
         run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       - name: Package
         run: npx --yes @vscode/vsce package --no-dependencies -o onedark-classic.vsix
-      - name: Publish to the VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - name: Publish to the VS Code Marketplace (skipped without VSCE_PAT; upload the .vsix by hand then)
+        if: env.VSCE_PAT != ''
         run: npx --yes @vscode/vsce publish --packagePath onedark-classic.vsix --skip-duplicate -p "$VSCE_PAT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onedark-classic-vsix
+          path: extras/vscode/onedark-classic.vsix
       - name: Publish to Open VSX
         run: npx --yes ovsx publish onedark-classic.vsix --skip-duplicate --trusted-publishing
 

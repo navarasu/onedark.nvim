@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Set the version from the tag
         run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       - name: Package
@@ -46,7 +46,7 @@ jobs:
           name: onedark-classic-vsix
           path: extras/vscode/onedark-classic.vsix
       - name: Publish to Open VSX
-        run: npx --yes ovsx publish onedark-classic.vsix --skip-duplicate --trusted-publishing
+        run: npx --yes ovsx@1.4.0 publish onedark-classic.vsix --skip-duplicate --trusted-publishing
 
   sublime:
     runs-on: ubuntu-latest

@@ -1,8 +1,8 @@
 {
   "name": "onedark-classic",
   "displayName": "One Dark Classic",
-  "description": "One Dark & Light themes from github.com/navarasu/onedark.nvim: 6 styles, each with a light version. Also for Neovim, Ghostty, kitty, Alacritty, WezTerm, iTerm2 and tmux.",
-  "version": "1.2.0",
+  "description": "One Dark Classic from onedark.nvim: 12 themes, six dark styles (Dark, Darker, Cool, Deep, Warm, Warmer) each with a light version. Same colours as Neovim, Sublime Text and your terminal.",
+  "version": "1.2.1",
   "publisher": "navarasu",
   "license": "MIT",
   "icon": "icon.png",
@@ -21,7 +21,9 @@
     "Themes"
   ],
   "keywords": [
+    "one dark classic",
     "one dark",
+    "classic",
     "one light",
     "onedark",
     "atom",

@@ -4,6 +4,15 @@ All notable changes to onedark.nvim will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v1.2.1] - 2026-12-04
+
+### Changed
+
+- VS Code extension page: a full guide (install, choosing a theme, following the system's light and dark mode,
+  customizing) with screenshots of all 12 themes, a new description, and "one dark classic" in the search tags
+
+---
+
 ## [v1.2.0] - 2026-12-04
 
 ### Added

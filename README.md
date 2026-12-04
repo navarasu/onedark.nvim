@@ -352,8 +352,8 @@ replace it with `darker`, `cool`, `deep`, `warm`, `warmer`, `light`, or a light 
 
 Install **One Dark Classic** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=navarasu.onedark-classic)
 or [Open VSX](https://open-vsx.org/extension/navarasu/onedark-classic), then pick a theme with **Preferences: Color Theme**.
-It has all 12 themes: One Dark Classic, One Darker, One Dark Cool, Deep, Warm and Warmer, and One Light Classic,
-Darker, Cool, Deep, Warm and Warmer.
+It has all 12 themes, named by style: Dark, Darker, Cool, Deep, Warm and Warmer, and the light version of each
+(Light, Darker Light, Cool Light, Deep Light, Warm Light and Warmer Light).
 </details>
 
 <details>

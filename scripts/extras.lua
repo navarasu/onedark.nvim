@@ -272,13 +272,12 @@ local function to_json(v, indent)
   return (vim.json.encode(v):gsub("\\/", "/"))
 end
 
--- VS Code and Sublime Text: the themes ship inside a package called One Dark Classic, so they keep short names
--- "dark" -> "One Dark Classic", "darker" -> "One Darker", "light_warm" -> "One Light Warm"
+-- VS Code and Sublime Text: the themes ship inside a package called One Dark Classic, so they are named by style
+-- only: "dark" -> "Dark", "darker" -> "Darker", "light" -> "Light", "light_deep" -> "Deep Light"
 local function vscode_name(style)
-  local special = { dark = "One Dark Classic", light = "One Light Classic", darker = "One Darker" }
-  if special[style] then return special[style] end
-  local light, rest = style:match("^(light)_(.+)$")
-  return (light and "One Light " or "One Dark ") .. ((rest or style):gsub("^%l", string.upper))
+  local light, rest = style:match("^(light)_?(.*)$")
+  if light then return rest == "" and "Light" or (rest:gsub("^%l", string.upper) .. " Light") end
+  return (style:gsub("^%l", string.upper))
 end
 
 -- TextMate scopes, each mapped to the treesitter capture it matches in Neovim (VS Code and Sublime Text)

@@ -28,7 +28,7 @@
     "tags_foreground": "#4fa6ed",
     "tags_options": "stippled_underline"
   },
-  "name": "One Darker",
+  "name": "Darker",
   "rules": [
     {
       "font_style": "italic",

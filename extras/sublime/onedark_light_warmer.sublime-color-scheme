@@ -28,7 +28,7 @@
     "tags_foreground": "#4071db",
     "tags_options": "stippled_underline"
   },
-  "name": "One Light Warmer",
+  "name": "Warmer Light",
   "rules": [
     {
       "font_style": "italic",

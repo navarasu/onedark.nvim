@@ -5,27 +5,27 @@ Six dark styles, each with a light version: 12 themes with the same colours as t
 
 ![One Dark Classic](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-dark.png)
 
-![One Light Classic](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-light.png)
+![One Dark Classic, Light](https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/vscode/screenshot-light.png)
 
 ## Themes
 
 | Dark | Light |
 |---|---|
-| One Dark Classic | One Light Classic |
-| One Darker | One Light Darker |
-| One Dark Cool | One Light Cool |
-| One Dark Deep | One Light Deep |
-| One Dark Warm | One Light Warm |
-| One Dark Warmer | One Light Warmer |
+| Dark | Light |
+| Darker | Darker Light |
+| Cool | Cool Light |
+| Deep | Deep Light |
+| Warm | Warm Light |
+| Warmer | Warmer Light |
 
-Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
+The themes are named by style. Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, or `Cmd+K Cmd+T` on macOS).
 
 To switch between a dark style and its light version with your system appearance, add this to your settings:
 
 ```json
 "window.autoDetectColorScheme": true,
-"workbench.preferredDarkColorTheme": "One Darker",
-"workbench.preferredLightColorTheme": "One Light Darker"
+"workbench.preferredDarkColorTheme": "Darker",
+"workbench.preferredLightColorTheme": "Darker Light"
 ```
 
 ## Terminals and other tools

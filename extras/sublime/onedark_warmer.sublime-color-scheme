@@ -28,7 +28,7 @@
     "tags_foreground": "#57a5e5",
     "tags_options": "stippled_underline"
   },
-  "name": "One Dark Warmer",
+  "name": "Warmer",
   "rules": [
     {
       "font_style": "italic",

@@ -65,6 +65,16 @@ def page(d):
             body += "    " + sp(" ● Keep a blank line before and after `private`. ", g("DiagnosticVirtualTextInfo"), g("DiagnosticVirtualTextInfo", "bg"))
         rows.append(f'<div class="ln{" cur" if cur else ""}"><span class="sg">{sign}</span>{num}<span>{body}</span></div>')
 
+    sel_fg = g("PmenuSel")
+    items = [("fetch", "Method", "CmpItemKindMethod"), ("fetch_values", "Method", "CmpItemKindMethod"),
+             ("filter_map", "Method", "CmpItemKindMethod"), ("find", "Method", "CmpItemKindMethod"),
+             ("flat_map", "Method", "CmpItemKindMethod"), ("freeze", "Method", "CmpItemKindMethod")]
+    menu = "".join(
+        f'<div class="it{" on" if i == 0 else ""}">'
+        + sp("f", sel_fg if i == 0 else g("CmpItemAbbrMatch"), bold=True) + sp(f"{name[1:]:<13}", sel_fg if i == 0 else None)
+        + sp("\U000f01a7 " + kind, sel_fg if i == 0 else g(grp, default=c["purple"])) + "</div>"
+        for i, (name, kind, grp) in enumerate(items))
+
     tfg, fold = g("NvimTreeNormal"), g("NvimTreeFolderName", default=c["blue"])
     ficon = g("NvimTreeFolderIcon", default=fold)
     ruby = sp(I["ruby"] + " ", c["red"])
@@ -85,10 +95,10 @@ def page(d):
     ]
     tree = "".join(f'<div class="tr{" sel" if i == 4 else ""}">{r}</div>' for i, r in enumerate(tree))
 
-    a, b, cc, ina = ll["normal"]["a"], ll["normal"]["b"], ll["normal"]["c"], ll["inactive"]["c"]
+    a, b, cc, ina = ll["insert"]["a"], ll["normal"]["b"], ll["normal"]["c"], ll["inactive"]["c"]
     seg = lambda t, s, bold=False: f'<span style="background:{s["bg"]};color:{s["fg"]};{"font-weight:700;" if bold else ""}">{t}</span>'
     arrow = lambda ch, f, b_: f'<span style="color:{f};background:{b_}">{ch}</span>'
-    status = (seg(" NORMAL ", a, True) + arrow(I["sep_r"], a["bg"], b["bg"])
+    status = (seg(" INSERT ", a, True) + arrow(I["sep_r"], a["bg"], b["bg"])
               + seg(f' {sp(I["warn"] + " 1", warn)} {sp(I["info"] + " 1", info)} ', b) + arrow(I["sep_r"], b["bg"], cc["bg"])
               + seg(" scheme.rb[+]", cc) + f'<span class="grow" style="background:{cc["bg"]}"></span>'
               + seg("utf-8  " + sp(I["ruby"], c["red"]) + " ruby ", cc) + arrow(I["sep_l"], b["bg"], cc["bg"])
@@ -107,13 +117,15 @@ body{{width:{W}px;height:{H}px;padding:4px;font:500 17px/26px "JetBrainsMono Ner
 .ed{{flex:1;position:relative;padding-top:52px}}
 .label{{position:absolute;right:26px;top:12px;font:40px/1 "DIN Condensed",sans-serif;color:{fg};letter-spacing:.5px}}
 .sg{{display:inline-block;width:2ch;text-align:center}}
+.menu{{position:absolute;left:calc(2ch + 4ch + 12ch - 1ch);top:{52 + CUR * 26}px;background:{g("Pmenu", "bg")};color:{g("Pmenu")};padding:2px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}}
+.it{{padding:0 10px}}.it.on{{background:{g("PmenuSel", "bg")}}}
 .bar{{display:flex;height:27px;line-height:27px}}
 .bar .t{{width:246px;background:{ina["bg"]};color:{ina["fg"]};padding-left:10px}}
 .bar .s{{flex:1;display:flex}}.grow{{flex:1}}
 </style>
 <div class="win"><div class="main">
  <div class="tree"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>{tree}</div>
- <div class="ed"><div class="label">{e(label(d["style"], d["bg"]))}</div>{"".join(rows)}</div>
+ <div class="ed"><div class="label">{e(label(d["style"], d["bg"]))}</div>{"".join(rows)}<div class="menu">{menu}</div></div>
 </div>
 <div class="bar"><span class="t">NvimTree_1</span><span class="s">{status}</span></div>
 </div>'''

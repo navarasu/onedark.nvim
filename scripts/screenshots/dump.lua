@@ -49,7 +49,8 @@ end
 local ui = {}
 for _, g in ipairs({ "Normal", "LineNr", "CursorLine", "CursorLineNr", "NvimTreeNormal", "NvimTreeFolderName",
   "NvimTreeRootFolder", "NvimTreeFolderIcon", "NvimTreeSpecialFile", "DiagnosticWarn", "DiagnosticInfo",
-  "DiagnosticVirtualTextWarn", "DiagnosticVirtualTextInfo", "DiagnosticSignWarn", "DiagnosticSignInfo" }) do
+  "DiagnosticVirtualTextWarn", "DiagnosticVirtualTextInfo", "DiagnosticSignWarn", "DiagnosticSignInfo",
+  "Pmenu", "PmenuSel", "PmenuSbar", "PmenuThumb", "CmpItemAbbrMatch", "CmpItemKindMethod", "CmpItemKindFunction", "CmpItemKindProperty" }) do
   local h = hl(g)
   ui[g] = { fg = hex(h.fg), bg = hex(h.bg) }
 end

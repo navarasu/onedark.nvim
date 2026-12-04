@@ -19,6 +19,23 @@ themes for VS Code, Sublime Text and terminals, see the [main page](../README.md
 Every style has a light version. It's used when Neovim's background is light (`:set background=light`,
 or a light terminal that Neovim detects), so you keep one style name for both.
 
+## Screenshots
+
+<table>
+<tr><td><img alt="Dark" src="../.github/screenshots/nvim-dark.png"></td>
+<td><img alt="Light" src="../.github/screenshots/nvim-light.png"></td></tr>
+<tr><td><img alt="Darker" src="../.github/screenshots/nvim-darker.png"></td>
+<td><img alt="Darker Light" src="../.github/screenshots/nvim-light-darker.png"></td></tr>
+<tr><td><img alt="Cool" src="../.github/screenshots/nvim-cool.png"></td>
+<td><img alt="Cool Light" src="../.github/screenshots/nvim-light-cool.png"></td></tr>
+<tr><td><img alt="Deep" src="../.github/screenshots/nvim-deep.png"></td>
+<td><img alt="Deep Light" src="../.github/screenshots/nvim-light-deep.png"></td></tr>
+<tr><td><img alt="Warm" src="../.github/screenshots/nvim-warm.png"></td>
+<td><img alt="Warm Light" src="../.github/screenshots/nvim-light-warm.png"></td></tr>
+<tr><td><img alt="Warmer" src="../.github/screenshots/nvim-warmer.png"></td>
+<td><img alt="Warmer Light" src="../.github/screenshots/nvim-light-warmer.png"></td></tr>
+</table>
+
 ## Installation
 
 ### For Neovim 0.9+ (Latest Version)

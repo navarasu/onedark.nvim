@@ -19,8 +19,6 @@
 <h4><div align="right">
     <a href="#styles">Styles</a>
     <span> | </span>
-    <a href="#palette">Palette</a>
-    <span> | </span>
     <a href="#install">Install</a>
     <span> | </span>
     <a href="docs/neovim.md">Neovim configuration</a>
@@ -31,39 +29,27 @@
 and a light version of each. It started in 2021 as onedark.nvim, a Neovim theme, and the same palette now
 themes **VS Code, Sublime Text and your terminal**. Made by [Navarasu](https://navarasu.com).
 
-<p float="left">
-<img width="49%" alt="One Dark Classic - Dark in Neovim" src=".github/screenshots/nvim-dark.png">
-<img width="49%" alt="One Dark Classic - Light in Neovim" src=".github/screenshots/nvim-light.png">
-</p>
+<img alt="One Dark Classic - Dark in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-dark.png">
 
 ## Styles
 
-Six dark styles, each with a light version. Above: **Dark** and **Light**.
+Six dark styles, each with a light version, the same in every app. Above: **Dark**.
 
-<table>
-<tr><td><img alt="Darker" src=".github/screenshots/nvim-darker.png"></td>
-<td><img alt="Darker Light" src=".github/screenshots/nvim-light-darker.png"></td></tr>
-<tr><td><img alt="Cool" src=".github/screenshots/nvim-cool.png"></td>
-<td><img alt="Cool Light" src=".github/screenshots/nvim-light-cool.png"></td></tr>
-<tr><td><img alt="Deep" src=".github/screenshots/nvim-deep.png"></td>
-<td><img alt="Deep Light" src=".github/screenshots/nvim-light-deep.png"></td></tr>
-<tr><td><img alt="Warm" src=".github/screenshots/nvim-warm.png"></td>
-<td><img alt="Warm Light" src=".github/screenshots/nvim-light-warm.png"></td></tr>
-<tr><td><img alt="Warmer" src=".github/screenshots/nvim-warmer.png"></td>
-<td><img alt="Warmer Light" src=".github/screenshots/nvim-light-warmer.png"></td></tr>
-</table>
+<img alt="One Dark Classic - Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light.png">
+<img alt="One Dark Classic - Darker in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-darker.png">
+<img alt="One Dark Classic - Darker Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-darker.png">
+<img alt="One Dark Classic - Cool in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-cool.png">
+<img alt="One Dark Classic - Cool Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-cool.png">
+<img alt="One Dark Classic - Deep in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-deep.png">
+<img alt="One Dark Classic - Deep Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-deep.png">
+<img alt="One Dark Classic - Warm in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-warm.png">
+<img alt="One Dark Classic - Warm Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-warm.png">
+<img alt="One Dark Classic - Warmer in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-warmer.png">
+<img alt="One Dark Classic - Warmer Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-warmer.png">
 
-## Palette
+## Install
 
-<img alt="The 12 One Dark Classic styles and their colours" src=".github/palette.svg">
-
-**Dark** keeps the colours of [Atom One Dark](https://github.com/atom/atom/tree/master/packages/one-dark-ui).
-The other styles change the background and tune each colour to it: **Darker** (`#1f2329`), **Cool** blue-grey
-(`#242b38`), **Deep** navy (`#1a212e`), **Warm** (`#2c2d30`) and **Warmer** (`#232326`). Each light version is
-based on [Atom One Light](https://github.com/atom/atom/tree/master/packages/one-light-ui), tinted to match its style.
-
-Every app's theme is generated from one file, [`palette.lua`](lua/onedark/palette.lua), so a colour is the
-same everywhere.
+Each style has the same name in every app:
 
 | Style | Neovim | VS Code and Sublime Text | Terminals | Files in [extras/](extras) |
 |---|---|---|---|---|
@@ -73,8 +59,6 @@ same everywhere.
 | Deep | `deep` | Deep, Deep Light | One Dark Classic - Deep, One Dark Classic - Deep Light | `onedark_deep`, `onedark_light_deep` |
 | Warm | `warm` | Warm, Warm Light | One Dark Classic - Warm, One Dark Classic - Warm Light | `onedark_warm`, `onedark_light_warm` |
 | Warmer | `warmer` | Warmer, Warmer Light | One Dark Classic - Warmer, One Dark Classic - Warmer Light | `onedark_warmer`, `onedark_light_warmer` |
-
-## Install
 
 ### Neovim
 
@@ -146,7 +130,7 @@ Pick a scheme with **UI: Select Color Scheme**, or follow the system appearance 
 
 ### Terminals and tools
 
-The examples use `onedark_dark`: replace it with any file name from the [table](#palette).
+The examples use `onedark_dark`: replace it with any file name from the [table](#install).
 
 <details>
 <summary><b>Ghostty</b></summary>

@@ -13,7 +13,7 @@
   "bugs": {
     "url": "https://github.com/navarasu/onedark.nvim/issues"
   },
-  "homepage": "https://github.com/navarasu/onedark.nvim/tree/master/extras/vscode",
+  "homepage": "https://navarasu.com/onedark/vscode/",
   "engines": {
     "vscode": "^1.70.0"
   },

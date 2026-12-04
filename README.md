@@ -22,12 +22,15 @@
     <a href="#install">Install</a>
     <span> | </span>
     <a href="docs/neovim.md">Neovim configuration</a>
+    <span> | </span>
+    <a href="https://navarasu.com/onedark/">Website</a>
     <span> &nbsp;&nbsp;&nbsp; &nbsp; </span>
 </div></h4>
 
 **One Dark Classic** is the One Dark theme from Atom, with the colours picked by hand into six dark styles
 and a light version of each. It started in 2021 as onedark.nvim, a Neovim theme, and the same palette now
 themes **VS Code, Sublime Text and your terminal**. Made by [Navarasu](https://navarasu.com).
+See every style in every app at **[navarasu.com/onedark](https://navarasu.com/onedark/)**.
 
 <img alt="One Dark Classic - Dark in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-dark.png">
 

@@ -42,6 +42,7 @@ local function colors_for(style)
   -- diff line backgrounds for the AI CLIs: Neovim's diff colours on light styles; on dark ones they are too
   -- faint as full-width line bars, so tint with green/red until the code on them is easy to read
   local light = style:match("^light") ~= nil
+  c.light = light
   c.bar_add = light and c.diff_add or blend(c.green, c.bg0, 0.3)
   c.bar_del = light and c.diff_delete or blend(c.red, c.bg0, 0.3)
   c.bar_add_word = light and c.plus_emph or blend(c.green, c.bg0, 0.5)
@@ -555,7 +556,9 @@ local function opencode_tokens(c)
   return {
     primary = c.blue, secondary = c.purple, accent = c.cyan, error = c.red, warning = c.yellow,
     success = c.green, info = c.orange, text = c.fg, textMuted = c.light_grey,
-    background = c.bg0, backgroundPanel = c.bg_d, backgroundElement = c.bg1,
+    -- light bg_d is a heavy grey (made for VS Code sidebars), so light panels step one shade off the background
+    background = c.bg0, backgroundPanel = c.light and c.bg1 or c.bg_d,
+    backgroundElement = c.light and c.bg2 or c.bg1,
     border = c.bg3, borderActive = c.blue, borderSubtle = c.bg2,
     diffAdded = c.green, diffRemoved = c.red, diffContext = c.light_grey, diffHunkHeader = c.cyan,
     diffHighlightAdded = c.green, diffHighlightRemoved = c.red,

@@ -1,0 +1,11 @@
+{
+  "author": {
+    "name": "Navarasu",
+    "url": "https://github.com/navarasu"
+  },
+  "description": "One Dark Classic themes for Claude Code: 12 styles, same colours as Neovim, VS Code and your terminal",
+  "homepage": "https://navarasu.com/onedark/",
+  "license": "MIT",
+  "name": "onedark-classic",
+  "repository": "https://github.com/navarasu/onedark.nvim"
+}

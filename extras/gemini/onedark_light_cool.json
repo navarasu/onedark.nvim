@@ -1,0 +1,36 @@
+{
+  "AccentBlue": "#3775ff",
+  "AccentCyan": "#0084c4",
+  "AccentPurple": "#ac09ab",
+  "DarkGray": "#d8dce4",
+  "LightBlue": "#0084c4",
+  "background": {
+    "diff": {
+      "added": "#e2fbe4",
+      "removed": "#fce2e5"
+    },
+    "primary": "#f6faff"
+  },
+  "border": {
+    "default": "#d8dce4"
+  },
+  "name": "One Dark Classic - Cool Light",
+  "status": {
+    "error": "#ed4b3f",
+    "success": "#45a345",
+    "warning": "#9c6600"
+  },
+  "text": {
+    "primary": "#323b4a",
+    "secondary": "#7d838e"
+  },
+  "type": "custom",
+  "ui": {
+    "comment": "#9ca2ad",
+    "gradient": [
+      "#3775ff",
+      "#ac09ab",
+      "#ed4b3f"
+    ]
+  }
+}

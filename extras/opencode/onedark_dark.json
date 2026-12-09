@@ -1,0 +1,205 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "theme": {
+    "accent": {
+      "dark": "#56b6c2",
+      "light": "#0184bc"
+    },
+    "background": {
+      "dark": "#282c34",
+      "light": "#fafafa"
+    },
+    "backgroundElement": {
+      "dark": "#31353f",
+      "light": "#f0f0f0"
+    },
+    "backgroundPanel": {
+      "dark": "#21252b",
+      "light": "#c9c9c9"
+    },
+    "border": {
+      "dark": "#3b3f4c",
+      "light": "#dcdcdc"
+    },
+    "borderActive": {
+      "dark": "#61afef",
+      "light": "#4078f2"
+    },
+    "borderSubtle": {
+      "dark": "#393f4a",
+      "light": "#e6e6e6"
+    },
+    "diffAdded": {
+      "dark": "#98c379",
+      "light": "#50a14f"
+    },
+    "diffAddedBg": {
+      "dark": "#4A5949",
+      "light": "#e2fbe4"
+    },
+    "diffAddedLineNumberBg": {
+      "dark": "#4A5949",
+      "light": "#e2fbe4"
+    },
+    "diffContext": {
+      "dark": "#848b98",
+      "light": "#818387"
+    },
+    "diffContextBg": {
+      "dark": "#282c34",
+      "light": "#fafafa"
+    },
+    "diffHighlightAdded": {
+      "dark": "#98c379",
+      "light": "#50a14f"
+    },
+    "diffHighlightRemoved": {
+      "dark": "#e86671",
+      "light": "#e45649"
+    },
+    "diffHunkHeader": {
+      "dark": "#56b6c2",
+      "light": "#0184bc"
+    },
+    "diffLineNumber": {
+      "dark": "#5c6370",
+      "light": "#a0a1a7"
+    },
+    "diffRemoved": {
+      "dark": "#e86671",
+      "light": "#e45649"
+    },
+    "diffRemovedBg": {
+      "dark": "#623D46",
+      "light": "#fce2e5"
+    },
+    "diffRemovedLineNumberBg": {
+      "dark": "#623D46",
+      "light": "#fce2e5"
+    },
+    "error": {
+      "dark": "#e86671",
+      "light": "#e45649"
+    },
+    "info": {
+      "dark": "#d19a66",
+      "light": "#c18401"
+    },
+    "markdownBlockQuote": {
+      "dark": "#5c6370",
+      "light": "#a0a1a7"
+    },
+    "markdownCode": {
+      "dark": "#98c379",
+      "light": "#50a14f"
+    },
+    "markdownCodeBlock": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "markdownEmph": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "markdownHeading": {
+      "dark": "#d19a66",
+      "light": "#c18401"
+    },
+    "markdownHorizontalRule": {
+      "dark": "#5c6370",
+      "light": "#a0a1a7"
+    },
+    "markdownImage": {
+      "dark": "#61afef",
+      "light": "#4078f2"
+    },
+    "markdownImageText": {
+      "dark": "#56b6c2",
+      "light": "#0184bc"
+    },
+    "markdownLink": {
+      "dark": "#61afef",
+      "light": "#4078f2"
+    },
+    "markdownLinkText": {
+      "dark": "#56b6c2",
+      "light": "#0184bc"
+    },
+    "markdownListEnumeration": {
+      "dark": "#e86671",
+      "light": "#e45649"
+    },
+    "markdownListItem": {
+      "dark": "#e86671",
+      "light": "#e45649"
+    },
+    "markdownStrong": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "markdownText": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "primary": {
+      "dark": "#61afef",
+      "light": "#4078f2"
+    },
+    "secondary": {
+      "dark": "#c678dd",
+      "light": "#a626a4"
+    },
+    "success": {
+      "dark": "#98c379",
+      "light": "#50a14f"
+    },
+    "syntaxComment": {
+      "dark": "#5c6370",
+      "light": "#a0a1a7"
+    },
+    "syntaxFunction": {
+      "dark": "#61afef",
+      "light": "#4078f2"
+    },
+    "syntaxKeyword": {
+      "dark": "#c678dd",
+      "light": "#a626a4"
+    },
+    "syntaxNumber": {
+      "dark": "#d19a66",
+      "light": "#c18401"
+    },
+    "syntaxOperator": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "syntaxPunctuation": {
+      "dark": "#848b98",
+      "light": "#818387"
+    },
+    "syntaxString": {
+      "dark": "#98c379",
+      "light": "#50a14f"
+    },
+    "syntaxType": {
+      "dark": "#e5c07b",
+      "light": "#986801"
+    },
+    "syntaxVariable": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "text": {
+      "dark": "#abb2bf",
+      "light": "#383a42"
+    },
+    "textMuted": {
+      "dark": "#848b98",
+      "light": "#818387"
+    },
+    "warning": {
+      "dark": "#e5c07b",
+      "light": "#986801"
+    }
+  }
+}

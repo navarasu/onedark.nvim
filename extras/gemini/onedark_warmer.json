@@ -1,0 +1,36 @@
+{
+  "AccentBlue": "#57a5e5",
+  "AccentCyan": "#51a8b3",
+  "AccentPurple": "#bb70d2",
+  "DarkGray": "#37383d",
+  "LightBlue": "#51a8b3",
+  "background": {
+    "diff": {
+      "added": "#434F3D",
+      "removed": "#5B343A"
+    },
+    "primary": "#232326"
+  },
+  "border": {
+    "default": "#37383d"
+  },
+  "name": "One Dark Classic - Warmer",
+  "status": {
+    "error": "#de5d68",
+    "success": "#8fb573",
+    "warning": "#dbb671"
+  },
+  "text": {
+    "primary": "#a7aab0",
+    "secondary": "#818387"
+  },
+  "type": "custom",
+  "ui": {
+    "comment": "#5a5b5e",
+    "gradient": [
+      "#57a5e5",
+      "#bb70d2",
+      "#de5d68"
+    ]
+  }
+}

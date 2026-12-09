@@ -1,0 +1,36 @@
+{
+  "AccentBlue": "#376ee8",
+  "AccentCyan": "#007bb2",
+  "AccentPurple": "#9c189a",
+  "DarkGray": "#cfcfcf",
+  "LightBlue": "#007bb2",
+  "background": {
+    "diff": {
+      "added": "#d5eed7",
+      "removed": "#efd5d8"
+    },
+    "primary": "#ededed"
+  },
+  "border": {
+    "default": "#cfcfcf"
+  },
+  "name": "One Dark Classic - Darker Light",
+  "status": {
+    "error": "#d94c40",
+    "success": "#479846",
+    "warning": "#8f5f00"
+  },
+  "text": {
+    "primary": "#31353d",
+    "secondary": "#7a7d82"
+  },
+  "type": "custom",
+  "ui": {
+    "comment": "#999ba1",
+    "gradient": [
+      "#376ee8",
+      "#9c189a",
+      "#d94c40"
+    ]
+  }
+}

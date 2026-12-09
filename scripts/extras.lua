@@ -39,6 +39,13 @@ local function colors_for(style)
   c.sel_fg = style:match("^light") and c.fg or c.bg0
   c.minus_emph = blend(c.red, c.bg0, style:match("^light") and 0.25 or 0.3)
   c.plus_emph = blend(c.green, c.bg0, style:match("^light") and 0.25 or 0.3)
+  -- diff line backgrounds for the AI CLIs: Neovim's diff colours on light styles; on dark ones they are too
+  -- faint as full-width line bars, so tint with green/red until the code on them is easy to read
+  local light = style:match("^light") ~= nil
+  c.bar_add = light and c.diff_add or blend(c.green, c.bg0, 0.3)
+  c.bar_del = light and c.diff_delete or blend(c.red, c.bg0, 0.3)
+  c.bar_add_word = light and c.plus_emph or blend(c.green, c.bg0, 0.5)
+  c.bar_del_word = light and c.minus_emph or blend(c.red, c.bg0, 0.5)
   return c
 end
 
@@ -503,10 +510,181 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
   }) .. "\n"
 end }
 
+-- AI coding CLIs. None of them set the terminal background: pair each with the matching terminal theme above.
+
+-- lighter colour for the animated spinner gradients
+local function shimmer(hex) return blend(hex, "#ffffff", 0.7) end
+
+-- Claude Code: a plugin (extras/claude-code) whose themes/ folder holds one file per style.
+-- Token reference: https://code.claude.com/docs/en/terminal-config#create-a-custom-theme
+tools.claude = { ext = ".json", dir = "claude-code/themes", gen = function(c)
+  local o = {
+    claude = c.orange, clawd_body = c.orange, text = c.fg, inverseText = c.bg0, inactive = c.light_grey, subtle = c.grey,
+    suggestion = c.blue, permission = c.purple, remember = c.cyan,
+    success = c.green, error = c.red, warning = c.yellow, merged = c.purple,
+    promptBorder = c.grey, planMode = c.cyan, autoAccept = c.purple, bashBorder = c.red, ide = c.blue,
+    fastMode = c.yellow, effortUltra = c.purple,
+    userMessageBackground = c.bg1, userMessageBackgroundHover = c.bg2, bashMessageBackgroundColor = c.bg1,
+    memoryBackgroundColor = c.bg1, selectionBg = c.bg3, composerSidebarBackground = c.bg_d,
+    rate_limit_fill = c.blue, rate_limit_empty = c.bg3, briefLabelYou = c.blue, briefLabelClaude = c.orange,
+  }
+  local light = c.style:match("^light") ~= nil
+  o.diffAdded, o.diffRemoved, o.diffAddedWord, o.diffRemovedWord = c.bar_add, c.bar_del, c.bar_add_word, c.bar_del_word
+  o.diffAddedDimmed, o.diffRemovedDimmed = blend(c.bar_add, c.bg0, 0.5), blend(c.bar_del, c.bg0, 0.5)
+  for _, k in ipairs({ "claude", "warning", "permission", "promptBorder", "inactive", "fastMode" }) do
+    o[k .. "Shimmer"] = shimmer(o[k])
+  end
+  local agents = { red = c.red, blue = c.blue, green = c.green, yellow = c.yellow, purple = c.purple,
+                   orange = c.orange, pink = blend(c.red, c.purple, 0.5), cyan = c.cyan }
+  for k, v in pairs(agents) do o[k .. "_FOR_SUBAGENTS_ONLY"] = v end
+  local rainbow = { red = c.red, orange = c.orange, yellow = c.yellow, green = c.green, blue = c.cyan,
+                    indigo = c.blue, violet = c.purple }
+  for k, v in pairs(rainbow) do o["rainbow_" .. k], o["rainbow_" .. k .. "_shimmer"] = v, shimmer(v) end
+  -- Not the *-ansi bases: they would colour code with the terminal's One Dark colours, but round the diff
+  -- backgrounds to 256 colours (grey or harsh green/red), and light-ansi makes plain code in diffs unreadable.
+  -- So code inside diffs keeps Claude's own syntax colours (Monokai / GitHub).
+  return to_json({ name = c.name, base = light and "light" or "dark", overrides = o }) .. "\n"
+end }
+
+-- opencode: one file holds a dark + light pair ("deep" + "light_deep"), so it follows the OS appearance
+local pair_of = { dark = "light", darker = "light_darker", cool = "light_cool", deep = "light_deep",
+                  warm = "light_warm", warmer = "light_warmer" }
+local dark_styles = { "dark", "darker", "cool", "deep", "warm", "warmer" }
+
+local function opencode_tokens(c)
+  return {
+    primary = c.blue, secondary = c.purple, accent = c.cyan, error = c.red, warning = c.yellow,
+    success = c.green, info = c.orange, text = c.fg, textMuted = c.light_grey,
+    background = c.bg0, backgroundPanel = c.bg_d, backgroundElement = c.bg1,
+    border = c.bg3, borderActive = c.blue, borderSubtle = c.bg2,
+    diffAdded = c.green, diffRemoved = c.red, diffContext = c.light_grey, diffHunkHeader = c.cyan,
+    diffHighlightAdded = c.green, diffHighlightRemoved = c.red,
+    diffAddedBg = c.bar_add, diffRemovedBg = c.bar_del, diffContextBg = c.bg0, diffLineNumber = c.grey,
+    diffAddedLineNumberBg = c.bar_add, diffRemovedLineNumberBg = c.bar_del,
+    markdownText = c.fg, markdownHeading = c.orange, markdownLink = c.blue, markdownLinkText = c.cyan,
+    markdownCode = c.green, markdownBlockQuote = c.grey, markdownEmph = c.fg, markdownStrong = c.fg,
+    markdownHorizontalRule = c.grey, markdownListItem = c.red, markdownListEnumeration = c.red,
+    markdownImage = c.blue, markdownImageText = c.cyan, markdownCodeBlock = c.fg,
+    -- same captures as the Neovim theme
+    syntaxComment = c.grey, syntaxKeyword = c.purple, syntaxFunction = c.blue, syntaxVariable = c.fg,
+    syntaxString = c.green, syntaxNumber = c.orange, syntaxType = c.yellow, syntaxOperator = c.fg,
+    syntaxPunctuation = c.light_grey,
+  }
+end
+
+tools.opencode = { ext = ".json", styles = dark_styles, gen = function(c)
+  local dark, light = opencode_tokens(c), opencode_tokens(colors_for(pair_of[c.style]))
+  local theme = {}
+  for k, v in pairs(dark) do theme[k] = { dark = v, light = light[k] } end
+  return to_json({ ["$schema"] = "https://opencode.ai/theme.json", theme = theme }) .. "\n"
+end }
+
+-- pi: name must equal the file name. Schema: https://pi.dev/schemas/theme.schema.json
+tools.pi = { ext = ".json", gen = function(c)
+  local colors = {
+    accent = c.blue, border = c.bg3, borderAccent = c.blue, borderMuted = c.bg2,
+    success = c.green, error = c.red, warning = c.yellow, muted = c.light_grey, dim = c.grey, text = c.fg,
+    thinkingText = c.light_grey, selectedBg = c.bg3, searchMatchBg = c.bg_yellow, searchMatchText = c.bg0,
+    scrollbarTrack = c.bg2, scrollbarThumb = c.grey,
+    userMessageBg = c.bg1, userMessageText = c.fg,
+    customMessageBg = c.bg1, customMessageText = c.light_grey, customMessageLabel = c.purple,
+    toolPendingBg = c.bg1, toolSuccessBg = c.diff_add, toolErrorBg = c.diff_delete,
+    toolTitle = c.fg, toolOutput = c.light_grey,
+    mdHeading = c.orange, mdLink = c.blue, mdLinkUrl = c.cyan, mdCode = c.green, mdCodeBlock = c.fg,
+    mdCodeBlockBorder = c.grey, mdQuote = c.grey, mdQuoteBorder = c.grey, mdHr = c.grey, mdListBullet = c.red,
+    toolDiffAdded = c.green, toolDiffRemoved = c.red, toolDiffContext = c.light_grey,
+    syntaxComment = c.grey, syntaxKeyword = c.purple, syntaxFunction = c.blue, syntaxVariable = c.fg,
+    syntaxString = c.green, syntaxNumber = c.orange, syntaxType = c.yellow, syntaxOperator = c.fg,
+    syntaxPunctuation = c.light_grey,
+    -- thinking level: grey -> blue -> purple -> red, like rising heat
+    thinkingOff = c.grey, thinkingMinimal = c.light_grey, thinkingLow = c.cyan, thinkingMedium = c.blue,
+    thinkingHigh = c.purple, thinkingXhigh = c.red, thinkingMax = c.orange,
+    bashMode = c.red,
+  }
+  return to_json({
+    ["$schema"] = "https://pi.dev/schemas/theme.schema.json",
+    name = "onedark_" .. c.style,
+    appearance = c.style:match("^light") and "light" or "dark",
+    colors = colors,
+    export = { pageBg = c.bg_d, cardBg = c.bg0, infoBg = c.bg1 },
+  }) .. "\n"
+end }
+
+-- Gemini CLI: the nested keys from its docs, plus the flat accent keys. The nested text.link would set blue and
+-- cyan to one colour; the flat keys keep cyan for builtins. Gemini colours code by role (keywords = blue,
+-- strings = yellow, numbers = green), so each role keeps its One Dark colour rather than faking Neovim's.
+local function gemini_theme(c)
+  return {
+    name = c.name, type = "custom",
+    background = { primary = c.bg0, diff = { added = c.bar_add, removed = c.bar_del } },
+    text = { primary = c.fg, secondary = c.light_grey },
+    border = { default = c.bg3 },
+    status = { success = c.green, warning = c.yellow, error = c.red },
+    ui = { comment = c.grey, gradient = { c.blue, c.purple, c.red } },
+    LightBlue = c.cyan, AccentBlue = c.blue, AccentPurple = c.purple, AccentCyan = c.cyan, DarkGray = c.bg3,
+  }
+end
+
+-- one file per style for ~/.gemini/theme.json or "ui": { "theme": "<path>" }; gemini-extension.json has all 12
+tools.gemini = { ext = ".json", gen = function(c) return to_json(gemini_theme(c)) .. "\n" end }
+
+-- Codex CLI: only code blocks and diffs are themeable, with a TextMate .tmTheme (same rules as VS Code)
+tools.codex = { ext = ".tmTheme", gen = function(c)
+  local function esc(s) return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")) end
+  local function dict(t, indent)
+    local keys = vim.tbl_keys(t); table.sort(keys)
+    local out = {}
+    for _, k in ipairs(keys) do
+      table.insert(out, string.format("%s<key>%s</key><string>%s</string>", indent, k, esc(t[k])))
+    end
+    return table.concat(out, "\n")
+  end
+  local out = { fill([[
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ${header} -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key><string>onedark_${style}</string>
+	<key>settings</key>
+	<array>
+		<dict>
+			<key>settings</key>
+			<dict>
+]], c), dict({ background = c.bg0, foreground = c.fg, caret = c.fg, selection = c.bg3,
+               lineHighlight = c.bg1, invisibles = c.bg3 }, "\t\t\t\t"),
+    "\n\t\t\t</dict>\n\t\t</dict>\n" }
+  for _, r in ipairs(token_rules(c)) do
+    local s = { foreground = r.settings.foreground, fontStyle = r.settings.fontStyle }
+    table.insert(out, string.format("\t\t<dict>\n\t\t\t<key>name</key><string>%s</string>\n"
+      .. "\t\t\t<key>scope</key><string>%s</string>\n\t\t\t<key>settings</key>\n\t\t\t<dict>\n%s\n\t\t\t</dict>\n\t\t</dict>\n",
+      esc(r.name), esc(table.concat(r.scope, ", ")), dict(s, "\t\t\t\t")))
+  end
+  table.insert(out, "\t</array>\n</dict>\n</plist>\n")
+  return table.concat(out)
+end }
+
 -- build every file in memory: { ["extras/kitty/onedark_dark.conf"] = "..." }
-local files = {}
+local files = {
+  ["extras/claude-code/.claude-plugin/plugin.json"] = to_json({
+    name = "onedark-classic",
+    description = "One Dark Classic themes for Claude Code: 12 styles, same colours as Neovim, VS Code and your terminal",
+    author = { name = "Navarasu", url = "https://github.com/navarasu" },
+    homepage = "https://navarasu.com/onedark/", repository = "https://github.com/navarasu/onedark.nvim",
+    license = "MIT",
+  }) .. "\n",
+}
+-- Gemini CLI extension (gemini extensions install https://github.com/navarasu/onedark.nvim): must be at the repo root
+local gemini_themes = {}
+for _, style in ipairs(styles) do table.insert(gemini_themes, gemini_theme(colors_for(style))) end
+files["gemini-extension.json"] = to_json({
+  name = "onedark-classic", version = "1.3.0",
+  description = "One Dark Classic themes for Gemini CLI: 12 styles, same colours as Neovim, VS Code and your terminal",
+  themes = gemini_themes,
+}) .. "\n"
+
 for tool, t in pairs(tools) do
-  for _, style in ipairs(styles) do
+  for _, style in ipairs(t.styles or styles) do
     files["extras/" .. (t.dir or tool) .. "/onedark_" .. style .. t.ext] = t.gen(colors_for(style))
   end
 end

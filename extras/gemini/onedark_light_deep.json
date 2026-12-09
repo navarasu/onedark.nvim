@@ -1,0 +1,36 @@
+{
+  "AccentBlue": "#2467ff",
+  "AccentCyan": "#007bc1",
+  "AccentPurple": "#a800a7",
+  "DarkGray": "#c9cfdb",
+  "LightBlue": "#007bc1",
+  "background": {
+    "diff": {
+      "added": "#d5eed7",
+      "removed": "#efd5d8"
+    },
+    "primary": "#e7edf9"
+  },
+  "border": {
+    "default": "#c9cfdb"
+  },
+  "name": "One Dark Classic - Deep Light",
+  "status": {
+    "error": "#ea2f28",
+    "success": "#2c9c30",
+    "warning": "#975b00"
+  },
+  "text": {
+    "primary": "#29354d",
+    "secondary": "#757d8e"
+  },
+  "type": "custom",
+  "ui": {
+    "comment": "#939cad",
+    "gradient": [
+      "#2467ff",
+      "#a800a7",
+      "#ea2f28"
+    ]
+  }
+}

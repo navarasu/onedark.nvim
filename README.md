@@ -11,6 +11,7 @@
 <a href="https://open-vsx.org/extension/navarasu/onedark-classic"><img alt="Open VSX" src="https://img.shields.io/open-vsx/v/navarasu/onedark-classic?label=Open%20VSX&color=c678dd"></a>
 <a href="https://github.com/navarasu/onedark-sublime"><img alt="Sublime Text" src="https://img.shields.io/badge/Sublime%20Text-onedark--sublime-ff9800?logo=sublimetext&logoColor=white"></a>
 <a href="#terminals-and-tools"><img alt="Terminals" src="https://img.shields.io/badge/Terminals-Ghostty%20%C2%B7%20kitty%20%C2%B7%20WezTerm%20%C2%B7%20iTerm2-56b6c2?logo=gnometerminal&logoColor=white"></a>
+<a href="#ai-coding-clis"><img alt="AI coding CLIs" src="https://img.shields.io/badge/AI%20CLIs-Claude%20Code%20%C2%B7%20opencode%20%C2%B7%20pi%20%C2%B7%20Gemini%20%C2%B7%20Codex-c678dd"></a>
 <br>
 <a href="https://github.com/navarasu/onedark.nvim/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/navarasu/onedark.nvim?color=e5c07b"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-e86671"></a>
@@ -29,7 +30,8 @@
 
 **One Dark Classic** is the One Dark theme from Atom, with the colours picked by hand into six dark styles
 and a light version of each. It started in 2021 as onedark.nvim, a Neovim theme, and the same palette now
-themes **VS Code, Sublime Text and your terminal**. Made by [Navarasu](https://navarasu.com).
+themes **VS Code, Sublime Text and your terminal**, and your AI agent: Claude Code, opencode, pi,
+Gemini CLI and Codex. Made by [Navarasu](https://navarasu.com).
 See every style in every app at **[navarasu.com/onedark](https://navarasu.com/onedark/)**.
 
 <img alt="One Dark Classic - Dark in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-dark.png">
@@ -236,6 +238,76 @@ git config --global delta.features onedark-dark
 
 The files are generated from the palette, so they always match the editor. After changing
 `lua/onedark/palette.lua`, run `nvim -l scripts/extras.lua`.
+
+### AI coding CLIs
+
+These themes colour the CLI itself (borders, diffs, code, messages), not the terminal background.
+Use them with the matching terminal theme above. The examples use `onedark_dark`: replace it with any
+file name from the [table](#install).
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+All 12 styles come as a plugin. Run inside Claude Code:
+```
+/plugin marketplace add navarasu/onedark.nvim
+/plugin install onedark-classic@navarasu
+```
+Then pick **One Dark Classic - Dark** in `/theme`, or set `"theme": "custom:onedark-classic:onedark_dark"`
+in `~/.claude/settings.json`.
+
+- In tmux, Claude Code uses only 256 colours. Start it with `CLAUDE_CODE_TMUX_TRUECOLOR=1` for the exact colours.
+- Code inside diffs keeps Claude Code's own syntax colours: a theme can't change them.
+</details>
+
+<details>
+<summary><b>opencode</b></summary>
+
+```sh
+mkdir -p ~/.config/opencode/themes
+curl -fsSL -o ~/.config/opencode/themes/onedark_dark.json https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/opencode/onedark_dark.json
+```
+Then pick `onedark_dark` in `/theme`, or set `"theme": "onedark_dark"` in `~/.config/opencode/opencode.json`.
+Each file holds a dark style and its light version (`onedark_dark` = Dark + Light), and opencode
+follows your system appearance. There are 6 files: dark, darker, cool, deep, warm, warmer.
+</details>
+
+<details>
+<summary><b>pi</b></summary>
+
+```sh
+mkdir -p ~/.pi/agent/themes
+curl -fsSL -o ~/.pi/agent/themes/onedark_dark.json https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/pi/onedark_dark.json
+```
+Then pick it in `/settings` > Theme. To follow the terminal's light/dark appearance, download both files and set
+`"theme": "onedark_light/onedark_dark"` in `~/.pi/agent/settings.json`.
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+All 12 styles come as an extension:
+```sh
+gemini extensions install https://github.com/navarasu/onedark.nvim
+```
+Restart Gemini CLI, then pick **One Dark Classic - Dark (onedark-classic)** in `/theme`.
+Gemini CLI colours code by role (keywords blue, strings yellow), so code looks close to One Dark but not the same.
+</details>
+
+<details>
+<summary><b>Codex CLI</b></summary>
+
+Codex lets a theme colour code and diffs:
+```sh
+mkdir -p ~/.codex/themes
+curl -fsSL -o ~/.codex/themes/onedark_dark.tmTheme https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/codex/onedark_dark.tmTheme
+```
+Then pick it in `/theme`, or add this to `~/.codex/config.toml`:
+```toml
+[tui]
+theme = "onedark_dark"
+```
+</details>
 
 ## Reference
 * [tokyodark.nvim](https://github.com/tiagovla/tokyodark.nvim)

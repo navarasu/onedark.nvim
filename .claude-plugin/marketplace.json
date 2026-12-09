@@ -1,0 +1,15 @@
+{
+  "name": "navarasu",
+  "description": "One Dark Classic themes for Claude Code, by Navarasu",
+  "owner": {
+    "name": "Navarasu",
+    "url": "https://github.com/navarasu"
+  },
+  "plugins": [
+    {
+      "name": "onedark-classic",
+      "source": "./extras/claude-code",
+      "description": "One Dark Classic themes for Claude Code: 12 styles, same colours as Neovim, VS Code and your terminal"
+    }
+  ]
+}

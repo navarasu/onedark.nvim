@@ -1,0 +1,439 @@
+{
+  "description": "One Dark Classic themes for Gemini CLI: 12 styles, same colours as Neovim, VS Code and your terminal",
+  "name": "onedark-classic",
+  "themes": [
+    {
+      "AccentBlue": "#61afef",
+      "AccentCyan": "#56b6c2",
+      "AccentPurple": "#c678dd",
+      "DarkGray": "#3b3f4c",
+      "LightBlue": "#56b6c2",
+      "background": {
+        "diff": {
+          "added": "#4A5949",
+          "removed": "#623D46"
+        },
+        "primary": "#282c34"
+      },
+      "border": {
+        "default": "#3b3f4c"
+      },
+      "name": "One Dark Classic - Dark",
+      "status": {
+        "error": "#e86671",
+        "success": "#98c379",
+        "warning": "#e5c07b"
+      },
+      "text": {
+        "primary": "#abb2bf",
+        "secondary": "#848b98"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#5c6370",
+        "gradient": [
+          "#61afef",
+          "#c678dd",
+          "#e86671"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#4fa6ed",
+      "AccentCyan": "#48b0bd",
+      "AccentPurple": "#bf68d9",
+      "DarkGray": "#323641",
+      "LightBlue": "#48b0bd",
+      "background": {
+        "diff": {
+          "added": "#40513D",
+          "removed": "#5A323A"
+        },
+        "primary": "#1f2329"
+      },
+      "border": {
+        "default": "#323641"
+      },
+      "name": "One Dark Classic - Darker",
+      "status": {
+        "error": "#e55561",
+        "success": "#8ebd6b",
+        "warning": "#e2b86b"
+      },
+      "text": {
+        "primary": "#a0a8b7",
+        "secondary": "#7a818e"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#535965",
+        "gradient": [
+          "#4fa6ed",
+          "#bf68d9",
+          "#e55561"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#5ab0f6",
+      "AccentCyan": "#4dbdcb",
+      "AccentPurple": "#ca72e4",
+      "DarkGray": "#363c51",
+      "LightBlue": "#4dbdcb",
+      "background": {
+        "diff": {
+          "added": "#475B49",
+          "removed": "#613B47"
+        },
+        "primary": "#242b38"
+      },
+      "border": {
+        "default": "#363c51"
+      },
+      "name": "One Dark Classic - Cool",
+      "status": {
+        "error": "#ef5f6b",
+        "success": "#97ca72",
+        "warning": "#ebc275"
+      },
+      "text": {
+        "primary": "#a5b0c5",
+        "secondary": "#7d899f"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#546178",
+        "gradient": [
+          "#5ab0f6",
+          "#ca72e4",
+          "#ef5f6b"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#41a7fc",
+      "AccentCyan": "#34bfd0",
+      "AccentPurple": "#c75ae8",
+      "DarkGray": "#2a324a",
+      "LightBlue": "#34bfd0",
+      "background": {
+        "diff": {
+          "added": "#3C553C",
+          "removed": "#5C323F"
+        },
+        "primary": "#1a212e"
+      },
+      "border": {
+        "default": "#2a324a"
+      },
+      "name": "One Dark Classic - Deep",
+      "status": {
+        "error": "#f65866",
+        "success": "#8bcd5b",
+        "warning": "#efbd5d"
+      },
+      "text": {
+        "primary": "#93a4c3",
+        "secondary": "#6c7d9c"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#455574",
+        "gradient": [
+          "#41a7fc",
+          "#c75ae8",
+          "#f65866"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#68aee8",
+      "AccentCyan": "#5fafb9",
+      "AccentPurple": "#c27fd7",
+      "DarkGray": "#404247",
+      "LightBlue": "#5fafb9",
+      "background": {
+        "diff": {
+          "added": "#4D5848",
+          "removed": "#624045"
+        },
+        "primary": "#2c2d30"
+      },
+      "border": {
+        "default": "#404247"
+      },
+      "name": "One Dark Classic - Warm",
+      "status": {
+        "error": "#e16d77",
+        "success": "#99bc80",
+        "warning": "#dfbe81"
+      },
+      "text": {
+        "primary": "#b1b4b9",
+        "secondary": "#8b8d91"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#646568",
+        "gradient": [
+          "#68aee8",
+          "#c27fd7",
+          "#e16d77"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#57a5e5",
+      "AccentCyan": "#51a8b3",
+      "AccentPurple": "#bb70d2",
+      "DarkGray": "#37383d",
+      "LightBlue": "#51a8b3",
+      "background": {
+        "diff": {
+          "added": "#434F3D",
+          "removed": "#5B343A"
+        },
+        "primary": "#232326"
+      },
+      "border": {
+        "default": "#37383d"
+      },
+      "name": "One Dark Classic - Warmer",
+      "status": {
+        "error": "#de5d68",
+        "success": "#8fb573",
+        "warning": "#dbb671"
+      },
+      "text": {
+        "primary": "#a7aab0",
+        "secondary": "#818387"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#5a5b5e",
+        "gradient": [
+          "#57a5e5",
+          "#bb70d2",
+          "#de5d68"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#4078f2",
+      "AccentCyan": "#0184bc",
+      "AccentPurple": "#a626a4",
+      "DarkGray": "#dcdcdc",
+      "LightBlue": "#0184bc",
+      "background": {
+        "diff": {
+          "added": "#e2fbe4",
+          "removed": "#fce2e5"
+        },
+        "primary": "#fafafa"
+      },
+      "border": {
+        "default": "#dcdcdc"
+      },
+      "name": "One Dark Classic - Light",
+      "status": {
+        "error": "#e45649",
+        "success": "#50a14f",
+        "warning": "#986801"
+      },
+      "text": {
+        "primary": "#383a42",
+        "secondary": "#818387"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#a0a1a7",
+        "gradient": [
+          "#4078f2",
+          "#a626a4",
+          "#e45649"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#376ee8",
+      "AccentCyan": "#007bb2",
+      "AccentPurple": "#9c189a",
+      "DarkGray": "#cfcfcf",
+      "LightBlue": "#007bb2",
+      "background": {
+        "diff": {
+          "added": "#d5eed7",
+          "removed": "#efd5d8"
+        },
+        "primary": "#ededed"
+      },
+      "border": {
+        "default": "#cfcfcf"
+      },
+      "name": "One Dark Classic - Darker Light",
+      "status": {
+        "error": "#d94c40",
+        "success": "#479846",
+        "warning": "#8f5f00"
+      },
+      "text": {
+        "primary": "#31353d",
+        "secondary": "#7a7d82"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#999ba1",
+        "gradient": [
+          "#376ee8",
+          "#9c189a",
+          "#d94c40"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#3775ff",
+      "AccentCyan": "#0084c4",
+      "AccentPurple": "#ac09ab",
+      "DarkGray": "#d8dce4",
+      "LightBlue": "#0084c4",
+      "background": {
+        "diff": {
+          "added": "#e2fbe4",
+          "removed": "#fce2e5"
+        },
+        "primary": "#f6faff"
+      },
+      "border": {
+        "default": "#d8dce4"
+      },
+      "name": "One Dark Classic - Cool Light",
+      "status": {
+        "error": "#ed4b3f",
+        "success": "#45a345",
+        "warning": "#9c6600"
+      },
+      "text": {
+        "primary": "#323b4a",
+        "secondary": "#7d838e"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#9ca2ad",
+        "gradient": [
+          "#3775ff",
+          "#ac09ab",
+          "#ed4b3f"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#2467ff",
+      "AccentCyan": "#007bc1",
+      "AccentPurple": "#a800a7",
+      "DarkGray": "#c9cfdb",
+      "LightBlue": "#007bc1",
+      "background": {
+        "diff": {
+          "added": "#d5eed7",
+          "removed": "#efd5d8"
+        },
+        "primary": "#e7edf9"
+      },
+      "border": {
+        "default": "#c9cfdb"
+      },
+      "name": "One Dark Classic - Deep Light",
+      "status": {
+        "error": "#ea2f28",
+        "success": "#2c9c30",
+        "warning": "#975b00"
+      },
+      "text": {
+        "primary": "#29354d",
+        "secondary": "#757d8e"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#939cad",
+        "gradient": [
+          "#2467ff",
+          "#a800a7",
+          "#ea2f28"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#497be5",
+      "AccentCyan": "#2883b4",
+      "AccentPurple": "#a0359d",
+      "DarkGray": "#e2dccf",
+      "LightBlue": "#2883b4",
+      "background": {
+        "diff": {
+          "added": "#e2fbe4",
+          "removed": "#fce2e5"
+        },
+        "primary": "#fffaed"
+      },
+      "border": {
+        "default": "#e2dccf"
+      },
+      "name": "One Dark Classic - Warm Light",
+      "status": {
+        "error": "#db6052",
+        "success": "#599f58",
+        "warning": "#946a21"
+      },
+      "text": {
+        "primary": "#3f3934",
+        "secondary": "#86827f"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#a5a09d",
+        "gradient": [
+          "#497be5",
+          "#a0359d",
+          "#db6052"
+        ]
+      }
+    },
+    {
+      "AccentBlue": "#4071db",
+      "AccentCyan": "#1b7aab",
+      "AccentPurple": "#962b94",
+      "DarkGray": "#d8ceba",
+      "LightBlue": "#1b7aab",
+      "background": {
+        "diff": {
+          "added": "#d5eed7",
+          "removed": "#efd5d8"
+        },
+        "primary": "#f6ecd7"
+      },
+      "border": {
+        "default": "#d8ceba"
+      },
+      "name": "One Dark Classic - Warmer Light",
+      "status": {
+        "error": "#d0564a",
+        "success": "#50954f",
+        "warning": "#8b6115"
+      },
+      "text": {
+        "primary": "#3a342f",
+        "secondary": "#807c79"
+      },
+      "type": "custom",
+      "ui": {
+        "comment": "#9f9a97",
+        "gradient": [
+          "#4071db",
+          "#962b94",
+          "#d0564a"
+        ]
+      }
+    }
+  ],
+  "version": "1.3.0"
+}

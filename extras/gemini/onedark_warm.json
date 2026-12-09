@@ -1,0 +1,36 @@
+{
+  "AccentBlue": "#68aee8",
+  "AccentCyan": "#5fafb9",
+  "AccentPurple": "#c27fd7",
+  "DarkGray": "#404247",
+  "LightBlue": "#5fafb9",
+  "background": {
+    "diff": {
+      "added": "#4D5848",
+      "removed": "#624045"
+    },
+    "primary": "#2c2d30"
+  },
+  "border": {
+    "default": "#404247"
+  },
+  "name": "One Dark Classic - Warm",
+  "status": {
+    "error": "#e16d77",
+    "success": "#99bc80",
+    "warning": "#dfbe81"
+  },
+  "text": {
+    "primary": "#b1b4b9",
+    "secondary": "#8b8d91"
+  },
+  "type": "custom",
+  "ui": {
+    "comment": "#646568",
+    "gradient": [
+      "#68aee8",
+      "#c27fd7",
+      "#e16d77"
+    ]
+  }
+}

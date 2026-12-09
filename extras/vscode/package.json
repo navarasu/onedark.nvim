@@ -2,7 +2,7 @@
   "name": "onedark-classic",
   "displayName": "One Dark Classic",
   "description": "One Dark Classic from onedark.nvim: 12 themes, six dark styles (Dark, Darker, Cool, Deep, Warm, Warmer) each with a light version. Same colours as Neovim, Sublime Text and your terminal.",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "publisher": "navarasu",
   "license": "MIT",
   "icon": "icon.png",

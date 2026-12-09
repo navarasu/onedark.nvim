@@ -4,6 +4,16 @@ All notable changes to onedark.nvim will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v1.3.0] - 2026-12-09
+
+### Added
+
+- Themes for AI coding CLIs, all 12 styles: Claude Code (plugin: `/plugin install onedark-classic@navarasu`),
+  Gemini CLI (extension: `gemini extensions install https://github.com/navarasu/onedark.nvim`), opencode, pi and Codex CLI.
+  Install steps in the README.
+
+---
+
 ## [v1.2.3] - 2026-12-05
 
 ### Changed

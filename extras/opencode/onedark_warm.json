@@ -11,11 +11,11 @@
     },
     "backgroundElement": {
       "dark": "#35373b",
-      "light": "#f6f0e3"
+      "light": "#ece6d9"
     },
     "backgroundPanel": {
       "dark": "#242628",
-      "light": "#ccc9c1"
+      "light": "#f6f0e3"
     },
     "border": {
       "dark": "#404247",

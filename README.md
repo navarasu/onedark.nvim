@@ -241,6 +241,8 @@ The files are generated from the palette, so they always match the editor. After
 
 ### AI coding CLIs
 
+<img alt="One Dark Classic - Deep in Claude Code, opencode and pi" src=".github/screenshots/ai-clis.png">
+
 These themes colour the CLI itself (borders, diffs, code, messages), not the terminal background.
 Use them with the matching terminal theme above. The examples use `onedark_dark`: replace it with any
 file name from the [table](#install).
@@ -267,7 +269,7 @@ in `~/.claude/settings.json`.
 mkdir -p ~/.config/opencode/themes
 curl -fsSL -o ~/.config/opencode/themes/onedark_dark.json https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/opencode/onedark_dark.json
 ```
-Then pick `onedark_dark` in `/theme`, or set `"theme": "onedark_dark"` in `~/.config/opencode/opencode.json`.
+Then pick `onedark_dark` in `/themes`.
 Each file holds a dark style and its light version (`onedark_dark` = Dark + Light), and opencode
 follows your system appearance. There are 6 files: dark, darker, cool, deep, warm, warmer.
 </details>

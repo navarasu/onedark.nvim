@@ -34,23 +34,23 @@ themes **VS Code, Sublime Text and your terminal**, and your AI agent: Claude Co
 Gemini CLI and Codex. Made by [Navarasu](https://navarasu.com).
 See every style in every app at **[navarasu.com/onedark](https://navarasu.com/onedark/)**.
 
-<img alt="One Dark Classic - Dark in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-dark.png">
+<img alt="One Dark Classic - Dark in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-dark.png">
 
 ## Styles
 
 Six dark styles, each with a light version, the same in every app. Above: **Dark**.
 
-<img alt="One Dark Classic - Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light.png">
-<img alt="One Dark Classic - Darker in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-darker.png">
-<img alt="One Dark Classic - Darker Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-darker.png">
-<img alt="One Dark Classic - Cool in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-cool.png">
-<img alt="One Dark Classic - Cool Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-cool.png">
-<img alt="One Dark Classic - Deep in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-deep.png">
-<img alt="One Dark Classic - Deep Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-deep.png">
-<img alt="One Dark Classic - Warm in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-warm.png">
-<img alt="One Dark Classic - Warm Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-warm.png">
-<img alt="One Dark Classic - Warmer in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-warmer.png">
-<img alt="One Dark Classic - Warmer Light in Neovim, VS Code and a terminal" src=".github/screenshots/showcase-light-warmer.png">
+<img alt="One Dark Classic - Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light.png">
+<img alt="One Dark Classic - Darker in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-darker.png">
+<img alt="One Dark Classic - Darker Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light-darker.png">
+<img alt="One Dark Classic - Cool in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-cool.png">
+<img alt="One Dark Classic - Cool Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light-cool.png">
+<img alt="One Dark Classic - Deep in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-deep.png">
+<img alt="One Dark Classic - Deep Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light-deep.png">
+<img alt="One Dark Classic - Warm in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-warm.png">
+<img alt="One Dark Classic - Warm Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light-warm.png">
+<img alt="One Dark Classic - Warmer in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-warmer.png">
+<img alt="One Dark Classic - Warmer Light in Neovim, VS Code, a terminal and Claude Code" src=".github/screenshots/showcase-light-warmer.png">
 
 ## Install
 

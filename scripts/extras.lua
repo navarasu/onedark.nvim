@@ -2,6 +2,9 @@
 --   nvim -l scripts/extras.lua           write extras/
 --   nvim -l scripts/extras.lua --check   exit 1 if extras/ is out of date
 
+-- the LuaJIT in Neovim 0.9 drops fields from some tables once this code is compiled; interpreting is fast enough
+if jit then jit.off() end
+
 local root = vim.fs.dirname(vim.fs.dirname(vim.fs.normalize(debug.getinfo(1, "S").source:sub(2))))
 package.path = root .. "/lua/?.lua;" .. package.path
 local palette = require("onedark.palette")

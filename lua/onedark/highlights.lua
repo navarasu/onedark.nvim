@@ -162,6 +162,7 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
         ["@boolean"] = colors.Orange,
         ["@character"] = colors.Orange,
         ["@character.special"] = colors.Red,
+        ["@character.special.java"] = colors.Fg,
         ["@number"] = colors.Orange,
         ["@number.float"] = colors.Orange,
 
@@ -280,6 +281,7 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
         -- Variables
         ["@variable"] = {fg = c.fg, fmt = cfg.code_style.variables},
         ["@variable.builtin"] = {fg = c.red, fmt = cfg.code_style.variables},
+        ["@variable.builtin.java"] = {fg = c.purple, fmt = cfg.code_style.variables},
         ["@variable.member"] = colors.Cyan,
         ["@variable.parameter"] = colors.Red,
         ["@variable.parameter.builtin"] = {fg = c.orange, fmt = cfg.code_style.variables},
@@ -292,6 +294,7 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
             ["@lsp.type.interface"] = hl.treesitter["@type"],
             ["@lsp.type.typeParameter"] = hl.treesitter["@type"],
             ["@lsp.type.keyword"] = hl.treesitter["@keyword"],
+            ["@lsp.type.modifier"] = hl.treesitter["@keyword"],
             ["@lsp.type.namespace"] = hl.treesitter["@module"],
             ["@lsp.type.parameter"] = hl.treesitter["@variable.parameter"],
             ["@lsp.type.property"] = hl.treesitter["@property"],
@@ -308,6 +311,7 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
             ["@lsp.typemod.variable.defaultLibrary"] = hl.treesitter["@variable.builtin"],
             ["@lsp.typemod.variable.injected"] = hl.treesitter["@variable"],
             ["@lsp.typemod.variable.static"] = hl.treesitter["@constant"],
+            ["@lsp.typemod.property.static"] = hl.treesitter["@constant"],
         }
     end
 else

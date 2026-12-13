@@ -310,7 +310,7 @@ local function token_rules(c)
       "keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python",
       "keyword.operator.word", "keyword.other.using", "keyword.other.import", "meta.preprocessor",
       "punctuation.definition.directive" }),
-    rule("@operator", c.fg, { "keyword.operator", "punctuation.accessor", "punctuation.separator.key-value" }),
+    rule("@operator", c.fg, { "keyword.operator" }),
     rule("@function", c.blue, { "entity.name.function", "support.function", "meta.function-call.generic",
       "variable.function", "meta.function-call entity.name.function",
       "source.go support.function.builtin" }),
@@ -319,7 +319,8 @@ local function token_rules(c)
     rule("@type", c.yellow, { "entity.name.type", "entity.name.class", "support.class", "support.type",
       "entity.other.inherited-class", "entity.name.namespace", "entity.name.module", "storage.type.java",
       "entity.name.type.module", "entity.name.scope-resolution", "entity.name.interface", "entity.name.struct",
-      "entity.name.enum", "entity.name.trait", "entity.name.union", "variable.namespace.java" }),
+      "entity.name.enum", "entity.name.trait", "entity.name.union", "variable.namespace.java",
+      "variable.parameter.type" }),
     rule("@type.builtin", c.orange, { "support.type.primitive", "support.type.builtin", "storage.type.primitive",
       "storage.type.built-in", "entity.name.type.primitive", "keyword.type" }),
     rule("@constructor", c.yellow, { "entity.name.function.constructor", "meta.class entity.name.function.constructor" }),
@@ -330,12 +331,15 @@ local function token_rules(c)
       "entity.name.variable.parameter" }),
     rule("@property", c.cyan, { "variable.other.property", "variable.other.object.property", "support.variable.property",
       "meta.object-literal.key", "variable.other.member", "variable.object.property", "entity.name.variable.field", "support.type.property-name",
-      "entity.other.attribute-name.id.css", "meta.class.parameters.java variable.parameter.java" }),
+      "entity.other.attribute-name.id.css", "meta.class.parameters.java variable.parameter.java",
+      "meta.property.object" }),
     rule("@label", c.red, { "entity.name.label" }),
     rule("@punctuation", c.light_grey, { "punctuation", "meta.brace", "punctuation.separator",
-      "punctuation.terminator", "punctuation.section" }),
+      "punctuation.terminator", "punctuation.section", "punctuation.accessor", "punctuation.separator.key-value",
+      "keyword.operator.access.dot", "keyword.operator.namespace.rust", "keyword.operator.key-value.rust",
+      "keyword.operator.type.annotation" }),
     rule("@punctuation.special", c.red, { "punctuation.definition.template-expression",
-      "punctuation.section.embedded", "punctuation.definition.interpolation" }),
+      "punctuation.section.embedded", "punctuation.definition.interpolation", "punctuation.section.interpolation" }),
     rule("@attribute", c.cyan, { "entity.name.function.decorator", "meta.decorator", "meta.attribute",
       "punctuation.decorator", "storage.type.annotation", "source.rust variable.annotation" }),
     rule("@tag", c.purple, { "entity.name.tag", "punctuation.definition.tag", "support.class.component" }),
@@ -503,6 +507,19 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
   end
   -- Sublime's Go and Rust syntaxes mark type names as storage.type; VS Code's Rust grammar puts that on struct/enum too
   table.insert(rules, { name = "@type", scope = "storage.type.go, storage.type.rust", foreground = c.yellow })
+  -- Sublime LSP: semantic colours only show when the scheme opts in; its fallback scopes for the token kinds
+  table.insert(rules, { name = "LSP semantic tokens", scope = "meta.semantic-token", background = "#00000001" })
+  table.insert(rules, { name = "@type", foreground = c.yellow, scope = "storage.type.lsp, storage.type.class.lsp, "
+    .. "storage.type.struct.lsp, variable.other.enum.lsp, variable.parameter.type.lsp, variable.other.namespace.lsp" })
+  table.insert(rules, { name = "@type.builtin", scope = "support.type.lsp", foreground = c.orange })
+  table.insert(rules, { name = "@function", scope = "support.function.builtin.lsp", foreground = c.blue })
+  table.insert(rules, { name = "@function.builtin", scope = "variable.macro.lsp", foreground = c.cyan })
+  -- Sublime's JavaScript/TypeScript syntax: builtin objects and methods, `as`, array brackets
+  table.insert(rules, { name = "@variable.builtin", scope = "support.constant.builtin.js, support.type.object.console.js",
+                        foreground = c.red })
+  table.insert(rules, { name = "@function.method.call", scope = "support.function.builtin.js", foreground = c.blue })
+  table.insert(rules, { name = "@keyword.operator", scope = "keyword.operator.type.js", foreground = c.purple })
+  table.insert(rules, { name = "@punctuation.bracket", scope = "storage.modifier.array.js", foreground = c.light_grey })
   return to_json({
     name = vscode_name(c.style),
     author = "navarasu (https://github.com/navarasu/onedark.nvim)",

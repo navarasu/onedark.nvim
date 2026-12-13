@@ -330,9 +330,7 @@
     {
       "name": "@operator",
       "scope": [
-        "keyword.operator",
-        "punctuation.accessor",
-        "punctuation.separator.key-value"
+        "keyword.operator"
       ],
       "settings": {
         "foreground": "#323b4a"
@@ -384,7 +382,8 @@
         "entity.name.enum",
         "entity.name.trait",
         "entity.name.union",
-        "variable.namespace.java"
+        "variable.namespace.java",
+        "variable.parameter.type"
       ],
       "settings": {
         "foreground": "#9c6600"
@@ -468,7 +467,8 @@
         "entity.name.variable.field",
         "support.type.property-name",
         "entity.other.attribute-name.id.css",
-        "meta.class.parameters.java variable.parameter.java"
+        "meta.class.parameters.java variable.parameter.java",
+        "meta.property.object"
       ],
       "settings": {
         "foreground": "#0084c4"
@@ -490,7 +490,13 @@
         "meta.brace",
         "punctuation.separator",
         "punctuation.terminator",
-        "punctuation.section"
+        "punctuation.section",
+        "punctuation.accessor",
+        "punctuation.separator.key-value",
+        "keyword.operator.access.dot",
+        "keyword.operator.namespace.rust",
+        "keyword.operator.key-value.rust",
+        "keyword.operator.type.annotation"
       ],
       "settings": {
         "foreground": "#7d838e"
@@ -501,7 +507,8 @@
       "scope": [
         "punctuation.definition.template-expression",
         "punctuation.section.embedded",
-        "punctuation.definition.interpolation"
+        "punctuation.definition.interpolation",
+        "punctuation.section.interpolation"
       ],
       "settings": {
         "foreground": "#ed4b3f"

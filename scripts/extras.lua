@@ -744,7 +744,15 @@ end }
 
 local function jetbrains_scheme(c)
   local function hex(v) return v and v:gsub("^#", "") or nil end
-  local function bg(a, b) return blend(a, c.bg0, b) end
+  -- tint over bg0 in whole numbers: many tints land on .5 and float rounding differs between LuaJIT builds
+  local function bg(a, b)
+    local p = math.floor(b * 100 + 0.5)
+    local function ch(i)
+      local f, g = tonumber(a:sub(2 * i, 2 * i + 1), 16), tonumber(c.bg0:sub(2 * i, 2 * i + 1), 16)
+      return math.floor((p * f + (100 - p) * g + 50) / 100)
+    end
+    return string.format("#%02X%02X%02X", ch(1), ch(2), ch(3))
+  end
   local colors = {
     CARET_COLOR = c.fg, CARET_ROW_COLOR = c.bg1, SELECTION_BACKGROUND = c.bg3, SELECTION_BACKGROUND_INACTIVE = c.bg2,
     LINE_NUMBERS_COLOR = c.grey, LINE_NUMBER_ON_CARET_ROW_COLOR = c.fg,

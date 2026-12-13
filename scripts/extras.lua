@@ -515,6 +515,10 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
   table.insert(rules, { name = "@function", scope = "support.function.builtin.lsp", foreground = c.blue })
   table.insert(rules, { name = "@function.builtin", scope = "variable.macro.lsp", foreground = c.cyan })
   table.insert(rules, { name = "@property.static", scope = "meta.semantic-token.property.static", foreground = c.orange })
+  -- rust-analyzer through Sublime LSP: library structs, attributes, and its own builtinType and derive kinds
+  table.insert(rules, { name = "@type", scope = "support.struct.lsp, meta.semantic-token.derive", foreground = c.yellow })
+  table.insert(rules, { name = "@attribute", scope = "variable.annotation.lsp", foreground = c.cyan })
+  table.insert(rules, { name = "@type.builtin", scope = "meta.semantic-token.builtintype", foreground = c.orange })
   -- Sublime's JavaScript/TypeScript syntax: builtin objects and methods, `as`, array brackets
   table.insert(rules, { name = "@variable.builtin", scope = "support.constant.builtin.js, support.type.object.console.js",
                         foreground = c.red })

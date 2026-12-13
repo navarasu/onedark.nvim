@@ -267,6 +267,21 @@
       "scope": "meta.semantic-token.property.static"
     },
     {
+      "foreground": "#946a21",
+      "name": "@type",
+      "scope": "support.struct.lsp, meta.semantic-token.derive"
+    },
+    {
+      "foreground": "#2883b4",
+      "name": "@attribute",
+      "scope": "variable.annotation.lsp"
+    },
+    {
+      "foreground": "#bc862c",
+      "name": "@type.builtin",
+      "scope": "meta.semantic-token.builtintype"
+    },
+    {
       "foreground": "#db6052",
       "name": "@variable.builtin",
       "scope": "support.constant.builtin.js, support.type.object.console.js"

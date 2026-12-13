@@ -1031,9 +1031,9 @@ files["extras/jetbrains/META-INF/plugin.xml"] = [=[
   <version>1.3.0</version>
   <vendor url="https://navarasu.com/onedark/">Navarasu</vendor>
   <description><![CDATA[
-<p><b>One Dark Classic</b> is the One Dark theme from Atom, with the colours picked by hand into six dark styles
-and a light version of each: Dark, Darker, Cool, Deep, Warm and Warmer. For IntelliJ IDEA, Android Studio, PyCharm,
-GoLand, RustRover, WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
+<p>The One Dark theme from Atom, picked by hand into six dark styles and a light version of each.
+Dark, Darker, Cool, Deep, Warm and Warmer, for IntelliJ IDEA, Android Studio, PyCharm, GoLand, RustRover,
+WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
 <p>It started in 2021 as onedark.nvim, a Neovim theme, and the same palette now themes VS Code, Sublime Text
 and your terminal, and your AI agent. See every style in every app at
 <a href="https://navarasu.com/onedark/">navarasu.com/onedark</a>.</p>
@@ -1041,6 +1041,11 @@ and your terminal, and your AI agent. See every style in every app at
 editor colour scheme. To switch between dark and light with your system appearance, tick <b>Sync with OS</b> there
 and choose the dark and light styles.</p>
   ]]></description>
+  <change-notes><![CDATA[
+<p>First release on JetBrains Marketplace: all 12 One Dark Classic styles (Dark, Darker, Cool, Deep, Warm, Warmer
+and a light version of each), each with its matching editor colour scheme. For IntelliJ IDEA, Android Studio,
+PyCharm, GoLand, RustRover, WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
+  ]]></change-notes>
   <idea-version since-build="253"/>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">

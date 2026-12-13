@@ -15,6 +15,11 @@ and your terminal, and your AI agent. See every style in every app at
 editor colour scheme. To switch between dark and light with your system appearance, tick <b>Sync with OS</b> there
 and choose the dark and light styles.</p>
   ]]></description>
+  <change-notes><![CDATA[
+<p>First release on JetBrains Marketplace: all 12 One Dark Classic styles (Dark, Darker, Cool, Deep, Warm, Warmer
+and a light version of each), each with its matching editor colour scheme. For IntelliJ IDEA, Android Studio,
+PyCharm, GoLand, RustRover, WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
+  ]]></change-notes>
   <idea-version since-build="253"/>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">

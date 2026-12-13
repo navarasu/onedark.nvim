@@ -83,6 +83,8 @@ Neovim 0.9+ (for 0.5-0.8, use [v0.1.0](https://github.com/navarasu/onedark.nvim/
 }
 ```
 
+For Java, use jdtls (`:MasonInstall jdtls`) so parameters keep their colour everywhere, as in JetBrains.
+
 The light version is used when `background` is light, so `:set bg=light` switches to it. Other plugin managers,
 all the options, customization and the supported plugins are in the [Neovim guide](docs/neovim.md).
 

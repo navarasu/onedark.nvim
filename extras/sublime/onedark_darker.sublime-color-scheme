@@ -74,7 +74,7 @@
     {
       "foreground": "#a0a8b7",
       "name": "@operator",
-      "scope": "keyword.operator, punctuation.accessor, punctuation.separator.key-value"
+      "scope": "keyword.operator"
     },
     {
       "foreground": "#4fa6ed",
@@ -89,7 +89,7 @@
     {
       "foreground": "#e2b86b",
       "name": "@type",
-      "scope": "entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java"
+      "scope": "entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java, variable.parameter.type"
     },
     {
       "foreground": "#cc9057",
@@ -124,7 +124,7 @@
     {
       "foreground": "#48b0bd",
       "name": "@property",
-      "scope": "variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java"
+      "scope": "variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java, meta.property.object"
     },
     {
       "foreground": "#e55561",
@@ -134,12 +134,12 @@
     {
       "foreground": "#7a818e",
       "name": "@punctuation",
-      "scope": "punctuation, meta.brace, punctuation.separator, punctuation.terminator, punctuation.section"
+      "scope": "punctuation, meta.brace, punctuation.separator, punctuation.terminator, punctuation.section, punctuation.accessor, punctuation.separator.key-value, keyword.operator.access.dot, keyword.operator.namespace.rust, keyword.operator.key-value.rust, keyword.operator.type.annotation"
     },
     {
       "foreground": "#e55561",
       "name": "@punctuation.special",
-      "scope": "punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.interpolation"
+      "scope": "punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.interpolation, punctuation.section.interpolation"
     },
     {
       "foreground": "#48b0bd",
@@ -235,6 +235,51 @@
       "foreground": "#e2b86b",
       "name": "@type",
       "scope": "storage.type.go, storage.type.rust"
+    },
+    {
+      "background": "#00000001",
+      "name": "LSP semantic tokens",
+      "scope": "meta.semantic-token"
+    },
+    {
+      "foreground": "#e2b86b",
+      "name": "@type",
+      "scope": "storage.type.lsp, storage.type.class.lsp, storage.type.struct.lsp, variable.other.enum.lsp, variable.parameter.type.lsp, variable.other.namespace.lsp"
+    },
+    {
+      "foreground": "#cc9057",
+      "name": "@type.builtin",
+      "scope": "support.type.lsp"
+    },
+    {
+      "foreground": "#4fa6ed",
+      "name": "@function",
+      "scope": "support.function.builtin.lsp"
+    },
+    {
+      "foreground": "#48b0bd",
+      "name": "@function.builtin",
+      "scope": "variable.macro.lsp"
+    },
+    {
+      "foreground": "#e55561",
+      "name": "@variable.builtin",
+      "scope": "support.constant.builtin.js, support.type.object.console.js"
+    },
+    {
+      "foreground": "#4fa6ed",
+      "name": "@function.method.call",
+      "scope": "support.function.builtin.js"
+    },
+    {
+      "foreground": "#bf68d9",
+      "name": "@keyword.operator",
+      "scope": "keyword.operator.type.js"
+    },
+    {
+      "foreground": "#7a818e",
+      "name": "@punctuation.bracket",
+      "scope": "storage.modifier.array.js"
     }
   ]
 }

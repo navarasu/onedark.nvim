@@ -84,7 +84,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@operator</string>
-			<key>scope</key><string>keyword.operator, punctuation.accessor, punctuation.separator.key-value</string>
+			<key>scope</key><string>keyword.operator</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#3a342f</string>
@@ -108,7 +108,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@type</string>
-			<key>scope</key><string>entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java</string>
+			<key>scope</key><string>entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java, variable.parameter.type</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#8b6115</string>
@@ -164,7 +164,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@property</string>
-			<key>scope</key><string>variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java</string>
+			<key>scope</key><string>variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java, meta.property.object</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#1b7aab</string>
@@ -180,7 +180,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@punctuation</string>
-			<key>scope</key><string>punctuation, meta.brace, punctuation.separator, punctuation.terminator, punctuation.section</string>
+			<key>scope</key><string>punctuation, meta.brace, punctuation.separator, punctuation.terminator, punctuation.section, punctuation.accessor, punctuation.separator.key-value, keyword.operator.access.dot, keyword.operator.namespace.rust, keyword.operator.key-value.rust, keyword.operator.type.annotation</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#807c79</string>
@@ -188,7 +188,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@punctuation.special</string>
-			<key>scope</key><string>punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.interpolation</string>
+			<key>scope</key><string>punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.interpolation, punctuation.section.interpolation</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#d0564a</string>

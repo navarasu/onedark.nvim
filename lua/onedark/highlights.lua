@@ -276,6 +276,10 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
         -- Types
         ["@type"] = colors.Yellow,
         ["@type.builtin"] = colors.Orange,
+        ["@boolean.go"] = colors.Purple,
+        ["@constant.builtin.go"] = colors.Purple,
+        ["@constant.go"] = colors.Fg,
+        ["@function.builtin.go"] = colors.Blue,
         ["@type.definition"] = colors.Yellow,
 
         -- Variables
@@ -298,6 +302,7 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
             ["@lsp.type.namespace"] = hl.treesitter["@module"],
             ["@lsp.type.parameter"] = hl.treesitter["@variable.parameter"],
             ["@lsp.type.property"] = hl.treesitter["@property"],
+            ["@lsp.type.recordComponent"] = hl.treesitter["@property"],
             ["@lsp.type.variable"] = hl.treesitter["@variable"],
             ["@lsp.type.macro"] = hl.treesitter["@function.macro"],
             ["@lsp.type.method"] = hl.treesitter["@function.method"],
@@ -309,6 +314,10 @@ if vim.api.nvim_call_function("has", { "nvim-0.8" }) == 1 then
             ["@lsp.typemod.operator.injected"] = hl.treesitter["@operator"],
             ["@lsp.typemod.string.injected"] = hl.treesitter["@string"],
             ["@lsp.typemod.variable.defaultLibrary"] = hl.treesitter["@variable.builtin"],
+            ["@lsp.typemod.variable.defaultLibrary.go"] = hl.treesitter["@boolean.go"],
+            ["@lsp.typemod.function.defaultLibrary.go"] = hl.treesitter["@function.builtin.go"],
+            ["@lsp.typemod.type.defaultLibrary.go"] = hl.treesitter["@type.builtin"],
+            ["@lsp.typemod.operator.controlFlow.rust"] = hl.treesitter["@operator"],
             ["@lsp.typemod.variable.injected"] = hl.treesitter["@variable"],
             ["@lsp.typemod.variable.static"] = hl.treesitter["@constant"],
             ["@lsp.typemod.property.static"] = hl.treesitter["@constant"],

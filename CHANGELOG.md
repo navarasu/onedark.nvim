@@ -4,6 +4,21 @@ All notable changes to onedark.nvim will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [v1.4.0] - 2026-12-16
+
+### Added
+
+- JetBrains IDEs theme plugin, all 12 styles: IntelliJ IDEA, Android Studio, PyCharm, GoLand, RustRover,
+  WebStorm and the other JetBrains IDEs (2025.3 or newer). `onedark-classic.jar` is attached to the GitHub release.
+
+### Changed
+
+- VS Code, Sublime Text and Codex themes match Neovim more closely for Java, Go, Rust and TypeScript.
+- Sublime Text uses colours from Sublime LSP when it is installed.
+- Neovim: Java, Go and Rust language-server colours match the treesitter ones.
+
+---
+
 ## [v1.3.0] - 2026-12-09
 
 ### Added

@@ -1,9 +1,10 @@
 # Publish the editor extras with the same version as the onedark.nvim release:
 #   - VS Code extension (extras/vscode) to the VS Code Marketplace and Open VSX
 #   - Sublime Text schemes (extras/sublime) to github.com/navarasu/onedark-sublime, tagged for Package Control
+#   - JetBrains plugin (extras/jetbrains) as onedark-classic.jar on the GitHub release
 #
 # Release onedark.nvim as usual (git tag v1.2.0 && git push origin v1.2.0): the VS Code extension is
-# published as 1.2.0 and onedark-sublime is tagged v1.2.0. Nothing else to bump.
+# published as 1.2.0, onedark-sublime is tagged v1.2.0 and the JetBrains plugin is 1.2.0. Nothing else to bump.
 #
 # The Marketplace and Open VSX use trusted publishing (GitHub OIDC, registered for this workflow file on both),
 # so they need no token. Secret: SUBLIME_TOKEN (fine-grained GitHub token, contents: write on navarasu/onedark-sublime only).
@@ -70,3 +71,21 @@ jobs:
           git diff --cached --quiet || git commit -q -m "Schemes from onedark.nvim $GITHUB_REF_NAME"
           git tag "$GITHUB_REF_NAME"
           git push origin HEAD "$GITHUB_REF_NAME"
+
+  jetbrains:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # attach the .jar to the release
+    defaults:
+      run:
+        working-directory: extras/jetbrains
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set the version from the tag
+        run: sed -i "s|<version>.*</version>|<version>${GITHUB_REF_NAME#v}</version>|" META-INF/plugin.xml
+      - name: Package
+        run: zip -qr onedark-classic.jar META-INF themes
+      - name: Attach to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: extras/jetbrains/onedark-classic.jar

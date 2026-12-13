@@ -262,6 +262,11 @@
       "scope": "variable.macro.lsp"
     },
     {
+      "foreground": "#b77b00",
+      "name": "@property.static",
+      "scope": "meta.semantic-token.property.static"
+    },
+    {
       "foreground": "#d94c40",
       "name": "@variable.builtin",
       "scope": "support.constant.builtin.js, support.type.object.console.js"

@@ -121,8 +121,8 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
     assert(rules["keyword"].foreground == c.purple, "keyword")
     assert(rules["entity.name.function"].foreground == c.blue, "function")
     -- same token rules as the VS Code theme, plus Go and Rust type names (storage.type in Sublime's syntaxes only)
-    -- the Sublime LSP opt-in with its five fallback scopes, and four rules for its JavaScript syntax
-    assert(#s.rules == #vs.tokenColors + 10, #s.rules .. " rules, vscode has " .. #vs.tokenColors)
+    -- the Sublime LSP opt-in with its five fallback scopes and static properties, and four rules for its JavaScript syntax
+    assert(#s.rules == #vs.tokenColors + 11, #s.rules .. " rules, vscode has " .. #vs.tokenColors)
     assert(rules["storage.type.rust"].foreground == c.yellow, "rust type names")
     assert(rules["meta.semantic-token"].background == "#00000001", "LSP semantic opt-in")
     assert(rules["support.type.lsp"].foreground == c.orange, "LSP builtin types")

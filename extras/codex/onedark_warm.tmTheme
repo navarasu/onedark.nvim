@@ -59,6 +59,14 @@
 			</dict>
 		</dict>
 		<dict>
+			<key>name</key><string>@boolean.go / @constant.builtin.go</string>
+			<key>scope</key><string>source.go constant.language</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#c27fd7</string>
+			</dict>
+		</dict>
+		<dict>
 			<key>name</key><string>@constant</string>
 			<key>scope</key><string>constant.other, variable.other.enummember, entity.name.constant, support.constant</string>
 			<key>settings</key>
@@ -84,7 +92,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@function</string>
-			<key>scope</key><string>entity.name.function, support.function, meta.function-call.generic, variable.function, meta.function-call entity.name.function</string>
+			<key>scope</key><string>entity.name.function, support.function, meta.function-call.generic, variable.function, meta.function-call entity.name.function, source.go support.function.builtin</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#68aee8</string>
@@ -92,7 +100,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@function.builtin</string>
-			<key>scope</key><string>support.function.builtin, support.function.magic, entity.name.function.macro, entity.name.function.preprocessor, support.function.macro</string>
+			<key>scope</key><string>support.function.builtin, support.function.magic, entity.name.function.macro, entity.name.function.preprocessor, support.function.macro, support.macro</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#5fafb9</string>
@@ -100,7 +108,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@type</string>
-			<key>scope</key><string>entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution</string>
+			<key>scope</key><string>entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#dfbe81</string>
@@ -139,6 +147,14 @@
 			</dict>
 		</dict>
 		<dict>
+			<key>name</key><string>@variable.builtin.java</string>
+			<key>scope</key><string>variable.language.this.java</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key><string>#c27fd7</string>
+			</dict>
+		</dict>
+		<dict>
 			<key>name</key><string>@variable.parameter</string>
 			<key>scope</key><string>variable.parameter, meta.parameter variable, entity.name.variable.parameter</string>
 			<key>settings</key>
@@ -148,7 +164,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@property</string>
-			<key>scope</key><string>variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css</string>
+			<key>scope</key><string>variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#5fafb9</string>
@@ -180,7 +196,7 @@
 		</dict>
 		<dict>
 			<key>name</key><string>@attribute</string>
-			<key>scope</key><string>entity.name.function.decorator, meta.decorator, meta.attribute, punctuation.decorator, storage.type.annotation</string>
+			<key>scope</key><string>entity.name.function.decorator, meta.decorator, meta.attribute, punctuation.decorator, storage.type.annotation, source.rust variable.annotation</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key><string>#5fafb9</string>

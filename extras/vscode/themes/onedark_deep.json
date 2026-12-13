@@ -201,6 +201,9 @@
       "foreground": "#455574",
       "italic": true
     },
+    "const": "#dd9046",
+    "decorator": "#34bfd0",
+    "derive": "#efbd5d",
     "enum": "#efbd5d",
     "enumMember": "#dd9046",
     "function": "#41a7fc",
@@ -215,10 +218,15 @@
     "parameter": "#f65866",
     "property": "#34bfd0",
     "property.readonly": "#34bfd0",
+    "property.static": "#dd9046",
+    "property.static.readonly": "#dd9046",
+    "recordComponent": "#34bfd0",
     "type": "#efbd5d",
+    "type.defaultLibrary:go": "#dd9046",
     "typeParameter": "#efbd5d",
     "variable": "#93a4c3",
     "variable.defaultLibrary": "#f65866",
+    "variable.defaultLibrary:go": "#c75ae8",
     "variable.static": "#dd9046"
   },
   "tokenColors": [
@@ -278,6 +286,15 @@
       }
     },
     {
+      "name": "@boolean.go / @constant.builtin.go",
+      "scope": [
+        "source.go constant.language"
+      ],
+      "settings": {
+        "foreground": "#c75ae8"
+      }
+    },
+    {
       "name": "@constant",
       "scope": [
         "constant.other",
@@ -328,7 +345,8 @@
         "support.function",
         "meta.function-call.generic",
         "variable.function",
-        "meta.function-call entity.name.function"
+        "meta.function-call entity.name.function",
+        "source.go support.function.builtin"
       ],
       "settings": {
         "foreground": "#41a7fc"
@@ -341,7 +359,8 @@
         "support.function.magic",
         "entity.name.function.macro",
         "entity.name.function.preprocessor",
-        "support.function.macro"
+        "support.function.macro",
+        "support.macro"
       ],
       "settings": {
         "foreground": "#34bfd0"
@@ -359,7 +378,13 @@
         "entity.name.module",
         "storage.type.java",
         "entity.name.type.module",
-        "entity.name.scope-resolution"
+        "entity.name.scope-resolution",
+        "entity.name.interface",
+        "entity.name.struct",
+        "entity.name.enum",
+        "entity.name.trait",
+        "entity.name.union",
+        "variable.namespace.java"
       ],
       "settings": {
         "foreground": "#efbd5d"
@@ -412,6 +437,15 @@
       }
     },
     {
+      "name": "@variable.builtin.java",
+      "scope": [
+        "variable.language.this.java"
+      ],
+      "settings": {
+        "foreground": "#c75ae8"
+      }
+    },
+    {
       "name": "@variable.parameter",
       "scope": [
         "variable.parameter",
@@ -433,7 +467,8 @@
         "variable.object.property",
         "entity.name.variable.field",
         "support.type.property-name",
-        "entity.other.attribute-name.id.css"
+        "entity.other.attribute-name.id.css",
+        "meta.class.parameters.java variable.parameter.java"
       ],
       "settings": {
         "foreground": "#34bfd0"
@@ -479,7 +514,8 @@
         "meta.decorator",
         "meta.attribute",
         "punctuation.decorator",
-        "storage.type.annotation"
+        "storage.type.annotation",
+        "source.rust variable.annotation"
       ],
       "settings": {
         "foreground": "#34bfd0"

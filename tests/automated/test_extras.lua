@@ -120,8 +120,9 @@ for _, style in ipairs({ "dark", "darker", "cool", "deep", "warm", "warmer", "li
     assert(rules["string"].foreground == c.green, "string")
     assert(rules["keyword"].foreground == c.purple, "keyword")
     assert(rules["entity.name.function"].foreground == c.blue, "function")
-    -- same token rules as the VS Code theme
-    assert(#s.rules == #vs.tokenColors, #s.rules .. " rules, vscode has " .. #vs.tokenColors)
+    -- same token rules as the VS Code theme, plus Go and Rust type names (storage.type in Sublime's syntaxes only)
+    assert(#s.rules == #vs.tokenColors + 1, #s.rules .. " rules, vscode has " .. #vs.tokenColors)
+    assert(rules["storage.type.rust"].foreground == c.yellow, "rust type names")
   end)
 end
 

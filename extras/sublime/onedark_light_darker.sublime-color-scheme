@@ -57,6 +57,11 @@
       "scope": "constant.numeric, constant.language, constant.character, keyword.other.unit"
     },
     {
+      "foreground": "#9c189a",
+      "name": "@boolean.go / @constant.builtin.go",
+      "scope": "source.go constant.language"
+    },
+    {
       "foreground": "#b77b00",
       "name": "@constant",
       "scope": "constant.other, variable.other.enummember, entity.name.constant, support.constant"
@@ -74,17 +79,17 @@
     {
       "foreground": "#376ee8",
       "name": "@function",
-      "scope": "entity.name.function, support.function, meta.function-call.generic, variable.function, meta.function-call entity.name.function"
+      "scope": "entity.name.function, support.function, meta.function-call.generic, variable.function, meta.function-call entity.name.function, source.go support.function.builtin"
     },
     {
       "foreground": "#007bb2",
       "name": "@function.builtin",
-      "scope": "support.function.builtin, support.function.magic, entity.name.function.macro, entity.name.function.preprocessor, support.function.macro"
+      "scope": "support.function.builtin, support.function.magic, entity.name.function.macro, entity.name.function.preprocessor, support.function.macro, support.macro"
     },
     {
       "foreground": "#8f5f00",
       "name": "@type",
-      "scope": "entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution"
+      "scope": "entity.name.type, entity.name.class, support.class, support.type, entity.other.inherited-class, entity.name.namespace, entity.name.module, storage.type.java, entity.name.type.module, entity.name.scope-resolution, entity.name.interface, entity.name.struct, entity.name.enum, entity.name.trait, entity.name.union, variable.namespace.java"
     },
     {
       "foreground": "#b77b00",
@@ -107,6 +112,11 @@
       "scope": "variable.language, support.variable.self"
     },
     {
+      "foreground": "#9c189a",
+      "name": "@variable.builtin.java",
+      "scope": "variable.language.this.java"
+    },
+    {
       "foreground": "#d94c40",
       "name": "@variable.parameter",
       "scope": "variable.parameter, meta.parameter variable, entity.name.variable.parameter"
@@ -114,7 +124,7 @@
     {
       "foreground": "#007bb2",
       "name": "@property",
-      "scope": "variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css"
+      "scope": "variable.other.property, variable.other.object.property, support.variable.property, meta.object-literal.key, variable.other.member, variable.object.property, entity.name.variable.field, support.type.property-name, entity.other.attribute-name.id.css, meta.class.parameters.java variable.parameter.java"
     },
     {
       "foreground": "#d94c40",
@@ -134,7 +144,7 @@
     {
       "foreground": "#007bb2",
       "name": "@attribute",
-      "scope": "entity.name.function.decorator, meta.decorator, meta.attribute, punctuation.decorator, storage.type.annotation"
+      "scope": "entity.name.function.decorator, meta.decorator, meta.attribute, punctuation.decorator, storage.type.annotation, source.rust variable.annotation"
     },
     {
       "foreground": "#9c189a",
@@ -220,6 +230,11 @@
       "foreground": "#d94c40",
       "name": "Error",
       "scope": "invalid, invalid.illegal"
+    },
+    {
+      "foreground": "#8f5f00",
+      "name": "@type",
+      "scope": "storage.type.go, storage.type.rust"
     }
   ]
 }

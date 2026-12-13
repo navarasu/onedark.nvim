@@ -1038,6 +1038,10 @@ local function read(path)
   local s = f:read("*a"); f:close(); return s
 end
 
+-- JetBrains plugin icon: the logo at the 40x40 size the IDEs and the Marketplace expect
+files["extras/jetbrains/META-INF/pluginIcon.svg"] =
+  assert(read(".github/logo/icon.svg")):gsub('width="512" height="512"', 'width="40" height="40"', 1)
+
 local paths = vim.tbl_keys(files); table.sort(paths)
 
 if arg[1] == "--check" then

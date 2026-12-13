@@ -514,6 +514,7 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
   table.insert(rules, { name = "@type.builtin", scope = "support.type.lsp", foreground = c.orange })
   table.insert(rules, { name = "@function", scope = "support.function.builtin.lsp", foreground = c.blue })
   table.insert(rules, { name = "@function.builtin", scope = "variable.macro.lsp", foreground = c.cyan })
+  table.insert(rules, { name = "@property.static", scope = "meta.semantic-token.property.static", foreground = c.orange })
   -- Sublime's JavaScript/TypeScript syntax: builtin objects and methods, `as`, array brackets
   table.insert(rules, { name = "@variable.builtin", scope = "support.constant.builtin.js, support.type.object.console.js",
                         foreground = c.red })

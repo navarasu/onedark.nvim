@@ -9,6 +9,7 @@
 <a href="#neovim"><img alt="Neovim 0.9+" src="https://img.shields.io/badge/Neovim-0.9%2B-57a143?logo=neovim&logoColor=white"></a>
 <a href="https://marketplace.visualstudio.com/items?itemName=navarasu.onedark-classic"><img alt="VS Code Marketplace" src="https://img.shields.io/badge/VS%20Code-Marketplace-61afef"></a>
 <a href="https://open-vsx.org/extension/navarasu/onedark-classic"><img alt="Open VSX" src="https://img.shields.io/open-vsx/v/navarasu/onedark-classic?label=Open%20VSX&color=c678dd"></a>
+<a href="#jetbrains-ides"><img alt="JetBrains IDEs" src="https://img.shields.io/badge/JetBrains-IntelliJ%20%C2%B7%20Android%20Studio-d19a66?logo=jetbrains&logoColor=white"></a>
 <a href="https://github.com/navarasu/onedark-sublime"><img alt="Sublime Text" src="https://img.shields.io/badge/Sublime%20Text-onedark--sublime-ff9800?logo=sublimetext&logoColor=white"></a>
 <a href="#terminals-and-tools"><img alt="Terminals" src="https://img.shields.io/badge/Terminals-Ghostty%20%C2%B7%20kitty%20%C2%B7%20WezTerm%20%C2%B7%20iTerm2-56b6c2?logo=gnometerminal&logoColor=white"></a>
 <a href="#ai-coding-clis"><img alt="AI coding CLIs" src="https://img.shields.io/badge/AI%20CLIs-Claude%20Code%20%C2%B7%20opencode%20%C2%B7%20pi%20%C2%B7%20Gemini%20%C2%B7%20Codex-c678dd"></a>
@@ -30,7 +31,7 @@
 
 **One Dark Classic** is the One Dark theme from Atom, with the colours picked by hand into six dark styles
 and a light version of each. It started in 2021 as onedark.nvim, a Neovim theme, and the same palette now
-themes **VS Code, Sublime Text and your terminal**, and your AI agent: Claude Code, opencode, pi,
+themes **VS Code, JetBrains IDEs, Sublime Text and your terminal**, and your AI agent: Claude Code, opencode, pi,
 Gemini CLI and Codex. Made by [Navarasu](https://navarasu.com).
 See every style in every app at **[navarasu.com/onedark](https://navarasu.com/onedark/)**.
 
@@ -59,7 +60,7 @@ And the light version of each:
 
 Each style has the same name in every app:
 
-| Style | Neovim | VS Code and Sublime Text | Terminals | Files in [extras/](extras) |
+| Style | Neovim | VS Code and Sublime Text | Terminals and JetBrains IDEs | Files in [extras/](extras) |
 |---|---|---|---|---|
 | Dark | `dark` | Dark, Light | One Dark Classic - Dark, One Dark Classic - Light | `onedark_dark`, `onedark_light` |
 | Darker | `darker` | Darker, Darker Light | One Dark Classic - Darker, One Dark Classic - Darker Light | `onedark_darker`, `onedark_light_darker` |
@@ -135,6 +136,22 @@ Pick a scheme with **UI: Select Color Scheme**, or follow the system appearance 
 "dark_color_scheme": "Packages/One Dark Classic/Dark.sublime-color-scheme",
 "light_color_scheme": "Packages/One Dark Classic/Light.sublime-color-scheme"
 ```
+
+---
+
+### JetBrains IDEs
+
+IntelliJ IDEA, Android Studio, CLion, DataGrip, DataSpell, GoLand, MPS, PhpStorm, PyCharm, Rider, RubyMine,
+RustRover, WebStorm, and the remote clients (Code With Me Guest, JetBrains Client, JetBrains Gateway),
+version 2025.3 or newer (Android Studio Panda or newer). Open
+**Settings > Plugins > Marketplace**, search for **One Dark Classic** and install it, or get it from the
+[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37405-one-dark-classic). Without the Marketplace,
+download `onedark-classic.jar` from the [latest release](https://github.com/navarasu/onedark.nvim/releases/latest)
+and use **Settings > Plugins > ⚙ > Install Plugin from Disk...**.
+
+Pick a style in **Settings > Appearance & Behavior > Appearance > Theme**. Each theme sets its matching editor
+colour scheme. To switch between dark and light with your system appearance, tick **Sync with OS** there and
+choose the dark and light styles.
 
 ---
 

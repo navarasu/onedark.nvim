@@ -667,6 +667,279 @@ tools.codex = { ext = ".tmTheme", gen = function(c)
   return table.concat(out)
 end }
 
+-- JetBrains IDEs (IntelliJ, PyCharm, ...): a UI theme on top of the built-in Islands theme, plus an editor scheme.
+-- Islands colours every part of the window from a palette of named colours (gray-10..160, blue-10..160, ...) and
+-- roles (editor-bg, popup-bg, ...); the theme replaces both, so the rest of the UI follows.
+local function jetbrains_ramp(c)
+  local light = c.light
+  -- the grey scale from darkest (10) to lightest (160), anchored on the palette
+  local gray = light
+    and { [10] = c.black, [30] = c.fg, [70] = c.light_grey, [100] = c.grey, [120] = c.bg_d, [130] = c.bg3,
+          [140] = c.bg2, [150] = c.bg1, [160] = c.bg0 }
+    or { [10] = c.bg_d, [20] = c.bg0, [30] = c.bg1, [40] = c.bg2, [50] = c.bg3, [70] = c.grey,
+         [100] = c.light_grey, [130] = c.fg, [160] = blend(c.fg, "#ffffff", 0.4) }
+  local out, last = {}, nil
+  for n = 10, 160, 10 do
+    if gray[n] then last = n; out["gray-" .. n] = gray[n] else
+      local nxt = n; repeat nxt = nxt + 10 until gray[nxt]
+      out["gray-" .. n] = blend(gray[last], gray[nxt], (nxt - n) / (nxt - last))
+    end
+  end
+  -- each hue: 80 is the colour itself, lower steps fade into the darkest grey, higher ones into the lightest
+  local hues = { blue = c.blue, green = c.green, red = c.red, yellow = c.yellow, orange = c.orange,
+                 purple = c.purple, teal = c.cyan }
+  for name, hex in pairs(hues) do
+    for n = 10, 160, 10 do
+      out[name .. "-" .. n] = n <= 80 and blend(hex, out["gray-10"], n / 80)
+        or blend(hex, out["gray-160"], 1 - (n - 80) / 80 * 0.92)
+    end
+  end
+  return out
+end
+
+tools.jetbrains = { ext = ".theme.json", dir = "jetbrains/themes", gen = function(c)
+  local colors = jetbrains_ramp(c)
+  local function tint(hex, a) return blend(hex, c.bg0, a) end
+  local roles = {
+    ["editor-text"] = c.fg, ["text-default"] = c.fg, ["text-muted"] = c.light_grey, ["text-secondary"] = c.grey,
+    ["text-disabled"] = tint(c.grey, 0.7), ["text-link"] = c.blue, ["text-error"] = c.red,
+    ["text-warning"] = c.yellow, ["text-success"] = c.green,
+    ["text-over-accent"] = c.sel_fg, ["icon-over-accent"] = c.sel_fg,
+    -- editor and tool windows on bg0, the window frame around them on bg_d (like Neovim's sidebars)
+    ["editor-bg"] = c.bg0, ["editor-bg-inline"] = c.bg1, ["editor-border"] = c.bg2, ["editor-border-inline"] = c.bg2,
+    ["editor-border-alt"] = c.bg2,
+    ["tool-window-bg"] = c.bg0, ["tool-window-bg-inline"] = c.bg1, ["tool-window-bg-alt"] = c.bg1,
+    ["tool-window-border"] = c.bg2, ["tool-window-border-inline"] = c.bg2,
+    ["main-window-bg"] = c.bg_d, ["main-window-bg-alt"] = c.bg1, ["main-window-border"] = c.bg_d,
+    ["dialog-bg"] = c.bg1, ["dialog-bg-inline"] = c.bg2, ["dialog-border"] = c.bg3,
+    ["popup-bg"] = c.bg1, ["popup-bg-inline"] = c.bg2, ["popup-border"] = c.bg3, ["popup-border-inline"] = c.bg3,
+    ["feedback-bg"] = c.bg1, ["feedback-border"] = c.bg3, ["feedback-bg-inline"] = c.bg0,
+    ["control-bg"] = c.bg1, ["control-bg-disabled"] = c.bg1, ["control-bg-raised"] = c.bg2,
+    ["control-border"] = c.bg3, ["control-border-disabled"] = c.bg2, ["control-border-raised"] = c.grey,
+    ["control-bg-small"] = c.bg3, ["control-bg-small-disabled"] = c.bg2, ["control-border-small"] = c.grey,
+    ["accent-brand-bg"] = c.bg_blue, ["accent-brand-border"] = c.bg_blue,
+    ["accent-brand-bg-secondary"] = tint(c.blue, 0.2), ["accent-brand-border-secondary"] = tint(c.blue, 0.5),
+    ["accent-error-bg"] = c.red, ["accent-error-border"] = c.red,
+    ["accent-error-bg-secondary"] = tint(c.red, 0.2), ["accent-error-border-secondary"] = tint(c.red, 0.5),
+    ["accent-warning-bg"] = c.yellow, ["accent-warning-border"] = c.yellow,
+    ["accent-warning-bg-secondary"] = tint(c.yellow, 0.2), ["accent-warning-border-secondary"] = tint(c.yellow, 0.5),
+    ["accent-success-bg"] = c.green, ["accent-success-border"] = c.green,
+    ["accent-success-bg-secondary"] = tint(c.green, 0.2), ["accent-success-border-secondary"] = tint(c.green, 0.5),
+    ["accent-ai-bg"] = tint(c.purple, 0.2), ["accent-ai-border"] = tint(c.purple, 0.5),
+    ["selection-bg-active"] = c.bg3, ["selection-bg-active-muted"] = c.bg2, ["selection-bg-inactive"] = c.bg2,
+    ["tab-selected-bg-active"] = c.bg2, ["tab-selected-bg-inactive"] = c.bg1,
+    ["tab-selected-border-active"] = c.blue, ["tab-selected-border-inactive"] = c.bg3,
+    ["toolbar-selected-bg"] = tint(c.blue, 0.3), ["toolbar-selected-bg-hovered"] = tint(c.blue, 0.4),
+    ["search-match-bg"] = c.bg_yellow, ["popup-completion-match-text"] = c.blue,
+    ["tree-indent-guide-border"] = c.bg2, ["icon-default-stroke"] = c.light_grey,
+  }
+  for k, v in pairs(roles) do colors[k] = v end
+  return to_json({
+    name = c.name, dark = not c.light, author = "Navarasu",
+    parentTheme = c.light and "Islands Light" or "Islands Dark",
+    editorScheme = "/themes/onedark_" .. c.style .. ".xml",
+    colors = colors,
+  }) .. "\n"
+end }
+
+local function jetbrains_scheme(c)
+  local function hex(v) return v and v:gsub("^#", "") or nil end
+  local function bg(a, b) return blend(a, c.bg0, b) end
+  local colors = {
+    CARET_COLOR = c.fg, CARET_ROW_COLOR = c.bg1, SELECTION_BACKGROUND = c.bg3, SELECTION_BACKGROUND_INACTIVE = c.bg2,
+    LINE_NUMBERS_COLOR = c.grey, LINE_NUMBER_ON_CARET_ROW_COLOR = c.fg,
+    GUTTER_BACKGROUND = c.bg0, EDITOR_GUTTER_BACKGROUND = c.bg0, CONSOLE_BACKGROUND_KEY = c.bg0,
+    INDENT_GUIDE = c.bg3, SELECTED_INDENT_GUIDE = c.grey, VISUAL_INDENT_GUIDE = c.bg2,
+    MATCHED_BRACES_INDENT_GUIDE_COLOR = c.grey, WHITESPACES = c.bg3, RIGHT_MARGIN_COLOR = c.bg2,
+    METHOD_SEPARATORS_COLOR = c.bg3, SOFT_WRAP_SIGN_COLOR = c.bg3, TEARLINE_COLOR = c.bg3,
+    SELECTED_TEARLINE_COLOR = c.grey, FOLDED_TEXT_BORDER_COLOR = c.bg3,
+    ADDED_LINES_COLOR = c.green, MODIFIED_LINES_COLOR = c.blue, DELETED_LINES_COLOR = c.red,
+    WHITESPACES_MODIFIED_LINES_COLOR = c.yellow, IGNORED_ADDED_LINES_BORDER_COLOR = c.green,
+    IGNORED_MODIFIED_LINES_BORDER_COLOR = c.blue, IGNORED_DELETED_LINES_BORDER_COLOR = c.red,
+    DOCUMENTATION_COLOR = c.bg1, LOOKUP_COLOR = c.bg1, HINT_BORDER = c.bg3, INFORMATION_HINT = c.bg1,
+    QUESTION_HINT = c.bg1, ERROR_HINT = c.diff_delete, NOTIFICATION_BACKGROUND = c.bg1, ANNOTATIONS_COLOR = c.grey,
+    -- VCS file colours, as gitDecoration in VS Code
+    FILESTATUS_ADDED = c.green, FILESTATUS_MODIFIED = c.blue, FILESTATUS_DELETED = c.red,
+    FILESTATUS_UNKNOWN = c.green, FILESTATUS_IDEA_FILESTATUS_IGNORED = c.grey, FILESTATUS_RENAMED = c.cyan,
+    FILESTATUS_MERGED = c.purple, FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_CONFLICTS = c.orange,
+    FILESTATUS_NOT_CHANGED_IMMEDIATE = c.blue, FILESTATUS_NOT_CHANGED_RECURSIVE = c.blue,
+  }
+  local function a(fg, font, extra)
+    local t = extra or {}
+    t.FOREGROUND, t.FONT_TYPE = fg, font or 0 -- plain unless asked: Darcula makes static members italic
+    return t
+  end
+  local italic, bold = 2, 1
+  -- same roles as the treesitter captures in lua/onedark/highlights.lua
+  local attrs = {
+    TEXT = { FOREGROUND = c.fg, BACKGROUND = c.bg0 },
+    DEFAULT_KEYWORD = a(c.purple), DEFAULT_STRING = a(c.green), DEFAULT_NUMBER = a(c.orange),
+    DEFAULT_CONSTANT = a(c.orange), DEFAULT_PREDEFINED_SYMBOL = a(c.cyan),
+    DEFAULT_LINE_COMMENT = a(c.grey, italic), DEFAULT_BLOCK_COMMENT = a(c.grey, italic),
+    -- comments stay one colour inside, as in Neovim: doc tags and TODO lines are plain comment grey
+    DEFAULT_DOC_COMMENT = a(c.grey, italic), DEFAULT_DOC_COMMENT_TAG = a(c.grey, italic),
+    DEFAULT_DOC_COMMENT_TAG_VALUE = a(c.grey, italic), DEFAULT_DOC_MARKUP = a(c.grey, italic),
+    DEFAULT_FUNCTION_DECLARATION = a(c.blue), DEFAULT_FUNCTION_CALL = a(c.blue),
+    DEFAULT_INSTANCE_METHOD = a(c.blue), DEFAULT_STATIC_METHOD = a(c.blue),
+    DEFAULT_CLASS_NAME = a(c.yellow), DEFAULT_CLASS_REFERENCE = a(c.yellow), DEFAULT_INTERFACE_NAME = a(c.yellow),
+    TYPE_PARAMETER_NAME_ATTRIBUTES = a(c.yellow),
+    -- static fields and constants share @constant (orange), as @lsp.typemod.variable.static in Neovim
+    DEFAULT_INSTANCE_FIELD = a(c.cyan), DEFAULT_STATIC_FIELD = a(c.orange), DEFAULT_PARAMETER = a(c.red),
+    DEFAULT_LOCAL_VARIABLE = a(c.fg), DEFAULT_GLOBAL_VARIABLE = a(c.fg), DEFAULT_IDENTIFIER = a(c.fg),
+    DEFAULT_REASSIGNED_LOCAL_VARIABLE = a(c.fg, nil, { EFFECT_COLOR = c.grey, EFFECT_TYPE = 1 }),
+    DEFAULT_REASSIGNED_PARAMETER = a(c.red, nil, { EFFECT_COLOR = c.grey, EFFECT_TYPE = 1 }),
+    DEFAULT_OPERATION_SIGN = a(c.fg), DEFAULT_BRACES = a(c.light_grey), DEFAULT_BRACKETS = a(c.light_grey),
+    DEFAULT_PARENTHS = a(c.light_grey), DEFAULT_COMMA = a(c.light_grey), DEFAULT_DOT = a(c.light_grey),
+    DEFAULT_SEMICOLON = a(c.light_grey),
+    DEFAULT_VALID_STRING_ESCAPE = a(c.red), DEFAULT_INVALID_STRING_ESCAPE = a(c.red, nil, { EFFECT_COLOR = c.red, EFFECT_TYPE = 2 }),
+    DEFAULT_METADATA = a(c.cyan), DEFAULT_LABEL = a(c.red), DEFAULT_TAG = a(c.purple), DEFAULT_ATTRIBUTE = a(c.yellow),
+    DEFAULT_ENTITY = a(c.cyan), DEFAULT_TEMPLATE_LANGUAGE_COLOR = { BACKGROUND = c.bg1 },
+    DEFAULT_HIGHLIGHTED_REFERENCE = { EFFECT_COLOR = c.grey, EFFECT_TYPE = 1 },
+    -- Java and Kotlin keys that Darcula sets on their own, or that need Neovim's role rather than the default
+    STATIC_METHOD_ATTRIBUTES = a(c.blue), STATIC_METHOD_IMPORTED_ATTRIBUTES = a(c.blue),
+    KOTLIN_PACKAGE_FUNCTION_CALL = a(c.blue), KOTLIN_EXTENSION_FUNCTION_CALL = a(c.blue),
+    INSTANCE_FIELD_ATTRIBUTES = a(c.cyan), INSTANCE_FINAL_FIELD_ATTRIBUTES = a(c.cyan), RECORD_COMPONENT_ATTRIBUTES = a(c.cyan),
+    STATIC_FIELD_ATTRIBUTES = a(c.orange), STATIC_FINAL_FIELD_ATTRIBUTES = a(c.orange),
+    KOTLIN_ENUM_ENTRY = a(c.orange), KOTLIN_PACKAGE_PROPERTY = a(c.orange), KOTLIN_EXTENSION_PROPERTY = a(c.cyan),
+    CONSTRUCTOR_CALL_ATTRIBUTES = a(c.yellow), CONSTRUCTOR_DECLARATION_ATTRIBUTES = a(c.yellow),
+    KOTLIN_CONSTRUCTOR = a(c.yellow), TYPE_PARAMETER_NAME_ATTRIBUTES = a(c.yellow), KOTLIN_TYPE_PARAMETER = a(c.yellow),
+    ANNOTATION_NAME_ATTRIBUTES = a(c.cyan), ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES = a(c.fg),
+    KOTLIN_ANNOTATION = a(c.cyan), KOTLIN_ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES = a(c.fg), KOTLIN_CONTEXT_ARGUMENT = a(c.red),
+    IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES = a(c.red),
+    CUSTOM_KEYWORD1_ATTRIBUTES = a(c.purple), CUSTOM_KEYWORD2_ATTRIBUTES = a(c.cyan),
+    CUSTOM_KEYWORD3_ATTRIBUTES = a(c.orange), CUSTOM_KEYWORD4_ATTRIBUTES = a(c.yellow),
+    CUSTOM_LINE_COMMENT_ATTRIBUTES = a(c.grey, italic), CUSTOM_MULTI_LINE_COMMENT_ATTRIBUTES = a(c.grey, italic),
+    CUSTOM_NUMBER_ATTRIBUTES = a(c.orange), CUSTOM_INVALID_STRING_ESCAPE_ATTRIBUTES = a(c.red, nil, { EFFECT_COLOR = c.red, EFFECT_TYPE = 2 }),
+    GROOVY_KEYWORD = a(c.purple), CUSTOM_STRING_ATTRIBUTES = a(c.green), CUSTOM_VALID_STRING_ESCAPE_ATTRIBUTES = a(c.red),
+    ["REGEXP.BRACES"] = a(c.orange), ["REGEXP.BRACKETS"] = a(c.orange), ["REGEXP.PARENTHS"] = a(c.orange),
+    ["REGEXP.META"] = a(c.purple), ["REGEXP.ESC_CHARACTER"] = a(c.red), ["REGEXP.QUOTE_CHARACTER"] = a(c.red),
+    ["REGEXP.REDUNDANT_ESCAPE"] = a(c.grey),
+    ["PROPERTIES.INVALID_STRING_ESCAPE"] = a(c.red, nil, { EFFECT_COLOR = c.red, EFFECT_TYPE = 2 }),
+    ["JS.GLOBAL_FUNCTION"] = a(c.blue), ["JS.LOCAL_VARIABLE"] = a(c.fg), JSP_DIRECTIVE_NAME = a(c.purple),
+    HTML_ATTRIBUTE_VALUE = a(c.green), YAML_ANCHOR = a(c.orange),
+    ["XPATH.FUNCTION"] = a(c.blue), ["XPATH.KEYWORD"] = a(c.purple), ["XPATH.XPATH_NAME"] = a(c.fg),
+    LESS_VARIABLE = a(c.red), SASS_VARIABLE = a(c.red), SASS_MIXIN = a(c.blue),
+    -- rainbow-delimiters order, as the VS Code bracket colours
+    RAINBOW_COLOR0 = a(c.red), RAINBOW_COLOR1 = a(c.yellow), RAINBOW_COLOR2 = a(c.blue),
+    RAINBOW_COLOR3 = a(c.orange), RAINBOW_COLOR4 = a(c.green),
+    -- hints, AI suggestions, coverage, debugger
+    INLINE_SUGGESTION = a(c.grey, italic), INLAY_BUTTON_HINT = a(c.grey),
+    INLAY_BUTTON_DEFAULT = a(c.light_grey), INLAY_BUTTON_FOCUSED = a(c.fg), INLAY_BUTTON_HOVERED = a(c.fg),
+    AI_INLAY_BUTTON_DEFAULT = a(c.light_grey), AI_INLAY_BUTTON_FOCUSED = a(c.fg), AI_INLAY_BUTTON_HOVERED = a(c.fg),
+    DOC_TIPS_SHORTCUT = a(c.light_grey), LOG_EXPIRED_ENTRY = a(c.grey),
+    LINE_FULL_COVERAGE = a(c.green), LINE_PARTIAL_COVERAGE = a(c.yellow), LINE_NONE_COVERAGE = a(c.red),
+    DELETED_TEXT_ATTRIBUTES = { FOREGROUND = c.grey, BACKGROUND = c.diff_delete },
+    EVALUATED_EXPRESSION_ATTRIBUTES = { BACKGROUND = c.bg2 }, EVALUATED_EXPRESSION_EXECUTION_LINE_ATTRIBUTES = { BACKGROUND = c.bg3 },
+    DUPLICATE_FROM_SERVER = { BACKGROUND = bg(c.yellow, 0.2) },
+    HAML_RUBY_CODE = { BACKGROUND = c.bg1 }, VELOCITY_SCRIPTING_BACKGROUND = { BACKGROUND = c.bg1 },
+    -- languages whose Darcula colours are not linked to the defaults above
+    HTML_TAG = a(c.purple), HTML_TAG_NAME = a(c.purple), HTML_CUSTOM_TAG_NAME = a(c.yellow),
+    HTML_ATTRIBUTE_NAME = a(c.yellow), HTML_ENTITY_REFERENCE = a(c.cyan),
+    XML_TAG = a(c.purple), XML_TAG_NAME = a(c.purple), XML_CUSTOM_TAG_NAME = a(c.yellow),
+    XML_ATTRIBUTE_NAME = a(c.yellow), XML_ENTITY_REFERENCE = a(c.cyan), XML_PROLOGUE = a(c.purple),
+    ["CSS.COLOR"] = a(c.orange), ["CSS.IMPORTANT"] = a(c.purple, bold), ["CSS.URL"] = a(c.cyan),
+    ["CSS.PROPERTY_NAME"] = a(c.cyan), ["CSS.TAG_NAME"] = a(c.purple), ["CSS.CLASS_NAME"] = a(c.yellow),
+    ["CSS.IDENT"] = a(c.yellow),
+    ["JS.GLOBAL_VARIABLE"] = a(c.fg), ["JS.INSTANCE_MEMBER_FUNCTION"] = a(c.blue), ["JS.REGEXP"] = a(c.orange),
+    ["JS.JSX_CLIENT_COMPONENT"] = a(c.yellow),
+    KOTLIN_LABEL = a(c.red), KOTLIN_NAMED_ARGUMENT = a(c.red),
+    KOTLIN_MUTABLE_VARIABLE = { EFFECT_COLOR = c.grey, EFFECT_TYPE = 1 },
+    KOTLIN_SMART_CAST_VALUE = { BACKGROUND = c.bg1 }, KOTLIN_SMART_CAST_RECEIVER = { BACKGROUND = c.bg1 },
+    KOTLIN_SMART_CONSTANT = { BACKGROUND = c.bg1 },
+    ["PROPERTIES.KEY"] = a(c.cyan), ["REGEXP.CHAR_CLASS"] = a(c.orange),
+    MARKDOWN_HEADER_LEVEL_1 = a(c.orange, bold), MARKDOWN_HEADER_LEVEL_2 = a(c.orange, bold),
+    MARKDOWN_HEADER_LEVEL_3 = a(c.orange, bold), MARKDOWN_HEADER_LEVEL_4 = a(c.orange, bold),
+    MARKDOWN_HEADER_LEVEL_5 = a(c.orange, bold), MARKDOWN_HEADER_LEVEL_6 = a(c.orange, bold),
+    MARKDOWN_LINK_TEXT = a(c.blue), MARKDOWN_AUTO_LINK = a(c.cyan, nil, { EFFECT_COLOR = c.cyan, EFFECT_TYPE = 1 }),
+    MARKDOWN_CODE_SPAN = a(c.green), MARKDOWN_CODE_BLOCK = a(c.fg), MARKDOWN_CODE_FENCE = a(c.fg),
+    MARKDOWN_BLOCK_QUOTE = a(c.grey, italic), MARKDOWN_BLOCK_QUOTE_MARKER = a(c.grey),
+    MARKDOWN_LIST_ITEM = a(c.red), MARKDOWN_BOLD = a(c.fg, bold), MARKDOWN_ITALIC = a(c.fg, italic),
+    -- editor highlights: MatchParen, Search, IncSearch, Folded, LspReference*, Diagnostic*
+    MATCHED_BRACE_ATTRIBUTES = { BACKGROUND = c.bg3, FONT_TYPE = bold },
+    UNMATCHED_BRACE_ATTRIBUTES = a(c.red), MATCHED_TAG_NAME = { BACKGROUND = c.bg3 },
+    SEARCH_RESULT_ATTRIBUTES = { BACKGROUND = bg(c.bg_yellow, 0.35), ERROR_STRIPE_COLOR = c.bg_yellow },
+    WRITE_SEARCH_RESULT_ATTRIBUTES = { BACKGROUND = bg(c.orange, 0.35), ERROR_STRIPE_COLOR = c.orange },
+    TEXT_SEARCH_RESULT_ATTRIBUTES = { BACKGROUND = bg(c.orange, 0.45), ERROR_STRIPE_COLOR = c.orange },
+    IDENTIFIER_UNDER_CARET_ATTRIBUTES = { BACKGROUND = c.bg2, ERROR_STRIPE_COLOR = c.grey },
+    WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES = { BACKGROUND = c.bg3, ERROR_STRIPE_COLOR = c.orange },
+    FOLDED_TEXT_ATTRIBUTES = { FOREGROUND = c.light_grey, BACKGROUND = c.bg2 },
+    ERRORS_ATTRIBUTES = { EFFECT_COLOR = c.red, ERROR_STRIPE_COLOR = c.red, EFFECT_TYPE = 2 },
+    WARNING_ATTRIBUTES = { EFFECT_COLOR = c.yellow, ERROR_STRIPE_COLOR = c.yellow, EFFECT_TYPE = 2 },
+    WEAK_WARNING_ATTRIBUTES = { EFFECT_COLOR = c.grey, EFFECT_TYPE = 2 },
+    INFO_ATTRIBUTES = { EFFECT_COLOR = c.cyan, EFFECT_TYPE = 2 },
+    TYPO = { EFFECT_COLOR = c.purple, EFFECT_TYPE = 2 },
+    WRONG_REFERENCES_ATTRIBUTES = a(c.red), BAD_CHARACTER = a(c.red, nil, { EFFECT_COLOR = c.red, EFFECT_TYPE = 2 }),
+    -- unused code keeps its own colour (no dimming): an empty value overrides the grey of the parent scheme
+    NOT_USED_ELEMENT_ATTRIBUTES = {},
+    DEPRECATED_ATTRIBUTES = { EFFECT_COLOR = c.fg, EFFECT_TYPE = 3 },
+    MARKED_FOR_REMOVAL_ATTRIBUTES = { EFFECT_COLOR = c.red, EFFECT_TYPE = 3 },
+    TODO_DEFAULT_ATTRIBUTES = a(c.grey, italic, { ERROR_STRIPE_COLOR = c.purple }),
+    HYPERLINK_ATTRIBUTES = a(c.blue, nil, { EFFECT_COLOR = c.blue, EFFECT_TYPE = 1 }),
+    FOLLOWED_HYPERLINK_ATTRIBUTES = a(c.purple, nil, { EFFECT_COLOR = c.purple, EFFECT_TYPE = 1 }),
+    CTRL_CLICKABLE = a(c.blue, nil, { EFFECT_COLOR = c.blue, EFFECT_TYPE = 1 }),
+    INLAY_DEFAULT = { FOREGROUND = c.grey, BACKGROUND = c.bg1 }, INLAY_TEXT_WITHOUT_BACKGROUND = a(c.grey),
+    INLINE_PARAMETER_HINT = { FOREGROUND = c.grey, BACKGROUND = c.bg1 },
+    INLINE_PARAMETER_HINT_CURRENT = { FOREGROUND = c.fg, BACKGROUND = c.bg3 },
+    INLINE_PARAMETER_HINT_HIGHLIGHTED = { FOREGROUND = c.fg, BACKGROUND = c.bg2 },
+    BREADCRUMBS_DEFAULT = a(c.light_grey), BREADCRUMBS_HOVERED = { FOREGROUND = c.fg, BACKGROUND = c.bg2 },
+    BREADCRUMBS_CURRENT = { FOREGROUND = c.fg, BACKGROUND = c.bg2 }, BREADCRUMBS_INACTIVE = a(c.grey),
+    INJECTED_LANGUAGE_FRAGMENT = { BACKGROUND = c.bg1 },
+    LIVE_TEMPLATE_ATTRIBUTES = { EFFECT_COLOR = c.blue }, TEMPLATE_VARIABLE_ATTRIBUTES = a(c.purple),
+    -- debugger
+    BREAKPOINT_ATTRIBUTES = { BACKGROUND = c.diff_delete, ERROR_STRIPE_COLOR = c.red },
+    EXECUTIONPOINT_ATTRIBUTES = { BACKGROUND = c.diff_change },
+    NOT_TOP_FRAME_ATTRIBUTES = { BACKGROUND = c.bg2 },
+    DEBUGGER_INLINED_VALUES = a(c.grey, italic), DEBUGGER_INLINED_VALUES_EXECUTION_LINE = a(c.light_grey, italic),
+    DEBUGGER_INLINED_VALUES_MODIFIED = a(c.orange, italic),
+    -- diff: DiffAdd, DiffDelete, DiffChange, DiffText
+    DIFF_INSERTED = { BACKGROUND = c.diff_add, ERROR_STRIPE_COLOR = c.green },
+    DIFF_DELETED = { BACKGROUND = c.diff_delete, ERROR_STRIPE_COLOR = c.red },
+    DIFF_MODIFIED = { BACKGROUND = c.diff_change, ERROR_STRIPE_COLOR = c.blue },
+    DIFF_CONFLICT = { BACKGROUND = bg(c.orange, 0.25), ERROR_STRIPE_COLOR = c.orange },
+    -- console and run output: the terminal colours
+    CONSOLE_NORMAL_OUTPUT = a(c.fg), CONSOLE_SYSTEM_OUTPUT = a(c.light_grey), CONSOLE_ERROR_OUTPUT = a(c.red),
+    CONSOLE_USER_INPUT = a(c.green, italic),
+    -- Android Studio: composables are function calls, blue as in Neovim
+    IntelliJComposableCallTextAttributes = a(c.blue),
+    LOGCAT_V2_MESSAGE_ASSERT = a(c.purple), LOGCAT_V2_MESSAGE_ERROR = a(c.red), LOGCAT_V2_MESSAGE_WARNING = a(c.yellow),
+    LOGCAT_V2_MESSAGE_INFO = a(c.green), LOGCAT_V2_MESSAGE_DEBUG = a(c.blue), LOGCAT_V2_MESSAGE_VERBOSE = a(c.fg),
+    LOGCAT_V2_LEVEL_ASSERT = a(c.bg0, bold, { BACKGROUND = c.purple }), LOGCAT_V2_LEVEL_ERROR = a(c.bg0, bold, { BACKGROUND = c.red }),
+    LOGCAT_V2_LEVEL_WARNING = a(c.bg0, bold, { BACKGROUND = c.yellow }), LOGCAT_V2_LEVEL_INFO = a(c.bg0, bold, { BACKGROUND = c.green }),
+    LOGCAT_V2_LEVEL_DEBUG = a(c.bg0, bold, { BACKGROUND = c.blue }), LOGCAT_V2_LEVEL_VERBOSE = a(c.bg0, bold, { BACKGROUND = c.grey }),
+    LOG_ERROR_OUTPUT = a(c.red), LOG_WARNING_OUTPUT = a(c.yellow), LOG_INFO_OUTPUT = a(c.fg),
+    LOG_VERBOSE_OUTPUT = a(c.light_grey), LOG_DEBUG_OUTPUT = a(c.grey),
+  }
+  local console = { "BLACK", "RED", "GREEN", "YELLOW", "BLUE", "MAGENTA", "CYAN", "GRAY" }
+  for i, n in ipairs(console) do
+    attrs["CONSOLE_" .. n .. "_OUTPUT"] = a(c.ansi[i - 1])
+    attrs["CONSOLE_" .. (n == "BLACK" and "DARKGRAY" or n == "GRAY" and "WHITE" or n .. "_BRIGHT") .. "_OUTPUT"] =
+      a(c.ansi[i + 7])
+  end
+
+  local out = { string.format('<scheme name="%s" version="142" parent_scheme="%s">\n  <!-- %s -->\n  <colors>\n',
+    c.name, c.light and "Default" or "Darcula", c.header) }
+  local keys = vim.tbl_keys(colors); table.sort(keys)
+  for _, k in ipairs(keys) do
+    table.insert(out, string.format('    <option name="%s" value="%s"/>\n', k, hex(colors[k])))
+  end
+  table.insert(out, "  </colors>\n  <attributes>\n")
+  keys = vim.tbl_keys(attrs); table.sort(keys)
+  for _, k in ipairs(keys) do
+    local v = attrs[k]
+    table.insert(out, string.format('    <option name="%s">\n      <value>\n', k))
+    for _, f in ipairs({ "FOREGROUND", "BACKGROUND", "FONT_TYPE", "EFFECT_COLOR", "EFFECT_TYPE", "ERROR_STRIPE_COLOR" }) do
+      if v[f] then
+        local val = type(v[f]) == "number" and tostring(v[f]) or hex(v[f])
+        table.insert(out, string.format('        <option name="%s" value="%s"/>\n', f, val))
+      end
+    end
+    table.insert(out, "      </value>\n    </option>\n")
+  end
+  table.insert(out, "  </attributes>\n</scheme>\n")
+  return table.concat(out)
+end
+tools.jetbrains_scheme = { ext = ".xml", dir = "jetbrains/themes", gen = jetbrains_scheme }
+
 -- build every file in memory: { ["extras/kitty/onedark_dark.conf"] = "..." }
 local files = {
   ["extras/claude-code/.claude-plugin/plugin.json"] = to_json({
@@ -677,6 +950,37 @@ local files = {
     license = "MIT",
   }) .. "\n",
 }
+-- JetBrains plugin: zip extras/jetbrains (META-INF + themes) into a .jar and install it from disk.
+-- Islands themes arrived in 2025.3 (build 253), so that is the oldest IDE the themes can extend.
+local jb_providers = {}
+for _, style in ipairs(styles) do
+  table.insert(jb_providers, string.format('    <themeProvider id="onedark-classic-%s" path="/themes/onedark_%s.theme.json"/>',
+    style, style))
+end
+files["extras/jetbrains/META-INF/plugin.xml"] = [=[
+<!-- generated by scripts/extras.lua, do not edit -->
+<idea-plugin>
+  <id>com.navarasu.onedark-classic</id>
+  <name>One Dark Classic</name>
+  <version>1.3.0</version>
+  <vendor url="https://navarasu.com/onedark/">Navarasu</vendor>
+  <description><![CDATA[
+<p><b>One Dark Classic</b> is the One Dark theme from Atom, with the colours picked by hand into six dark styles
+and a light version of each: Dark, Darker, Cool, Deep, Warm and Warmer.</p>
+<p>It started in 2021 as onedark.nvim, a Neovim theme, and the same palette themes VS Code, Sublime Text,
+your terminal and your AI agent. See every style in every app at
+<a href="https://navarasu.com/onedark/">navarasu.com/onedark</a>.</p>
+<p>Pick a style in <b>Settings | Appearance | Theme</b>.</p>
+  ]]></description>
+  <idea-version since-build="253"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+]=] .. table.concat(jb_providers, "\n") .. [[
+
+  </extensions>
+</idea-plugin>
+]]
+
 -- Gemini CLI extension (gemini extensions install https://github.com/navarasu/onedark.nvim): must be at the repo root
 local gemini_themes = {}
 for _, style in ipairs(styles) do table.insert(gemini_themes, gemini_theme(colors_for(style))) end

@@ -544,6 +544,105 @@ tools.sublime = { ext = ".sublime-color-scheme", gen = function(c)
   }) .. "\n"
 end }
 
+-- Zed: one theme per style in extras/zed/themes/one-dark-classic.json. Editor and UI colours as in the VS Code theme,
+-- syntax keys = Zed's treesitter captures with the colours of the same captures in highlights.lua.
+-- Zed picks the key whose parts best match the capture ("function" covers "function.method.call").
+local function zed_theme(c)
+  local function a(hex, alpha) return hex .. alpha end
+  local none = "#00000000"
+  local function s(color, extra) return vim.tbl_extend("force", { color = color }, extra or {}) end
+  local italic, bold = { font_style = "italic" }, { font_weight = 700 }
+  local style = {
+    ["background.appearance"] = "opaque",
+    -- chrome: sidebars, title bar, tab bar and status bar use bg_d like nvim-tree / neo-tree
+    background = c.bg_d, ["surface.background"] = c.bg_d, ["elevated_surface.background"] = c.bg1,
+    ["panel.background"] = c.bg_d, ["title_bar.background"] = c.bg_d, ["title_bar.inactive_background"] = c.bg_d,
+    ["status_bar.background"] = c.bg_d, ["tab_bar.background"] = c.bg_d, ["toolbar.background"] = c.bg0,
+    ["tab.active_background"] = c.bg0, ["tab.inactive_background"] = c.bg_d,
+    border = c.bg3, ["border.variant"] = c.bg1, ["border.focused"] = a(c.blue, "80"), ["border.selected"] = c.blue,
+    ["border.transparent"] = none, ["border.disabled"] = c.bg2, ["pane_group.border"] = c.bg3,
+    ["element.background"] = c.bg1, ["element.hover"] = c.bg2, ["element.active"] = c.bg3,
+    ["element.selected"] = c.bg3, ["element.disabled"] = c.bg1,
+    ["ghost_element.background"] = none, ["ghost_element.hover"] = c.bg1, ["ghost_element.active"] = c.bg2,
+    ["ghost_element.selected"] = c.bg3, ["ghost_element.disabled"] = none,
+    ["drop_target.background"] = a(c.blue, "26"),
+    text = c.fg, ["text.muted"] = c.light_grey, ["text.placeholder"] = c.grey, ["text.disabled"] = c.grey,
+    ["text.accent"] = c.blue, ["link_text.hover"] = c.blue,
+    icon = c.fg, ["icon.muted"] = c.light_grey, ["icon.placeholder"] = c.grey, ["icon.disabled"] = c.grey,
+    ["icon.accent"] = c.blue,
+    ["panel.indent_guide"] = c.bg3, ["panel.indent_guide_active"] = c.grey, ["panel.indent_guide_hover"] = c.grey,
+    ["scrollbar.thumb.background"] = a(c.grey, "40"), ["scrollbar.thumb.hover_background"] = a(c.grey, "60"),
+    ["scrollbar.thumb.border"] = none, ["scrollbar.track.background"] = none, ["scrollbar.track.border"] = none,
+    -- editor: Normal, CursorLine, LineNr, CursorLineNr, Whitespace, IndentBlankline, MatchParen, Search
+    ["editor.background"] = c.bg0, ["editor.foreground"] = c.fg, ["editor.gutter.background"] = c.bg0,
+    ["editor.active_line.background"] = c.bg1, ["editor.highlighted_line.background"] = c.bg1,
+    ["editor.line_number"] = c.grey, ["editor.active_line_number"] = c.fg, ["editor.invisible"] = c.bg3,
+    ["editor.wrap_guide"] = c.bg3, ["editor.active_wrap_guide"] = c.grey,
+    ["editor.indent_guide"] = c.bg3, ["editor.indent_guide_active"] = c.grey,
+    ["editor.document_highlight.read_background"] = c.bg2, ["editor.document_highlight.write_background"] = c.bg2,
+    ["editor.document_highlight.bracket_background"] = c.bg3, ["editor.subheader.background"] = c.bg_d,
+    ["search.match_background"] = a(c.bg_yellow, "50"),
+    -- rainbow-delimiters order
+    accents = { c.red, c.yellow, c.blue, c.orange, c.green, c.purple },
+    -- you and collaborators: cursor = fg, selection = Visual (bg3), as in VS Code
+    players = { { cursor = c.fg, background = c.blue, selection = c.bg3 } },
+    ["terminal.background"] = c.bg0, ["terminal.ansi.background"] = c.bg0, ["terminal.foreground"] = c.fg,
+    ["terminal.bright_foreground"] = c.fg, ["terminal.dim_foreground"] = c.grey,
+  }
+  for _, p in ipairs({ c.red, c.green, c.yellow, c.purple, c.cyan, c.orange }) do
+    table.insert(style.players, { cursor = p, background = p, selection = a(p, "3d") })
+  end
+  local ansi = { "black", "red", "green", "yellow", "blue", "magenta", "cyan", "white" }
+  for i, n in ipairs(ansi) do
+    style["terminal.ansi." .. n] = c.ansi[i - 1]
+    style["terminal.ansi.bright_" .. n] = c.ansi[i + 7]
+  end
+  -- diagnostics (DiagnosticError/Warn/Info/Hint) and git (GitSigns)
+  local status = {
+    error = c.red, warning = c.yellow, info = c.cyan, hint = c.purple, success = c.green,
+    created = c.green, modified = c.blue, deleted = c.red, renamed = c.cyan, conflict = c.orange,
+    ignored = c.grey, hidden = c.grey, unreachable = c.grey, predictive = c.grey,
+  }
+  for k, v in pairs(status) do
+    style[k], style[k .. ".background"], style[k .. ".border"] = v, a(v, "1a"), v
+  end
+  style["created.background"], style["deleted.background"] = c.diff_add, c.diff_delete
+
+  style.syntax = {
+    primary = s(c.fg), text = s(c.fg), none = s(c.fg), embedded = s(c.fg),
+    comment = s(c.grey, italic), ["comment.doc"] = s(c.grey, italic),
+    string = s(c.green), ["string.escape"] = s(c.red), ["string.regex"] = s(c.orange),
+    ["string.special"] = s(c.dark_cyan), ["string.special.path"] = s(c.green),
+    ["string.special.symbol"] = s(c.cyan),
+    number = s(c.orange), boolean = s(c.orange), constant = s(c.orange), variant = s(c.orange),
+    keyword = s(c.purple), preproc = s(c.purple), operator = s(c.fg),
+    ["function"] = s(c.blue), ["function.builtin"] = s(c.cyan), ["function.special"] = s(c.cyan),
+    ["function.decorator"] = s(c.cyan), attribute = s(c.cyan), ["attribute.builtin"] = s(c.blue),
+    type = s(c.yellow), ["type.builtin"] = s(c.orange), enum = s(c.yellow), constructor = s(c.yellow),
+    namespace = s(c.yellow), module = s(c.yellow),
+    variable = s(c.fg), ["variable.special"] = s(c.red), ["variable.builtin"] = s(c.red),
+    ["variable.parameter"] = s(c.red), ["variable.member"] = s(c.cyan), property = s(c.cyan),
+    label = s(c.red), lifetime = s(c.red),
+    punctuation = s(c.light_grey), ["punctuation.bracket"] = s(c.light_grey),
+    ["punctuation.delimiter"] = s(c.light_grey), ["punctuation.special"] = s(c.red),
+    ["punctuation.list_marker"] = s(c.red),
+    tag = s(c.purple), ["attribute.jsx"] = s(c.yellow),
+    selector = s(c.purple), ["selector.class"] = s(c.yellow), ["selector.id"] = s(c.cyan),
+    ["selector.pseudo"] = s(c.cyan),
+    -- markdown
+    title = s(c.orange, bold), emphasis = s(c.fg, italic), ["emphasis.strong"] = s(c.fg, bold),
+    link_text = s(c.blue), link_uri = s(c.cyan), ["text.literal"] = s(c.green),
+    -- inlay hints and edit predictions: grey like Comment
+    hint = s(c.grey), predictive = s(c.grey, italic),
+    ["diff.plus"] = s(c.green), ["diff.minus"] = s(c.red), ["diff.delta"] = s(c.blue),
+  }
+  return {
+    name = "One Dark Classic " .. vscode_name(c.style),
+    appearance = c.light and "light" or "dark",
+    style = style,
+  }
+end
+
 -- AI coding CLIs. None of them set the terminal background: pair each with the matching terminal theme above.
 
 -- lighter colour for the animated spinner gradients
@@ -1055,6 +1154,24 @@ PyCharm, GoLand, RustRover, WebStorm and every other JetBrains IDE, 2025.3 or ne
 </idea-plugin>
 ]]
 
+-- Zed extension (extras/zed, published through github.com/zed-industries/extensions with path = "extras/zed").
+-- Zed checks for a licence inside the extension folder, not at the repo root.
+local zed_themes = {}
+for _, style in ipairs(styles) do table.insert(zed_themes, zed_theme(colors_for(style))) end
+files["extras/zed/themes/one-dark-classic.json"] = to_json({
+  ["$schema"] = "https://zed.dev/schema/themes/v0.2.0.json",
+  name = "One Dark Classic", author = "Navarasu", themes = zed_themes,
+}) .. "\n"
+files["extras/zed/extension.toml"] = [[
+# generated by scripts/extras.lua, do not edit
+id = "one-dark-classic-theme"
+name = "One Dark Classic"
+version = "1.4.0"
+schema_version = 1
+authors = ["Navarasu <navarasu@users.noreply.github.com>"]
+description = "The One Dark theme from Atom in six dark styles and a light version of each, same colours as Neovim, VS Code and your terminal"
+repository = "https://github.com/navarasu/onedark.nvim"
+]]
 -- Gemini CLI extension (gemini extensions install https://github.com/navarasu/onedark.nvim): must be at the repo root
 local gemini_themes = {}
 for _, style in ipairs(styles) do table.insert(gemini_themes, gemini_theme(colors_for(style))) end
@@ -1076,6 +1193,7 @@ local function read(path)
   local s = f:read("*a"); f:close(); return s
 end
 
+files["extras/zed/LICENSE"] = assert(read("LICENSE"))
 -- JetBrains plugin icon: the logo at the 40x40 size the IDEs and the Marketplace expect
 files["extras/jetbrains/META-INF/pluginIcon.svg"] =
   assert(read(".github/logo/icon.svg")):gsub('width="512" height="512"', 'width="40" height="40"', 1)

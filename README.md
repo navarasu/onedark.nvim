@@ -155,6 +155,35 @@ choose the dark and light styles.
 
 ---
 
+### Zed
+
+Open **zed: extensions** from the command palette, search for **One Dark Classic** and install it. Without the
+extension, download the theme file into Zed's themes folder:
+
+```sh
+# macOS and Linux
+mkdir -p ~/.config/zed/themes
+curl -fLo ~/.config/zed/themes/one-dark-classic.json \
+  https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/zed/themes/one-dark-classic.json
+# Windows (PowerShell)
+mkdir -Force "$env:APPDATA\Zed\themes"
+iwr https://raw.githubusercontent.com/navarasu/onedark.nvim/master/extras/zed/themes/one-dark-classic.json `
+  -OutFile "$env:APPDATA\Zed\themes\one-dark-classic.json"
+```
+
+Pick a style with **theme selector: toggle** (`cmd-k cmd-t`, or `ctrl-k ctrl-t` on Linux and Windows). To switch
+between dark and light with your system appearance, add this to `settings.json`:
+
+```json
+"theme": {
+  "mode": "system",
+  "dark": "One Dark Classic Deep",
+  "light": "One Dark Classic Deep Light"
+}
+```
+
+---
+
 ### Terminals and tools
 
 The examples use `onedark_dark`: replace it with any file name from the [table](#install).

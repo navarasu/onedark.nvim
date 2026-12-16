@@ -1141,9 +1141,10 @@ editor colour scheme. To switch between dark and light with your system appearan
 and choose the dark and light styles.</p>
   ]]></description>
   <change-notes><![CDATA[
-<p>First release on JetBrains Marketplace: all 12 One Dark Classic styles (Dark, Darker, Cool, Deep, Warm, Warmer
-and a light version of each), each with its matching editor colour scheme. For IntelliJ IDEA, Android Studio,
-PyCharm, GoLand, RustRover, WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
+<p>The plugin page now has the install steps and the full list of IDEs. Colours are unchanged.</p>
+<p><b>1.4.0</b>: first release, all 12 One Dark Classic styles (Dark, Darker, Cool, Deep, Warm, Warmer and a light
+version of each), each with its matching editor colour scheme. For IntelliJ IDEA, Android Studio, PyCharm, GoLand,
+RustRover, WebStorm and every other JetBrains IDE, 2025.3 or newer.</p>
   ]]></change-notes>
   <idea-version since-build="253"/>
   <depends>com.intellij.modules.platform</depends>
